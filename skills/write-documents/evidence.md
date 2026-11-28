@@ -24,8 +24,8 @@ A reader-clarity rule ("don't cut a word the reader needs") lost 2 of 4 evals in
 | `form-by-use` | Mayer, multimedia, spatial contiguity and coherence principles; Bateman et al. 2010; `K-Dense-AI` `markdown-mermaid-writing` (Mermaid with accessible title and description); `scientific-writing` step 10 (not color alone); Mermaid accessibility docs (`accTitle`, `accDescr`, all diagram types); GitHub docs (Mermaid blocks render in Markdown files), both read 2026-11-28 |
 | `one-idea` | Gopen & Swan 1990; Google Technical Writing One, "Short sentences"; `write-french/evidence.md` v1.3.0 |
 | `define-terms` | `write-french` defect 3 and its measured limit; Google style guide (one term per concept) |
-| `obey-own-rules` | `RETROSPECTIVE.md` 2026-08-24, 2026-08-30 |
-| `dated-names` | `CLAUDE.md` Behavior |
+| `obey-own-rules` | `RETROSPECTIVE.md` 2026-08-24, 2026-08-30; the one-rule-at-a-time check follows `write-french`'s review pass (case t7) |
+| `dated-names` | this repository's former `CLAUDE.md` Behavior rule, moved here on 2026-11-28 (`PROVENANCE.md`) |
 | `recheck-rewrites` | `RETROSPECTIVE.md` 2026-08-25, 2026-08-30 |
 | `outside-reviewer` | `write-french/evidence.md`, known limit; Google Technical Writing One, "Audience" |
 
@@ -43,6 +43,32 @@ A search on 2026-11-28 (installed skills, the claude.ai skill search, skills.sh,
 | `K-Dense-AI/scientific-agent-skills`: `scientific-writing`, `markdown-mermaid-writing`, `peer-review` | scientific manuscripts with evidence IDs checked by a human verifier; Markdown documents with Mermaid diagrams; review drafts | one genre (manuscripts), about 1,800 words of rules plus references; its tests check its scripts, not the quality of the prose |
 
 **The gap:** none of them gives rules for every genre of output document, and none measures its effect on length and structure against a no-skill arm with a blind judge.
+
+## Design decisions
+
+- **One rule set for every genre.** A rule for a single genre stays in that genre's skill: `write-guide`, `write-french`, Intelligence's `capturer-connaissance`. The rules are language-neutral; French-specific defects stay in `write-french`.
+- **Benchmark without `CLAUDE.md`.** Both arms run without one, so the result measures the skill alone (owner decision).
+- **Candidate clauses that stayed out.** A clause joined only if the baseline pilot showed an agent making its mistake. These did not, so they stay out: headings and lists used sparingly (Mayer, signaling); one Diátaxis type per document; link text that makes sense alone; known information before new; alt text for every image; code formatting for code, fixed words for obligation, the condition before the instruction, unambiguous dates; the outside reviewer predicting the reader's questions (`doc-coauthoring`); over-editing as a failure (`tw93/Waza`); no opening count of points (`plain-writing-skill` rule 25).
+- **Moved to other skills.** Code shown as working but never run is labelled "untested": `verify-sources`. A rule states its class of cases rather than a list: `write-prompt`. What the reader must do goes in its own numbered list: `write-guide`.
+- **Rejected.** Sentence-length limits (GOV.UK, Microsoft): recommendations without cited evidence.
+- **Deferred.** Lightening `capturer-connaissance`'s bracket labels: Intelligence backlog task `alleger-etiquettes-capturer`. The explaining section of `write-guide` (analogy, check questions, interactive page): backlog task `write-guide-explaining-section`.
+
+## Success criteria
+
+Set and approved before the skill was written. Detail in "Benchmark history" below.
+
+| # | Criterion | Result | Verdict |
+|---|---|---|---|
+| 1 | Without the skill, each task fails its target criterion at least once in 2 runs | 1 of 2 on t1, 2 of 2 on t2-t4 | passed |
+| 2 | Target criteria pass at least 5 more times out of 12 with the skill; no target loses; no other criterion loses more than 1 pass in total | 9 against 1 (+8); `nothing-extra` -1 (0.2.0) | passed |
+| 3 | Words per checklist point fall on the mean, rise at most 20% on any task | -26% on the mean, +15% on t4 (0.2.0) | passed |
+| 4 | Multi-idea sentences and unglossed references per 1000 words do not rise | 7.6 against 8.4 (Opus counter); 2.4 against 2.8 (0.2.0) | passed |
+| 5 | `dated-names` leaves `CLAUDE.md` only if the skill carries it | t5: 3 / 3 against 0 / 3. The owner waived the real-session test: a miss will be logged as a retrospective row | passed, test waived |
+| 6 | The skill loads on at least 8 of 10 document requests, at most 1 of 10 chat requests | 9 of 10 (handoff missed, 1 run), 0 of 10 (0.1.0, description unchanged since) | passed |
+| 7 | `write-french`, `write-guide`, `capturer-connaissance` cite this skill and keep only what is theirs | `write-french` 1.7.0, `write-guide` 1.4.0, `capturer-connaissance` 2.12.0 (Intelligence PR #76); untested | done |
+| 8 | After merge, at most 1 hand correction for length or structure on the next 5 output documents | `test-run` row in `RETROSPECTIVE.md` | open |
+
+Rules with no test: `recheck-rewrites` (no grader can check it by pattern), and the priority of a genre skill over this one.
 
 ## Benchmark history
 
