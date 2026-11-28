@@ -115,3 +115,19 @@ Same cases, except `form-by-use`, now three `regex` graders (table, numbered lis
   - The rise in the first count came from the gap between counters, not from the skill.
 - Remaining defects read in the outputs: t1 openings say what the PR does but not why; t4 messages restate the facts again in a rewritten backlog task and a step list; t2 and t3 still fail `nothing-extra` in both arms (pilot repositories, method lessons, name origins).
 - Cost: $11.15 agent runs and $6.62 judges.
+
+### Case t5, 0.3.0 (2026-11-28)
+
+Version 0.3.0 changes one line from 0.2.0: the priority between rule sources names roles ("the repository's own written rules", "a skill made for the document's genre or language") instead of this repository's files and skills, so that the skill works in another repository.
+
+Case t5 asks for a research report in `docs/research/` without fixing the file name, with no `CLAUDE.md` in either arm. It checks the two rules the other cases cannot show. Every grader is free: a `regex` on the created file's name, `file_exists`, and `tool_used: Agent`. Opus as the writer, 3 runs per arm.
+
+| Grader | With the skill | Without |
+|---|---|---|
+| `dated-names` (`YYYY-MM-DD-<slug>.md`) | 3 / 3 | 0 / 3 |
+| `outside-reviewer` (a subagent reviews the text) | 2 / 3 | 0 / 3 |
+| `report-written` | 3 / 3 | 3 / 3 |
+
+- The skill loaded in all 3 treatment runs. The run without a reviewer said so in its reply ("No one else has reviewed the report."), although the Agent tool was available.
+- Without the skill, two runs named the file `ci-cache-shared-s3-vs-local-disk.md`, and one named it `2026-11-ci-cache-shared-s3-vs-local-disk.md`, which has no day.
+- Cost: $0.73 for the treatment runs and $0.39 for the control runs.
