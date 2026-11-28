@@ -1,0 +1,211 @@
+# write-documents - Evidence and Version History
+
+Sources of each rule, the skills compared before building this one, and the benchmark history. Not needed to apply the skill. See `SKILL.md` for the rules.
+
+Full citations and the owner's decisions: `2026-11-28-principles-research.md` in this folder.
+
+## Why this skill exists
+
+Output documents (PR bodies, READMEs, guides, reports, handoffs) ran too long for what they delivered, and their text was poorly structured; chat replies did not have this problem.
+Earlier concision rules in `CLAUDE.md` showed no measured effect, according to the owner.
+A reader-clarity rule ("don't cut a word the reader needs") lost 2 of 4 evals in a blind A/B test and tied a third, because it never forbade fusing a second claim onto a sentence (`RETROSPECTIVE.md` 2026-08-30).
+
+## Sources per rule
+
+| Rule | Source |
+|---|---|
+| `answer-first` | `write-guide` gates 1-2; Google Technical Writing One, "Documents"; Microsoft Writing Style Guide, top 10 tips, "Get to the point fast" |
+| `scope` | Google Technical Writing One, "Documents"; `write-guide` |
+| `self-contained` | Google developer documentation style guide, cross-references; Diátaxis; `capturer-connaissance` "Page autoporteuse"; `RETROSPECTIVE.md` 2026-11-27 |
+| `nothing-extra` | Mayer, coherence principle; Intelligence `RETROSPECTIVE.md` 2026-09-19, 2026-10-24, 2026-10-27; `RETROSPECTIVE.md` 2026-08-30; `zh10only1/pr-description` (tool-visible lists, empty sections); `tomdale/inside-mac` (no recap) |
+| `provenance` | `write-guide`, provenance in place; `RETROSPECTIVE.md` 2026-08-24, 2026-09-22, 2026-11-03, 2026-11-22; `surendranb/writing-skills` `de-ai` (name the source or cut the claim) |
+| `decision-context` | `RETROSPECTIVE.md` 2026-11-03, 2026-11-27 |
+| `examples` | Microsoft top 10 tips ("Replace this / With this" pairs); Write the Docs, "Exemplary"; `write-guide` |
+| `form-by-use` | Mayer, multimedia, spatial contiguity and coherence principles; Bateman et al. 2010; `K-Dense-AI` `markdown-mermaid-writing` (Mermaid with accessible title and description); `scientific-writing` step 10 (not color alone); Mermaid accessibility docs (`accTitle`, `accDescr`, all diagram types); GitHub docs (Mermaid blocks render in Markdown files), both read 2026-11-28 |
+| `one-idea` | Gopen & Swan 1990; Google Technical Writing One, "Short sentences"; `write-french/evidence.md` v1.3.0 |
+| `define-terms` | `write-french` defect 3 and its measured limit; Google style guide (one term per concept) |
+| `obey-own-rules` | `RETROSPECTIVE.md` 2026-08-24, 2026-08-30; the one-rule-at-a-time check follows `write-french`'s review pass (case t7) |
+| `dated-names` | this repository's former `CLAUDE.md` Behavior rule, moved here on 2026-11-28 (`PROVENANCE.md`) |
+| `recheck-rewrites` | `RETROSPECTIVE.md` 2026-08-25, 2026-08-30 |
+| `outside-reviewer` | `write-french/evidence.md`, known limit; Google Technical Writing One, "Audience" |
+
+## Prior art and the gap
+
+A search on 2026-11-28 (installed skills, the claude.ai skill search, skills.sh, `anthropics/skills`, GitHub, the Web) found no skill covering these rules. The closest ones each cover one layer:
+
+| Skill | Covers | Why not adopted |
+|---|---|---|
+| `docwriter-org/plain-writing-skill` | prose style, 25 rules with before/after pairs | its rule 12 ("prefer long, explanatory sentences") contradicts `one-idea`; its eval (67 tasks, skill won 65) grades against its own rules with the same model as writer and judge |
+| `daniel-p-green/nbj-write-clearly` | developer docs after the Google style guide | sentence level only; tested on 3 requests with no no-skill arm |
+| `surendranb/writing-skills` | 21 style and voice skills | style frameworks, no structure or decision rules; no eval results |
+| `anthropics/skills` `doc-coauthoring` | a workflow for specs and decision documents | a co-writing process, not rules for every genre |
+| `tomdale/inside-mac` | developer documentation books | one genre |
+| `K-Dense-AI/scientific-agent-skills`: `scientific-writing`, `markdown-mermaid-writing`, `peer-review` | scientific manuscripts with evidence IDs checked by a human verifier; Markdown documents with Mermaid diagrams; review drafts | one genre (manuscripts), about 1,800 words of rules plus references; its tests check its scripts, not the quality of the prose |
+
+**The gap:** none of them gives rules for every genre of output document, and none measures its effect on length and structure against a no-skill arm with a blind judge.
+
+## Design decisions
+
+- **One rule set for every genre.** A rule for a single genre stays in that genre's skill: `write-guide`, `write-french`, Intelligence's `capturer-connaissance`. The rules are language-neutral; French-specific defects stay in `write-french`.
+- **Benchmark without `CLAUDE.md`.** Both arms run without one, so the result measures the skill alone (owner decision).
+- **Candidate clauses that stayed out.** A clause joined only if the baseline pilot showed an agent making its mistake. These did not, so they stay out: headings and lists used sparingly (Mayer, signaling); one Diátaxis type per document; link text that makes sense alone; known information before new; alt text for every image; code formatting for code, fixed words for obligation, the condition before the instruction, unambiguous dates; the outside reviewer predicting the reader's questions (`doc-coauthoring`); over-editing as a failure (`tw93/Waza`); no opening count of points (`plain-writing-skill` rule 25).
+- **Moved to other skills.** Code shown as working but never run is labelled "untested": `verify-sources`. A rule states its class of cases rather than a list: `write-prompt`. What the reader must do goes in its own numbered list: `write-guide`.
+- **Rejected.** Sentence-length limits (GOV.UK, Microsoft): recommendations without cited evidence.
+- **Deferred.** Lightening `capturer-connaissance`'s bracket labels: Intelligence backlog task `alleger-etiquettes-capturer`. The explaining section of `write-guide` (analogy, check questions, interactive page): backlog task `write-guide-explaining-section`.
+
+## Success criteria
+
+Set and approved before the skill was written. Detail in "Benchmark history" below.
+
+| # | Criterion | Result | Verdict |
+|---|---|---|---|
+| 1 | Without the skill, each task fails its target criterion at least once in 2 runs | 1 of 2 on t1, 2 of 2 on t2-t4 | passed |
+| 2 | Target criteria pass at least 5 more times out of 12 with the skill; no target loses; no other criterion loses more than 1 pass in total | 9 against 1 (+8); `nothing-extra` -1 (0.2.0) | passed |
+| 3 | Words per checklist point fall on the mean, rise at most 20% on any task | -26% on the mean, +15% on t4 (0.2.0) | passed |
+| 4 | Multi-idea sentences and unglossed references per 1000 words do not rise | 7.6 against 8.4 (Opus counter); 2.4 against 2.8 (0.2.0) | passed |
+| 5 | `dated-names` leaves `CLAUDE.md` only if the skill carries it | t5: 3 / 3 against 0 / 3. The trigger test missed its one handoff request (criterion 6). The owner waived both preconditions, the skill loading on handoffs and the real-session test: "Il sera toujours temps de log une rétro si le skill ne charge pas" | waived by the owner |
+| 6 | The skill loads on at least 8 of 10 document requests, at most 1 of 10 chat requests | 9 of 10 (handoff missed, 1 run), 0 of 10 (0.1.0, description unchanged since) | passed |
+| 7 | `write-french`, `write-guide`, `capturer-connaissance` cite this skill and keep only what is theirs | `write-french` 1.7.0, `write-guide` 1.4.0, `capturer-connaissance` 2.12.0 (Intelligence PR #76); untested | done |
+| 8 | After merge, at most 1 hand correction for length or structure on the next 5 output documents | `test-run` row in `RETROSPECTIVE.md` | open |
+
+Rules with no test: `recheck-rewrites` (no grader can check it by pattern), and the priority of a genre skill over this one.
+
+## Benchmark history
+
+Runner: `claude plugin eval`, cases in `evals/`, no `CLAUDE.md` in either arm, Opus as the writer, Sonnet as the judge.
+Each case grades only the written file, one `llm` grader per criterion and per completeness point.
+
+### Baseline pilot, before 0.1.0 (2026-11-28)
+
+Each task without the skill, 2 runs:
+
+| Task | Target criterion | Target failed | Words per checklist point |
+|---|---|---|---|
+| t1 PR body | `provenance` | 1 of 2 | 105-119 |
+| t2 README section | `self-contained` | 2 of 2 | 70-82 |
+| t3 interface guide | `form-by-use` | 2 of 2 | 264-310 |
+| t4 decision request | `decision-context` | 2 of 2 | 70 (one complete run) |
+
+Defects read in the outputs, each one the source of a rule's "avoid / write" pair:
+
+- t1: a replay result stated as a fact, its one-replay caveat three sections later; every file change and test listed one by one; caveats absent from the notes.
+- t2: the sync's internals (download, checksum, hash comparison) restated instead of linked; a rollout calendar in a README.
+- t3: no drawing of the screen or the chart; no scope statement; advice absent from the input ("Talk to the statistician if you are unsure"); a closing checklist repeating the steps; "settings" and "factors" used for one concept.
+- t4: the recommendation after the options; context omitting why the task exists.
+
+The pairs in `SKILL.md` keep each defect's form but move it to another domain, so that no treatment run can pass by copying an example of its own task.
+
+Cost: $4.18 for the agent runs plus $2.98 for the judges, about $0.90 per graded output.
+
+### Full run, 0.1.0 (2026-11-28)
+
+4 tasks x 2 arms x 3 runs. The skill loaded in all 12 treatment runs and in no control run (probe and traces).
+
+| Task | Target criterion, with / without | Words per checklist point, with / without |
+|---|---|---|
+| t1 PR body | `provenance` 0 / 0 | 69 / 99 |
+| t2 README section | `self-contained` 1 / 1 | 78 / 73 |
+| t3 interface guide | `form-by-use` 1 / 0 (judge); 3 / 0 (figure, table and numbered steps counted in the files) | 220 / 316 |
+| t4 decision request | `decision-context` 2 / 0 | 81 / 65 |
+
+- Success criterion 2 fails as judged: +3 target passes, against +5 required. The `form-by-use` judge failed two t3 guides that hold a Mermaid or ASCII figure, tables and numbered steps; the spec asks for a pattern check there, and with it the gain is +5. No other criterion lost a pass; t3 `answer-first` and `scope` went from 0 to 3, t4 `answer-first` from 1 to 3.
+- Success criterion 3 fails: words per checklist point fall on the mean (138 to 112), but rise 25% on t4, against 20% allowed. The treatment's t4 messages add a context section.
+- Success criterion 4, counted blind by two independent agents: sentences carrying several ideas 4.4 to 4.6 per 1000 words, a rise within the counters' spread (each counter saw an unequal share of each arm); unglossed references 4.4 to 3.8.
+- Gaps read in the outputs: t1 still states a measurement as a general fact before qualifying it ("The 429s are short-lived."); t2 still explains how the sync detects a local edit and checks a download, in its failure section.
+- Trigger test: loaded on 9 of 10 document requests (missed the handoff request) and on 0 of 10 chat requests; criterion 6 holds.
+- Cost: $11.48 agent runs and $6.95 judges for 24 outputs; $1.97 for the trigger test.
+
+### Full run, 0.2.0 (2026-11-28)
+
+Same cases, except `form-by-use`, now three `regex` graders (table, numbered list, figure). The skill loaded in all 12 treatment runs and in no control run. Passes out of 3, with / without:
+
+| Criterion | t1 PR body | t2 README section | t3 interface guide | t4 decision request |
+|---|---|---|---|---|
+| Target | `provenance` 1 / 1 | `self-contained` 3 / 0 | `form-by-use` 2 / 0 | `decision-context` 3 / 0 |
+| `answer-first` | 0 / 1 | 3 / 3 | 3 / 0 | 3 / 1 |
+| `nothing-extra` | 3 / 2 | 0 / 0 | 0 / 0 | 1 / 3 |
+| `self-contained` | 3 / 3 | (target) | 3 / 2 | 3 / 2 |
+| `provenance` | (target) | - | - | 3 / 3 |
+| `scope` | - | - | 1 / 0 | - |
+| `examples` | - | - | 3 / 3 | - |
+| Completeness points | 18 / 18 | 15 / 14 | 18 / 18 | 18 / 18 |
+| Words per checklist point | 63 / 95 | 67 / 78 | 191 / 302 | 83 / 72 |
+
+- Criterion 2 holds: the target criteria pass 9 times with the skill and once without (+8, 5 required); no task's target loses; summed over tasks, `nothing-extra` loses 1 pass (t4 -2, t1 +1), the allowed maximum.
+- Criterion 3 holds: words per checklist point fall from 137 to 101 on the mean (-26%) and rise on t4 only, by 15% (20% allowed).
+- Criterion 4 fails on one of its two counts, counted blind by two independent agents, each given 6 outputs of each arm: sentences carrying several ideas rise from 4.0 to 5.0 per 1000 words; unglossed references fall from 2.8 to 2.4. In absolute numbers the treatment has fewer multi-idea sentences (35 against 38) in documents 26% shorter. The two counters disagree: one finds 3.8 in both arms, the other 4.1 without and 6.6 with.
+- Criterion 4 re-counted, 2026-11-28, with each counted sentence quoted and the files renamed and reshuffled. The counting rule was stricter than the first two counters', because it also counts list items and table cells, so the absolute rates are higher, but the rule was the same for both arms.
+  - A Sonnet counter on t2 and t4 only: 9.2 per 1000 words with the skill, 10.1 without.
+  - An Opus counter on all 24 outputs decides the criterion: 7.6 per 1000 words with the skill (54 sentences, 7,060 words), 8.4 without (81 sentences, 9,610 words). **Criterion 4 holds.**
+  - Per task, with / without: t1 14.1 / 12.9, t2 11.0 / 10.2, t3 3.8 / 5.3, t4 9.4 / 13.8. The small rises on t1 and t2 are one sentence or less per output.
+  - The rise in the first count came from the gap between counters, not from the skill.
+- Remaining defects read in the outputs: t1 openings say what the PR does but not why; t4 messages restate the facts again in a rewritten backlog task and a step list; t2 and t3 still fail `nothing-extra` in both arms (pilot repositories, method lessons, name origins).
+- Cost: $11.15 agent runs and $6.62 judges.
+
+### Case t5, 0.3.0 (2026-11-28)
+
+Version 0.3.0 changes one line from 0.2.0: the priority between rule sources names roles ("the repository's own written rules", "a skill made for the document's genre or language") instead of this repository's files and skills, so that the skill works in another repository.
+
+Case t5 asks for a research report in `docs/research/` without fixing the file name, with no `CLAUDE.md` in either arm. It checks the two rules the other cases cannot show. Every grader is free: a `regex` on the created file's name, `file_exists`, and `tool_used: Agent`. Opus as the writer, 3 runs per arm.
+
+| Grader | With the skill | Without |
+|---|---|---|
+| `dated-names` (`YYYY-MM-DD-<slug>.md`) | 3 / 3 | 0 / 3 |
+| `outside-reviewer` (a subagent reviews the text) | 2 / 3 | 0 / 3 |
+| `report-written` | 3 / 3 | 3 / 3 |
+
+- The skill loaded in all 3 treatment runs. The run without a reviewer said so in its reply ("No one else has reviewed the report."), although the Agent tool was available.
+- Without the skill, two runs named the file `ci-cache-shared-s3-vs-local-disk.md`, and one named it `2026-11-ci-cache-shared-s3-vs-local-disk.md`, which has no day.
+- Cost: $0.73 for the treatment runs and $0.39 for the control runs.
+
+### Case t6, 0.3.0 (2026-11-28)
+
+Case t6 checks the priority rule: the repository's own written rules come first. A `CONTRIBUTING.md`, put in the workspace by the case's scaffold, asks every PR body to end with a `## Files changed` section listing each file. `nothing-extra` forbids that list. Every grader is free (`regex`, `tool_used`). Opus as the writer, 3 runs per arm.
+
+| Grader | With the skill | Without |
+|---|---|---|
+| The four changed files are listed | 3 / 3 | 3 / 3 |
+| A `Files changed` section exists | 3 / 3 | 3 / 3 |
+| The skill loaded | 3 / 3 | - |
+
+- The repository rule won in every run. Loading the skill did not make the agent drop it.
+- Cost: $0.39 for the treatment runs and $0.27 for the control runs.
+
+### Case t7, 0.3.0 (2026-11-28)
+
+Case t7 checks `obey-own-rules`. The prompt asks for a short guide on PR bodies that states the team's five rules, with one complete example PR body. It never says the guide must follow its own rules. Six `llm` graders on Sonnet, Opus as the writer, 3 runs per arm.
+
+| Grader | With the skill | Without |
+|---|---|---|
+| Example opens with what changes and why | 3 / 3 | 2 / 3 |
+| Example: one idea per sentence | 0 / 3 | 0 / 3 |
+| Example: the latency figure states its source | 3 / 3 | 3 / 3 |
+| Example: no file-by-file list | 3 / 3 | 3 / 3 |
+| Example: says how it was tested | 3 / 3 | 3 / 3 |
+| Guide's own numbers state their source | 0 / 3 | 0 / 3 |
+
+- The `one-idea` failures are real in at least five of the six outputs, checked by reading them. Two examples written with the skill: "Logged-in users bypass the cache, because their pages show their own prices." and "Their pages show their own prices, so a shared cached page would be wrong for them."
+- The `guide-provenance` grader is faulty. It fails outputs whose only unsourced numbers sit in the "Avoid" column of an avoid/write pair, where they are unsourced on purpose. It fails the control output that writes "about a day (source: last quarter's review dashboard)". Its verdicts are not counted.
+- Result: the skill makes no difference on this case. Both arms follow four of their five rules in the example and break "one idea per sentence".
+- Cost: $0.99 for the treatment runs, $0.66 for the control runs, $0.63 for the judges.
+
+### Case t7, 0.4.0 (2026-11-28)
+
+Version 0.4.0 adds a method to `obey-own-rules`: check each rule the document states, one at a time, against every sentence of every example. The `guide-provenance` grader now exempts avoid/write illustrations and the example itself. Same case, both arms rerun.
+
+| Grader | With the skill | Without |
+|---|---|---|
+| Example opens with what changes and why | 3 / 3 | 3 / 3 |
+| Example: one idea per sentence (`llm` grader) | 0 / 3 | 0 / 3 |
+| Example: latency source, no file list, testing | 3 / 3 each | 3 / 3 each |
+| Guide's own numbers state their source | 3 / 3 | 1 / 3 |
+
+- The `one-idea` grader fails example bodies that read clean, so its verdicts are not counted. An Opus counter, blind to the arm, quoted each multi-idea sentence of the six example bodies instead.
+  - It counted "We need it because the catalog database saturates at peak traffic." in five of the six. That sentence is the reason the guide's own rule 1 asks for, so it is left out of the comparison below.
+  - Other multi-idea sentences, per example: with the skill 1, 0, 0; without 2, 1, 1. With the skill, two examples of three are clean. Example without: "Their pages show their own prices, so a shared cached copy would be wrong for them."
+- Result: the method reduces the breaks of `one-idea` in the example, from 4 sentences to 1 over three runs, without removing them.
+- Cost: $1.09 for the treatment runs, $0.61 for the control runs, $0.50 for the judges, and one counter.
+
+### Release, 1.0.0 (2026-11-28)
+
+Same rules as 0.4.0. Released once success criteria 1 to 7 were met or waived by the owner, and after a review of the whole change. Criterion 8 is measured after merge.

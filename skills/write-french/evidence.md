@@ -132,3 +132,17 @@ caught it. Added as a third named construction to step 5, Red Flags and
 Common Mistakes, plus an `alors que`/`tandis que` worked example to defect
 6 - none of its prior rows used a contrast conjunction. Not benchmarked: the
 next test involving a parenthetical aside should confirm it's now caught.
+
+**v1.7.1 - review fixes.** Defect 3 keeps its strict test: `define-terms` exempts a term the document's named reader works with every day, and this skill never did, so defect 3 now says it allows no such exemption. The concision floor points to the `write-documents` Overview, which owns it, not to `nothing-extra`. Untested.
+
+**v1.7.0 - language-neutral rules moved to `write-documents`.** Success
+criterion 7 of `write-documents` asks this skill to cite that skill and keep
+only what is specific to French. The concision floor, defect 3 and defect 6 now
+each give their one-line test, point to the `write-documents` rule that owns it
+(the `write-documents` Overview's floor, `define-terms`, `one-idea`), and keep only the French
+part: French words for English terms, and the semicolon. Owner decision:
+`write-documents` does not apply to chat replies, so each section states that
+its test also applies to French chat replies. Their tables were cut to 3-4 rows.
+Red Flags and Common Mistakes items that restated `define-terms` or `one-idea`
+with nothing French in them were removed. Behavior is meant to be unchanged.
+Untested so far.
