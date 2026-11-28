@@ -15,6 +15,19 @@ A skill of general scope belongs here (`NormandErwan/Claude`), English (see `CLA
 `skills/` - its `SessionStart` hook never touches it. Every skill, its source, and
 whether it is uploaded to claude.ai: `SKILLS.md`.
 
+## Installing a skill as a plugin
+
+A skill whose evals pass is also published as a plugin: `skills/<name>/.claude-plugin/plugin.json`,
+listed in `.claude-plugin/marketplace.json`. CI tags each listed version `<name>--v<version>` on
+`main` (job `tag` of `checks.yml`); never tag by hand. To install one:
+
+```
+/plugin marketplace add NormandErwan/Claude
+/plugin install write-documents@normanderwan-claude
+```
+
+A plugin's `version` in `plugin.json` matches its `SKILL.md` (CI checks).
+
 ## Adding this repo to another project
 
 Consumer repos pull this repo's `CLAUDE.md` and `skills/` fresh at every

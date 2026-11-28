@@ -4,6 +4,8 @@
 !.gitattributes
 !.github/
 !.github/**
+!.claude-plugin/
+!.claude-plugin/**
 !skills/
 !templates/
 !templates/**

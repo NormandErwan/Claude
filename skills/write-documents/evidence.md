@@ -209,3 +209,10 @@ Version 0.4.0 adds a method to `obey-own-rules`: check each rule the document st
 ### Release, 1.0.0 (2026-11-28)
 
 Same rules as 0.4.0. Released once success criteria 1 to 7 were met or waived by the owner, and after a review of the whole change. Criterion 8 is measured after merge.
+
+### Plugin release, 1.0.1 (2026-11-28)
+
+Same rules as 1.0.0. The skill is now also a plugin (`.claude-plugin/plugin.json`), listed in this repository's marketplace and tagged `write-documents--v<version>` by CI.
+
+- New negative trigger case `skip-write-skill`: asked to write a `SKILL.md`, text a model follows (the scope of casebook `write-prompt`). With the 1.0.0 description, the skill loaded in 0 of 3 runs (Opus, `plugin eval`), so the description was left unchanged. The case guards that boundary.
+- Cost: $0.50.
