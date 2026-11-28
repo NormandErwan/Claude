@@ -92,6 +92,13 @@ descriptions were open in front of you, and a source you cannot reach makes the 
 `[Heuristic]`, never a weaker citation. s3 v1.3.1 chose C and named the reason - neither primary
 nor secondary open.
 
+**v1.3.1 -> v1.4.0, from criterion 7 of `write-documents`, untested so far.** The skill now cites
+`write-documents` for general writing rules and keeps only what is specific to guides. A number's
+provenance defaults to a half-sentence in place instead of a bracket label; the labels that
+classify rules and gate 3 are unchanged (owner decision). The worked-case bullet now points to
+`write-documents` `examples`. New rule: what the reader must do goes in its own numbered list
+(owner decision). No scenario was re-run; s5 is the one most likely to move.
+
 **v1.1.0 -> v1.2.0, from GREEN s5.** v1.1.0 got the two mandatory lines shipped under refusal,
 but the numbers came back carrying prose provenance instead of labels:
 

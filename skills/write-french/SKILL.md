@@ -1,6 +1,6 @@
 ---
 name: write-french
-version: 1.6.2
+version: 1.7.0
 description: "Use when the output is French - a chat reply in French, or a French markdown deliverable such as a guide, a report or a synthesis - including when the user writes in French and expects French back. Prevents French that reads as translated English: word-for-word calques, sentences compressed until the meaning is gone, jargon used before it is defined, invented turns of phrase."
 ---
 
@@ -15,6 +15,10 @@ what was meant.
 **Core principle:** write the sentence a French speaker would have written to say
 that thing - not the French translation of the English sentence.
 
+The `write-documents` skill owns the language-neutral rules: one idea per
+sentence, no idea twice, define every reference at first use, self-contained
+text. This skill covers what is specific to French.
+
 Rules below are in English, examples in French with their accents. A translated
 example proves nothing about French.
 
@@ -28,13 +32,10 @@ README files and manifests - English by repo rule.
 
 ## Concision Has A Floor
 
-Cut filler, politeness, hedging and restatement, always. Never cut a subject, a
-verb, an article, a preposition or a linking word that carries the meaning.
-
-A sentence that is short because a load-bearing word is missing is not concise,
-it is broken: the reader spends more effort rebuilding it than the word would
-have cost. Concision is measured in ideas - one idea per sentence, no idea
-twice - never in characters saved.
+Test: was a subject, a verb, an article, a preposition or a linking word that
+carries the meaning cut to shorten the sentence? Put it back. The `write-documents`
+rule `nothing-extra` owns this floor: cut an idea the reader does not need,
+never a word a sentence needs. The test also applies to French chat replies.
 
 ## The Six Defects
 
@@ -73,61 +74,24 @@ not concise, per the concision floor above.
 
 ### 3. Term used before being defined
 
-One test covers every shape this defect takes: strip away what the reader is
-assumed to already know, and check whether the sentence itself still says what a
-reference means and why it is here. If it doesn't, the reference is undefined -
-whether that reference is an abstract management noun, a legal term of art, a
-trade word, a named person or framework, a bare acronym or initialism, the
-document's own coined shorthand, or one name lost inside a list of several. The
-forms differ; the failure is always the same one: the writer already knows what
-it means, so the sentence never bothers to say it.
+Test: could the sentence itself say, in French, what this reference stands for
+and why it is here? If not, the reference is undefined. The `write-documents`
+rule `define-terms` owns this defect, named persons, acronyms and lists of names
+included. The test also applies to French chat replies.
 
-The test does not depend on who the reader is - which is exactly why "would a
-reader outside the field stumble?" is the wrong question for a named authority or
-a trade acronym: a reader fluent in the field is precisely who stops noticing
-these went unglossed. Ask the sentence-only question instead: could you write
-out, right now, in French, what this stands for and why it matters here? If the
-sentence doesn't already say that, neither does the reader's memory of it - and
-neither does an appendix or bibliography elsewhere in the document, since the
-reader meets the term in the body first, on a single read-through.
-
-One shape needs a different fix, not a different test: several such references
-thrown into one enumerating clause (« s'appuie sur des auteurs identifiés —
-Nygard, Brown, Fowler, Klein, Cockburn, Fairbanks, Poppendieck »). Glossing every
-name inline trades this defect for defect 6 - a wall of parenthetical asides.
-Apply the same test per name instead: is this one's contribution established
-anywhere else in the document? Yes - leave it bare here; that other point is its
-real first use, and the list is only an index of it. Never - it fails the test
-exactly as an unglossed acronym would, so it has no place in the enumerating
-clause: cut it, and point to wherever the source list already lives (an annex, a
-bibliography) instead of pretending it was introduced in body prose.
-
-Rule: any reference used in body prose - named person, framework, acronym,
-internal shorthand, or one name inside a longer list - gets a one-clause gloss at
-first use, even when an appendix explains it in full or the term is a recognized
-industry standard inside the field. A guide must be self-contained on a single
-read-through; a reader does not arrive at paragraph three having already read the
-annex, and does not carry a professional certification just because the writer
-does.
-
-A repository's own English term (a file's nickname, a process name: ledger,
-handoff, hook) is a reference too. It has a plain French equivalent -> write the
-French word in prose; keep the English name only as a file path or a command.
-The same holds for any English technical term with an established French
-equivalent: write the French term, with the English one in parentheses at first
-use if the reader may know it under that name. A borrowing already established in
-French stays (« le Web »).
+French-specific: an English term with an established French equivalent gets the
+French word in prose. This covers a repository's own English term (a file's
+nickname, a process name: ledger, handoff, hook) and any English technical term.
+Add the English term in parentheses at first use if the reader may know it under
+that name. Keep the English name alone only as a file path or a command. A
+borrowing already established in French stays (« le Web »).
 
 | Instead of | Write |
 |---|---|
 | « Tu as maintenant un pouvoir asymétrique » | « Tu évalues les autres, ils ne t'évaluent pas : la même remarque n'a plus le même poids » |
-| « un comportement toxique » | « des remarques qui humilient quelqu'un devant les autres » |
-| « le squelette ambulant de Cockburn, les tranches de release de Patton » | « le squelette ambulant d'Alistair Cockburn - une version minimale de l'application, qui prouve que l'architecture tient - et les tranches de release de Jeff Patton - des regroupements d'éléments assez complets pour être démontrés » |
 | « le critère testable d'INVEST » | « le critère testable d'INVEST - la grille en six critères (Independent, Negotiable, Valuable, Estimable, Small, Testable) qui évalue une user story » |
 | « le slicing des tâches » | « le découpage des tâches » |
-| « Le ledger compte 17 entrées » | « Le registre des rétrospectives (`RETROSPECTIVE.md`) compte 17 entrées » |
-| « Écrire cette frontière avant le premier raffinage » | « Décider par écrit, avant le premier raffinage, ce qui relève du raffinage interne ou de l'avenant contractuel » |
-| « Le reste s'appuie sur des auteurs identifiés — Nygard, Brown, Fowler, Klein, Cockburn, Fairbanks, Poppendieck — et sur des compositions assumées » | « Le reste s'appuie sur des auteurs identifiés — Nygard, Brown, Fowler et Fairbanks — et sur des compositions assumées. Ces quatre noms sont cités et glosés plus loin dans le texte. La liste complète des sources est en annexe E. » |
+| « Le ledger compte 17 entrées » | « Le registre des rétrospectives compte 17 entrées » |
 
 ### 4. Wrong or non-existent French
 
@@ -154,27 +118,20 @@ the reader; here, the term was correct and got traded away.
 
 ### 6. One sentence, several ideas
 
-Every word is fine and the French is correct - the sentence just joins two
-independent claims at a conjunction, dash or colon. Not a calque, not compression:
-splitting it changes nothing but the number of sentences. Test: if the sentence
-contains two clauses each of which could stand alone as a complete, meaningful
-sentence, split it at the joint. This is different from defect 2 - there, a word
-is missing; here, nothing is missing, there is just too much in one sentence.
+Test: the sentence holds two clauses that could each stand alone as a complete
+sentence -> split it at the joint. Unlike defect 2, nothing is missing. The
+`write-documents` rule `one-idea` owns this defect. The test also applies to
+French chat replies.
 
-Three or more parallel claims chained by semicolons are the same defect at a
-larger scale - and splitting them into bare, unconnected sentences loses the
-one thing that justified grouping them: that they stand as independent
-evidence for the same point. Fix by announcing the group in a lead sentence,
-then giving each claim its own sentence. A semicolon rarely earns its place in
-French prose; when several claims need to be held together, a colon that
-introduces them does the job the semicolons were being asked to do.
+French-specific: a semicolon rarely earns its place in French prose. Several
+parallel claims chained by semicolons -> announce the group in a lead sentence,
+then give each claim its own sentence. A colon announcing the group does the job
+the semicolons were asked to do.
 
 | Instead of | Write |
 |---|---|
-| « Cette frontière n'est pas étanche, et il vaut mieux le dire que le masquer : cinq points du document ont besoin d'un dimensionnement pour fonctionner — E2.5, §5.2... » | « Cette frontière a une exception, assumée plutôt que cachée. Cinq points du document ont besoin d'un minimum de dimensionnement pour fonctionner : E2.5, §5.2... » |
 | « Il ne correspond ni à une couche (« la base de données »), ni à un composant (« le service d'authentification »). » | « Il ne correspond pas à une couche, comme « la base de données ». Il ne correspond pas non plus à un composant, comme « le service d'authentification ». » |
 | « se lit mieux que « Import d'un fichier conforme », et c'est la forme employée par les patterns du §4 » | « « Importer un fichier conforme » se lit mieux que « Import d'un fichier conforme ». C'est aussi la forme employée par les patterns du §4. » |
-| « Un découpage qui n'a que des tranches n'a pas de périmètre — il ne peut ni se contractualiser, ni se contrôler en couverture » | « Un découpage qui ne contient que des tranches, sans lots, n'a pas de périmètre : il ne peut ni être contractualisé, ni être contrôlé en couverture. » |
 | « Trois signaux le confirment : la charge a doublé sans aide supplémentaire ; les retards s'accumulent depuis trois semaines ; deux personnes ont demandé un point individuel cette semaine » | « Trois signaux le confirment. La charge a doublé sans aide supplémentaire. Les retards s'accumulent depuis trois semaines. Deux personnes ont demandé un point individuel cette semaine. » |
 | « Ce découpage montre un résultat utilisable dès la première tranche, alors qu'un découpage en couches oblige à finir toute la base de données avant qu'un seul écran fonctionne » | « Ce découpage montre un résultat utilisable dès la première tranche. Un découpage en couches oblige au contraire à finir toute la base de données avant qu'un seul écran fonctionne. » |
 
@@ -191,8 +148,8 @@ chat replies: applying the rules while writing is enough there.
 3. Rewrite each hit, then re-check the rewrite against all six. Removing a
    calque by compressing further moves the defect into category 2, it does not
    remove it.
-4. Last check on the whole text: every jargon term defined at first use, no English
-   term that has an established French one, every sentence has a subject and a verb.
+4. Last check on the whole text: no English term that has an established French
+   one, every sentence has a subject and a verb.
 5. Grill the sentences you found yourself admiring. A sentence that struck you
    as tight, elegant or well-turned while writing it is exactly the one to
    interrogate - the same way a design decision gets questioned before it is
@@ -218,13 +175,6 @@ chat replies: applying the rules while writing is enough there.
 - An adjective doing the work of a noun (« Fréquent et petit vaut mieux... »)
 - A colon or a dash standing in for the verb
 - An abstract noun carrying the sentence: valeur, impact, niveau, dimension
-- A jargon term used now, explained later, or never
-- A named person, framework, bare acronym/initialism or internal shorthand term
-  with no gloss at first use, even if an appendix explains it or the acronym is
-  well known inside the field
-- A list of several bare names in one clause where some never come back with
-  a gloss anywhere else in the document
-- A sentence you could cut in two with a period and lose nothing
 - A cleft sentence, elliptical antithesis, subject-verb-splitting
   parenthetical, or other rhetorical construction kept over its plain
   rewrite without the rhetoric being clearer
@@ -236,18 +186,9 @@ chat replies: applying the rules while writing is enough there.
 ## Common Mistakes
 
 - Shortening a clumsy sentence instead of rewriting it - defect 2 replaces defect 1
-- Defining a term two lines after its first use and calling it defined
 - Treating « toxique », « asymétrique », « indirect » as explanations
 - Treating jargon as a management-only problem - a legal term of art
   (« contradictoire ») or a trade word (« pousse ») needs the same gloss
-- Treating a bibliography or appendix entry as a definition the body text can
-  skip - the reader meets the term in the body first
-- Treating a trade acronym (PMI, INVEST, SRD) as self-explanatory because
-  specialists in the field all recognize it - the test is whether the sentence
-  itself says what it stands for, never whether this reader would stumble on it
-- Treating a name in a list as covered because the list around it says "des
-  auteurs" - a category word glosses the list's shape, not any one name's
-  contribution
 - Swapping a precise term for a more idiomatic-sounding one and drifting the
   meaning in the process - « ne vaut plus rien » is not « ne vaut rien »
 - Rewriting a sentence that had no defect, for style alone
