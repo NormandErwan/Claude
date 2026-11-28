@@ -16,7 +16,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ### rules-fire-reliably: Make the skills CLAUDE.md names fire when their situation arises
 - **Goal:** a skill or rule that `CLAUDE.md` names loads in the situation it targets, on every model the owner uses.
 - **Done when:**
-  - [ ] the miss rate of `verify-sources`, dated names and `backlog` on Haiku is measured, and each is fixed or left with the owner's reason in `PROVENANCE.md`
+  - [ ] the miss rate of `verify-sources`, `write-documents` (dated names) and `backlog` on Haiku is measured, and each is fixed or left with the owner's reason in `PROVENANCE.md`
 - **Tasks:**
   - [ ] verify-sources-not-firing
   - [ ] plugin-eval-fidelity-gap
