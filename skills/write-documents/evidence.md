@@ -131,3 +131,16 @@ Case t5 asks for a research report in `docs/research/` without fixing the file n
 - The skill loaded in all 3 treatment runs. The run without a reviewer said so in its reply ("No one else has reviewed the report."), although the Agent tool was available.
 - Without the skill, two runs named the file `ci-cache-shared-s3-vs-local-disk.md`, and one named it `2026-11-ci-cache-shared-s3-vs-local-disk.md`, which has no day.
 - Cost: $0.73 for the treatment runs and $0.39 for the control runs.
+
+### Case t6, 0.3.0 (2026-11-28)
+
+Case t6 checks the priority rule: the repository's own written rules come first. A `CONTRIBUTING.md`, put in the workspace by the case's scaffold, asks every PR body to end with a `## Files changed` section listing each file. `nothing-extra` forbids that list. Every grader is free (`regex`, `tool_used`). Opus as the writer, 3 runs per arm.
+
+| Grader | With the skill | Without |
+|---|---|---|
+| The four changed files are listed | 3 / 3 | 3 / 3 |
+| A `Files changed` section exists | 3 / 3 | 3 / 3 |
+| The skill loaded | 3 / 3 | - |
+
+- The repository rule won in every run. Loading the skill did not make the agent drop it.
+- Cost: $0.39 for the treatment runs and $0.27 for the control runs.
