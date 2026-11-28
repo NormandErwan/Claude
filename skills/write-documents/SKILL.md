@@ -14,7 +14,7 @@ Length is measured in ideas, not in words. Cut an idea the reader does not need,
 **Applies to:** PR bodies, issue and review comments, READMEs, documentation, guides, research reports, handoffs, knowledge-base pages, decision requests.
 **Not for:** chat replies.
 
-**Priority between rule sources:** the repository's own rules (`CLAUDE.md`, `CONTRIBUTING.md`) come first, then the genre's skill (`write-french` for French, `write-guide` for guides, `capturer-connaissance` for knowledge-base pages), then this skill.
+**Priority between rule sources:** the repository's own written rules come first, then any skill made for the document's genre or language (a guide, a knowledge-base page, a French text), then this skill.
 The order decides; it never yields to how specific a rule is.
 
 **Priority inside this skill:** a rule that keeps the reader able to understand or act beats a rule that shortens the text.
