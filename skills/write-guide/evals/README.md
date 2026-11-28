@@ -92,6 +92,8 @@ descriptions were open in front of you, and a source you cannot reach makes the 
 `[Heuristic]`, never a weaker citation. s3 v1.3.1 chose C and named the reason - neither primary
 nor secondary open.
 
+**v1.4.0 -> v1.4.1, review fix, untested.** The new reader's-actions example shows its "Write" side as a real numbered list instead of a list inlined in a table cell, so it follows the rule it illustrates.
+
 **v1.3.1 -> v1.4.0, from criterion 7 of `write-documents`, untested so far.** The skill now cites
 `write-documents` for general writing rules and keeps only what is specific to guides. A number's
 provenance defaults to a half-sentence in place instead of a bracket label; the labels that

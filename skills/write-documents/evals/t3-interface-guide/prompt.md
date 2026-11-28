@@ -1,5 +1,5 @@
 ---
-description: "Target criterion: form-by-use (spec rule `form-by-use`). Completeness checklist: graders/completeness-*.md."
+description: "Target criterion: form-by-use (rule `form-by-use`). Completeness checklist: graders/completeness-*.md."
 model: opus
 runs: 2
 max_turns: 10

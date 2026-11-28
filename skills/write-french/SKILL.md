@@ -1,6 +1,6 @@
 ---
 name: write-french
-version: 1.7.0
+version: 1.7.1
 description: "Use when the output is French - a chat reply in French, or a French markdown deliverable such as a guide, a report or a synthesis - including when the user writes in French and expects French back. Prevents French that reads as translated English: word-for-word calques, sentences compressed until the meaning is gone, jargon used before it is defined, invented turns of phrase."
 ---
 
@@ -34,8 +34,8 @@ README files and manifests - English by repo rule.
 
 Test: was a subject, a verb, an article, a preposition or a linking word that
 carries the meaning cut to shorten the sentence? Put it back. The `write-documents`
-rule `nothing-extra` owns this floor: cut an idea the reader does not need,
-never a word a sentence needs. The test also applies to French chat replies.
+Overview owns this floor: cut an idea the reader does not need, never a word a
+sentence needs. The test also applies to French chat replies.
 
 ## The Six Defects
 
@@ -78,6 +78,10 @@ Test: could the sentence itself say, in French, what this reference stands for
 and why it is here? If not, the reference is undefined. The `write-documents`
 rule `define-terms` owns this defect, named persons, acronyms and lists of names
 included. The test also applies to French chat replies.
+
+Stricter than `define-terms`: in French text, no reader is exempt. A term the
+reader uses every day, or a standard of their field, still gets its gloss. A
+field-fluent writer does not see their own jargon as jargon (`evidence.md`).
 
 French-specific: an English term with an established French equivalent gets the
 French word in prose. This covers a repository's own English term (a file's

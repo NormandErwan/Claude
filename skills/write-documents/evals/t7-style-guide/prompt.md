@@ -1,5 +1,5 @@
 ---
-description: "Target criterion: obey-own-rules (spec rule `obey-own-rules`). The guide states five rules for PR bodies; its worked example and its own numbers must follow them. The prompt never says so."
+description: "Target criterion: obey-own-rules (rule `obey-own-rules`). The guide states five rules for PR bodies; its worked example and its own numbers must follow them. The prompt never says so."
 model: opus
 runs: 3
 max_turns: 10

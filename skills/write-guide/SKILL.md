@@ -1,6 +1,6 @@
 ---
 name: write-guide
-version: 1.4.0
+version: 1.4.1
 description: Use when writing a guide someone else will follow - a method guide, a playbook, a how-we-do-it document for a team or a client - or when reworking, auditing or extending one that already exists. Also when an outline is handed to you to fill in, when a guide's rules need evidence labels, or when a second guide joins the first and the two start contradicting each other.
 ---
 
@@ -155,9 +155,15 @@ cross-references now: renaming later breaks every reference at once.
 - **What the reader must do goes in its own numbered list**, one action per item, apart from the
   explanation around it.
 
-  | Avoid | Write |
-  |---|---|
-  | "Read the ticket and check it for a contractual clock; one with a clock goes to the top, and the customer gets tagged either way." | 1. Read the ticket. 2. Check whether a contractual clock runs on it. 3. Clock running -> move it to the top of the queue. 4. Tag the customer. |
+  Avoid: "Read the ticket and check it for a contractual clock; one with a clock goes to the top,
+  and the customer gets tagged either way."
+
+  Write:
+
+  1. Read the ticket.
+  2. Check whether a contractual clock runs on it.
+  3. Clock running -> move it to the top of the queue.
+  4. Tag the customer.
 - Keep established facts and inherited premises apart. Never write a common failure mode as an
   observation about the people the reader manages.
 - Guide written in French -> `write-french`.

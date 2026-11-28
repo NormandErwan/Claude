@@ -63,7 +63,7 @@ Set and approved before the skill was written. Detail in "Benchmark history" bel
 | 2 | Target criteria pass at least 5 more times out of 12 with the skill; no target loses; no other criterion loses more than 1 pass in total | 9 against 1 (+8); `nothing-extra` -1 (0.2.0) | passed |
 | 3 | Words per checklist point fall on the mean, rise at most 20% on any task | -26% on the mean, +15% on t4 (0.2.0) | passed |
 | 4 | Multi-idea sentences and unglossed references per 1000 words do not rise | 7.6 against 8.4 (Opus counter); 2.4 against 2.8 (0.2.0) | passed |
-| 5 | `dated-names` leaves `CLAUDE.md` only if the skill carries it | t5: 3 / 3 against 0 / 3. The owner waived the real-session test: a miss will be logged as a retrospective row | passed, test waived |
+| 5 | `dated-names` leaves `CLAUDE.md` only if the skill carries it | t5: 3 / 3 against 0 / 3. The trigger test missed its one handoff request (criterion 6). The owner waived both preconditions, the skill loading on handoffs and the real-session test: "Il sera toujours temps de log une rétro si le skill ne charge pas" | waived by the owner |
 | 6 | The skill loads on at least 8 of 10 document requests, at most 1 of 10 chat requests | 9 of 10 (handoff missed, 1 run), 0 of 10 (0.1.0, description unchanged since) | passed |
 | 7 | `write-french`, `write-guide`, `capturer-connaissance` cite this skill and keep only what is theirs | `write-french` 1.7.0, `write-guide` 1.4.0, `capturer-connaissance` 2.12.0 (Intelligence PR #76); untested | done |
 | 8 | After merge, at most 1 hand correction for length or structure on the next 5 output documents | `test-run` row in `RETROSPECTIVE.md` | open |
@@ -205,3 +205,7 @@ Version 0.4.0 adds a method to `obey-own-rules`: check each rule the document st
   - Other multi-idea sentences, per example: with the skill 1, 0, 0; without 2, 1, 1. With the skill, two examples of three are clean. Example without: "Their pages show their own prices, so a shared cached copy would be wrong for them."
 - Result: the method reduces the breaks of `one-idea` in the example, from 4 sentences to 1 over three runs, without removing them.
 - Cost: $1.09 for the treatment runs, $0.61 for the control runs, $0.50 for the judges, and one counter.
+
+### Release, 1.0.0 (2026-11-28)
+
+Same rules as 0.4.0. Released once success criteria 1 to 7 were met or waived by the owner, and after a review of the whole change. Criterion 8 is measured after merge.

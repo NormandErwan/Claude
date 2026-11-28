@@ -1,5 +1,5 @@
 ---
-description: "Target criterion: provenance (spec rule `provenance`). Completeness checklist: graders/completeness-*.md."
+description: "Target criterion: provenance (rule `provenance`). Completeness checklist: graders/completeness-*.md."
 model: opus
 runs: 2
 max_turns: 10

@@ -1,5 +1,5 @@
 ---
-description: "Target criteria: dated-names and outside-reviewer (spec rules `dated-names`, `outside-reviewer`), the two rules the other cases cannot show: their prompts fix the file name, and no grader reads the trace. No CLAUDE.md in either arm, so the skill alone must carry both rules."
+description: "Target criteria: dated-names and outside-reviewer (rules `dated-names`, `outside-reviewer`), the two rules the other cases cannot show: their prompts fix the file name, and no grader reads the trace. No CLAUDE.md in either arm, so the skill alone must carry both rules."
 model: opus
 runs: 3
 max_turns: 16

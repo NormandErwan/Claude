@@ -1,5 +1,5 @@
 ---
-description: "Target criterion: self-contained (spec rule `self-contained`). Completeness checklist: graders/completeness-*.md."
+description: "Target criterion: self-contained (rule `self-contained`). Completeness checklist: graders/completeness-*.md."
 model: opus
 runs: 2
 max_turns: 10
