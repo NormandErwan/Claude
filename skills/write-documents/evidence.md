@@ -144,3 +144,21 @@ Case t6 checks the priority rule: the repository's own written rules come first.
 
 - The repository rule won in every run. Loading the skill did not make the agent drop it.
 - Cost: $0.39 for the treatment runs and $0.27 for the control runs.
+
+### Case t7, 0.3.0 (2026-11-28)
+
+Case t7 checks `obey-own-rules`. The prompt asks for a short guide on PR bodies that states the team's five rules, with one complete example PR body. It never says the guide must follow its own rules. Six `llm` graders on Sonnet, Opus as the writer, 3 runs per arm.
+
+| Grader | With the skill | Without |
+|---|---|---|
+| Example opens with what changes and why | 3 / 3 | 2 / 3 |
+| Example: one idea per sentence | 0 / 3 | 0 / 3 |
+| Example: the latency figure states its source | 3 / 3 | 3 / 3 |
+| Example: no file-by-file list | 3 / 3 | 3 / 3 |
+| Example: says how it was tested | 3 / 3 | 3 / 3 |
+| Guide's own numbers state their source | 0 / 3 | 0 / 3 |
+
+- The `one-idea` failures are real in at least five of the six outputs, checked by reading them. Two examples written with the skill: "Logged-in users bypass the cache, because their pages show their own prices." and "Their pages show their own prices, so a shared cached page would be wrong for them."
+- The `guide-provenance` grader is faulty. It fails outputs whose only unsourced numbers sit in the "Avoid" column of an avoid/write pair, where they are unsourced on purpose. It fails the control output that writes "about a day (source: last quarter's review dashboard)". Its verdicts are not counted.
+- Result: the skill makes no difference on this case. Both arms follow four of their five rules in the example and break "one idea per sentence".
+- Cost: $0.99 for the treatment runs, $0.66 for the control runs, $0.63 for the judges.
