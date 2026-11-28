@@ -1,6 +1,6 @@
 ---
 name: write-documents
-version: 0.3.0
+version: 0.4.0
 description: Use when writing or revising a document someone will read outside the chat - a PR body, a GitHub issue or comment, a README or docs page, a user guide, a research report, a handoff, a knowledge-base page, or a message asking someone to decide. Also when such a document runs long for what it delivers, buries its point, or needs a table or a diagram. Not for chat replies.
 ---
 
@@ -142,6 +142,8 @@ flowchart LR
 ## 4. Before delivering
 
 **`obey-own-rules`** - A document that states rules obeys them, its examples and format included.
+Before delivering, take each rule the document states, one at a time, and check every sentence of every example against it.
+Checking all the rules in one pass misses the ones you are not looking for.
 
 | Avoid | Write |
 |---|---|
