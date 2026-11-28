@@ -162,3 +162,20 @@ Case t7 checks `obey-own-rules`. The prompt asks for a short guide on PR bodies 
 - The `guide-provenance` grader is faulty. It fails outputs whose only unsourced numbers sit in the "Avoid" column of an avoid/write pair, where they are unsourced on purpose. It fails the control output that writes "about a day (source: last quarter's review dashboard)". Its verdicts are not counted.
 - Result: the skill makes no difference on this case. Both arms follow four of their five rules in the example and break "one idea per sentence".
 - Cost: $0.99 for the treatment runs, $0.66 for the control runs, $0.63 for the judges.
+
+### Case t7, 0.4.0 (2026-11-28)
+
+Version 0.4.0 adds a method to `obey-own-rules`: check each rule the document states, one at a time, against every sentence of every example. The `guide-provenance` grader now exempts avoid/write illustrations and the example itself. Same case, both arms rerun.
+
+| Grader | With the skill | Without |
+|---|---|---|
+| Example opens with what changes and why | 3 / 3 | 3 / 3 |
+| Example: one idea per sentence (`llm` grader) | 0 / 3 | 0 / 3 |
+| Example: latency source, no file list, testing | 3 / 3 each | 3 / 3 each |
+| Guide's own numbers state their source | 3 / 3 | 1 / 3 |
+
+- The `one-idea` grader fails example bodies that read clean, so its verdicts are not counted. An Opus counter, blind to the arm, quoted each multi-idea sentence of the six example bodies instead.
+  - It counted "We need it because the catalog database saturates at peak traffic." in five of the six. That sentence is the reason the guide's own rule 1 asks for, so it is left out of the comparison below.
+  - Other multi-idea sentences, per example: with the skill 1, 0, 0; without 2, 1, 1. With the skill, two examples of three are clean. Example without: "Their pages show their own prices, so a shared cached copy would be wrong for them."
+- Result: the method reduces the breaks of `one-idea` in the example, from 4 sentences to 1 over three runs, without removing them.
+- Cost: $1.09 for the treatment runs, $0.61 for the control runs, $0.50 for the judges, and one counter.
