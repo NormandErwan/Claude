@@ -1,0 +1,16 @@
+{
+  "name": "write-documents",
+  "version": "1.0.1",
+  "description": "Writes documents a person reads outside the chat - PR bodies, issues, READMEs, guides, research reports, handoffs, decision requests - so the reader gets the answer first and can act on it.",
+  "author": {
+    "name": "Erwan Normand"
+  },
+  "homepage": "https://github.com/NormandErwan/Claude",
+  "repository": "https://github.com/NormandErwan/Claude",
+  "license": "BSD-3-Clause",
+  "skills": ["./"],
+  "keywords": [
+    "technical-writing",
+    "documentation"
+  ]
+}
