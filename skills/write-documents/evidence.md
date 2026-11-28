@@ -88,3 +88,25 @@ Cost: $4.18 for the agent runs plus $2.98 for the judges, about $0.90 per graded
 - Gaps read in the outputs: t1 still states a measurement as a general fact before qualifying it ("The 429s are short-lived."); t2 still explains how the sync detects a local edit and checks a download, in its failure section.
 - Trigger test: loaded on 9 of 10 document requests (missed the handoff request) and on 0 of 10 chat requests; criterion 6 holds.
 - Cost: $11.48 agent runs and $6.95 judges for 24 outputs; $1.97 for the trigger test.
+
+### Full run, 0.2.0 (2026-11-28)
+
+Same cases, except `form-by-use`, now three `regex` graders (table, numbered list, figure). The skill loaded in all 12 treatment runs and in no control run. Passes out of 3, with / without:
+
+| Criterion | t1 PR body | t2 README section | t3 interface guide | t4 decision request |
+|---|---|---|---|---|
+| Target | `provenance` 1 / 1 | `self-contained` 3 / 0 | `form-by-use` 2 / 0 | `decision-context` 3 / 0 |
+| `answer-first` | 0 / 1 | 3 / 3 | 3 / 0 | 3 / 1 |
+| `nothing-extra` | 3 / 2 | 0 / 0 | 0 / 0 | 1 / 3 |
+| `self-contained` | 3 / 3 | (target) | 3 / 2 | 3 / 2 |
+| `provenance` | (target) | - | - | 3 / 3 |
+| `scope` | - | - | 1 / 0 | - |
+| `examples` | - | - | 3 / 3 | - |
+| Completeness points | 18 / 18 | 15 / 14 | 18 / 18 | 18 / 18 |
+| Words per checklist point | 63 / 95 | 67 / 78 | 191 / 302 | 83 / 72 |
+
+- Criterion 2 holds: the target criteria pass 9 times with the skill and once without (+8, 5 required); no task's target loses; summed over tasks, `nothing-extra` loses 1 pass (t4 -2, t1 +1), the allowed maximum.
+- Criterion 3 holds: words per checklist point fall from 137 to 101 on the mean (-26%) and rise on t4 only, by 15% (20% allowed).
+- Criterion 4 fails on one of its two counts, counted blind by two independent agents, each given 6 outputs of each arm: sentences carrying several ideas rise from 4.0 to 5.0 per 1000 words; unglossed references fall from 2.8 to 2.4. In absolute numbers the treatment has fewer multi-idea sentences (35 against 38) in documents 26% shorter. The two counters disagree: one finds 3.8 in both arms, the other 4.1 without and 6.6 with.
+- Remaining defects read in the outputs: t1 openings say what the PR does but not why; t4 messages restate the facts again in a rewritten backlog task and a step list; t2 and t3 still fail `nothing-extra` in both arms (pilot repositories, method lessons, name origins).
+- Cost: $11.15 agent runs and $6.62 judges.
