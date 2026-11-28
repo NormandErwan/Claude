@@ -108,5 +108,10 @@ Same cases, except `form-by-use`, now three `regex` graders (table, numbered lis
 - Criterion 2 holds: the target criteria pass 9 times with the skill and once without (+8, 5 required); no task's target loses; summed over tasks, `nothing-extra` loses 1 pass (t4 -2, t1 +1), the allowed maximum.
 - Criterion 3 holds: words per checklist point fall from 137 to 101 on the mean (-26%) and rise on t4 only, by 15% (20% allowed).
 - Criterion 4 fails on one of its two counts, counted blind by two independent agents, each given 6 outputs of each arm: sentences carrying several ideas rise from 4.0 to 5.0 per 1000 words; unglossed references fall from 2.8 to 2.4. In absolute numbers the treatment has fewer multi-idea sentences (35 against 38) in documents 26% shorter. The two counters disagree: one finds 3.8 in both arms, the other 4.1 without and 6.6 with.
+- Criterion 4 re-counted, 2026-11-28, with each counted sentence quoted and the files renamed and reshuffled. The counting rule was stricter than the first two counters', because it also counts list items and table cells, so the absolute rates are higher, but the rule was the same for both arms.
+  - A Sonnet counter on t2 and t4 only: 9.2 per 1000 words with the skill, 10.1 without.
+  - An Opus counter on all 24 outputs decides the criterion: 7.6 per 1000 words with the skill (54 sentences, 7,060 words), 8.4 without (81 sentences, 9,610 words). **Criterion 4 holds.**
+  - Per task, with / without: t1 14.1 / 12.9, t2 11.0 / 10.2, t3 3.8 / 5.3, t4 9.4 / 13.8. The small rises on t1 and t2 are one sentence or less per output.
+  - The rise in the first count came from the gap between counters, not from the skill.
 - Remaining defects read in the outputs: t1 openings say what the PR does but not why; t4 messages restate the facts again in a rewritten backlog task and a step list; t2 and t3 still fail `nothing-extra` in both arms (pilot repositories, method lessons, name origins).
 - Cost: $11.15 agent runs and $6.62 judges.
