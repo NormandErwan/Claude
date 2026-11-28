@@ -47,8 +47,8 @@ slip through.
 | token-codebase-exploration | native | no | - | - | - |
 | token-file-ops | native | no | - | - | - |
 | verify-sources | native | yes | 1.5.2 | `b0f58f410a` | - |
-| write-documents | native | yes | 0.4.0 | `3404b84a7e` | - |
-| write-french | native | yes | 1.7.0 | `b08ab6c3df` | - |
+| write-documents | native | yes | 1.0.0 | `87e2d03ffa` | - |
+| write-french | native | yes | 1.7.1 | `14b3ba3ff5` | - |
 | write-guide | native | no | - | - | - |
 | api-and-interface-design | skills.txt `addyosmani/agent-skills` | no | - | - | - |
 | browser-testing-with-devtools | skills.txt `addyosmani/agent-skills` | no | - | - | - |
