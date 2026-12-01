@@ -56,9 +56,8 @@ In the consumer repo:
    that fresh clone, which installs the skills in `skills.txt`. Only the thin bootstrap is copied, so the installer
    updates itself afterwards without consumers re-copying anything. A repo set
    up before it existed needs this one re-copy to get the skills at all.
-   The idle handoff is optional, for a repository only you work in: see
-   [Idle handoff](#idle-handoff). Without it, delete the `UserPromptSubmit` entry from the
-   `.claude/settings.json` of step 1.
+   The idle handoff is optional: see [Idle handoff](#idle-handoff). Without it, delete the
+   `UserPromptSubmit` entry from the `.claude/settings.json` of step 1.
 3. Add to `.gitignore` - the generated files are never committed:
    ```
    .claude/CLAUDE.md
