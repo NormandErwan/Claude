@@ -48,16 +48,16 @@ In the consumer repo:
      "ask": ["Bash(git push *--force*)", "Bash(git push -f *)", "Bash(git push * -f)", "Bash(git push * -f *)"]
    }
    ```
-   A `+branch` refspec force-pushes with no flag and slips past `ask`. Protect
-   the trunk on GitHub too, and turn on Settings > General > Pull Requests > "Automatically
-   delete head branches".
+   A `+branch` refspec force-pushes with no flag and slips past `ask`: protect the trunk on
+   GitHub too (see [Owner steps](#owner-steps)).
 2. Copy `templates/hooks/session-start.sh` to `.claude/hooks/session-start.sh`
    (keep it executable) - clones this repo fresh each session, refreshes the
    generated files, then runs `templates/hooks/install-skills.sh` from
    that fresh clone, which installs the skills in `skills.txt`. Only the thin bootstrap is copied, so the installer
    updates itself afterwards without consumers re-copying anything. A repo set
    up before it existed needs this one re-copy to get the skills at all.
-   Also copy `templates/hooks/idle-handoff.sh` - see [Idle handoff](#idle-handoff).
+   The idle handoff is optional: see [Idle handoff](#idle-handoff). Without it, delete the
+   `UserPromptSubmit` entry from the `.claude/settings.json` of step 1.
 3. Add to `.gitignore` - the generated files are never committed:
    ```
    .claude/CLAUDE.md
@@ -82,7 +82,14 @@ In the consumer repo:
    project's own stack. The hook installs them with this repo's, before the Skill roster
    freezes. They used to auto-trigger from this repo's `CLAUDE.md`, but most consumer projects
    never need any given one, so keeping them in the always-loaded file cost every session
-   regardless of relevance (see `PROVENANCE.md`'s 2026-09-08 rows).
+   regardless of relevance (see `PROVENANCE.md`'s 2026-09-08 rows). Start the file with a
+   comment saying the hook also installs this repo's own `skills.txt`, linked, so readers list
+   only what the consumer adds:
+   ```
+   # Installed every session by the SessionStart hook: <upstream repo> <skill>...
+   # The hook also installs every skill listed in NormandErwan/Claude's own skills.txt:
+   # https://github.com/NormandErwan/Claude/blob/main/skills.txt - list here only what this repo adds.
+   ```
 
    | Need | `skills.txt` line |
    |---|---|
@@ -104,10 +111,22 @@ repo's own `README.md`, `CLAUDE.web.md`, and `SKILLS.md` stay here only
 
 See `NormandErwan/Accounts` for a working example.
 
+### Owner steps
+
+GitHub settings an agent cannot change: hand them to the repository owner at the end of a setup.
+
+1. Protect the trunk: a branch ruleset targeting it, with "Restrict deletions" and "Block
+   force pushes" on ([how to create one](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)).
+   Check: `git push --force` to the trunk is rejected. Undo: delete the ruleset.
+2. Settings > General > Pull Requests > tick "Automatically delete head branches".
+   Check: a merged PR's branch disappears. Undo: untick it.
+
 ## Idle handoff
 
 A cloud session left alone for 50 minutes writes a handoff and sends it to you, so the work
 survives the container being reclaimed. Cloud sessions only: the hook is silent elsewhere.
+Optional: it is your personal automation, so enable it only in a repository no other
+contributor works in.
 
 Design and limits:
 [`docs/research/2026-11-23-idle-handoff-hook.md`](docs/research/2026-11-23-idle-handoff-hook.md).
