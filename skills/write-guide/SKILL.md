@@ -1,6 +1,6 @@
 ---
 name: write-guide
-version: 1.4.1
+version: 1.5.0
 description: Use when writing a guide someone else will follow - a method guide, a playbook, a how-we-do-it document for a team or a client - or when reworking, auditing or extending one that already exists. Also when an outline is handed to you to fill in, when a guide's rules need evidence labels, or when a second guide joins the first and the two start contradicting each other.
 ---
 
