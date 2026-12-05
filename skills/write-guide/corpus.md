@@ -12,7 +12,7 @@ is decided - retrofitting it costs a rewrite of both.
 | **Ownership of notions** | One table: notion, owning guide, guides that refer to it. Without it, three guides define the same notion three ways in three sessions |
 | **Shared conventions in an artifact** | Evidence labels, template, calibration, worked examples - in their own file, referenced by each guide. Written into each guide instead, they diverge on the first edit (`prevent-drift`) |
 | **Order of writing is not order of use** | Write where the pain is, number by how they will be read |
-| **One document type per page** | Tutorial, how-to guide, reference and explanation each get their own pages (Diátaxis), ordered by the reader's tasks, not the subject's outline. Mixed, one task sends the reader across several pages |
+| **One document type per page** | Tutorial, how-to guide, reference and explanation each get their own pages (Diátaxis), ordered by the reader's tasks, not the subject's outline. When types share a page, one task sends the reader across several pages |
 
 **The owner builds, everyone else refers.** A guide that borrows a notion names its owner and its
 exact location; it never restates the definition, however tempting the one-line summary.
