@@ -41,7 +41,7 @@ slip through.
 |---|---|---|---|---|---|
 | guide-decision | native | yes | 1.1.0 | `2ee6133ad3` | - |
 | guide-purchase | native | yes | 1.1.0 | `8f10c06aa7` | - |
-| handoff | fork of `mattpocock/skills@skills/productivity/handoff` | yes | 1.4.0 | `bdeade5eb4` | `5beb35b040` |
+| handoff | fork of `mattpocock/skills@skills/productivity/handoff` | yes | 1.5.0 | `16915401ed` | `4536c43243` |
 | search-first | fork of `affaan-m/ECC@skills/search-first` | yes | 1.0.2 | `1a31dd78a1` | `90606c8315` |
 | teach | fork of `mattpocock/skills@skills/productivity/teach` | yes | 1.1.0 | `c6c8287ecf` | `5beb35b040` |
 | token-codebase-exploration | native | no | - | - | - |
@@ -76,7 +76,7 @@ slip through.
 | context-engineering | skills.txt `addyosmani/agent-skills` | no | - | - | - |
 | doubt-driven-development | skills.txt `addyosmani/agent-skills` | no | - | - | - |
 | using-agent-skills | skills.txt `addyosmani/agent-skills` | no | - | - | - |
-| grilling | skills.txt `mattpocock/skills@skills/productivity/grilling` | yes | upstream | - | `7739eaed7f` |
+| grilling | skills.txt `mattpocock/skills@skills/productivity/grilling` | yes | upstream | - | `72188b29f4` |
 | research | skills.txt `mattpocock/skills@skills/engineering/research` | yes | upstream | - | `7739eaed7f` |
 | backlog | skills.txt `NormandErwan/claude-casebook` | no | - | - | - |
 | find-cause | skills.txt `NormandErwan/claude-casebook@plugins/find-cause/skills/find-cause` | yes | upstream | - | `aa1d7bbaeb` |
