@@ -149,7 +149,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Out of scope:** the runner-fidelity question, task `plugin-eval-fidelity-gap`.
 
 ### readme-consumer-claude-md: Document the structure of a consumer's root CLAUDE.md
-- **Status:** ready
+- **Status:** in progress (claude/reduce-initial-context-ph02db)
 - **Context:** owner, 2026-12-06, from a Blogpaper session on reducing context. `README.md` section `Adding this repo to another project` says how to wire the hook, but not what the consumer's own root `CLAUDE.md` holds. Blogpaper's (`NormandErwan/Blogpaper` `CLAUDE.md`, branch `ccr-dd17159c-mxa3ql`) is a working example: `Session Bootstrap`, then `Project` with the build command, `Layout` and `Conventions`. It holds only what the generated `.claude/CLAUDE.md` does not, and points to the README for user-facing facts.
 - **Next:** add a step to `README.md` `Adding this repo to another project` giving the sections a consumer's root `CLAUDE.md` holds, each with one line on what goes in it, and link Blogpaper's as the example.
 - **Done when:**
@@ -168,3 +168,12 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   1. Remove it from claude.ai: Settings > Capabilities > Skills, the skill's menu, Delete.
      - Check: a new cloud session no longer lists `anthropic-skills:<name>`.
      - Undo: upload the skill's folder again from this repo's `skills/` or its upstream repo.
+
+### slim-claude-md: Move situational rules out of CLAUDE.md into documents it cites
+- **Status:** ready
+- **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidates: `Bootstrap` (fires at session start or on an install failure) and `Retrospective` (fires on a correction), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules.
+- **Next:** list each `CLAUDE.md` rule with its trigger; mark those whose trigger is rare or tied to one file, and propose to the owner which move out and where.
+- **Done when:**
+  - [ ] The owner chose which rules move.
+  - [ ] Each moved rule has a cited pointer left in `CLAUDE.md`, and its A/B result or the owner's waiver is in its `PROVENANCE.md` row.
+  - [ ] `CLAUDE.web.md` stays in step per `CONTRIBUTING.md`.
