@@ -157,17 +157,17 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] It says what stays out: rules already in this repo's `CLAUDE.md`, facts the consumer's README states.
 
 ### trim-skill-rosters: Remove duplicate skills and install only those a consumer uses
-- **Status:** ready
-- **Context:** owner, 2026-12-06, from a Blogpaper session on reducing context. A consumer session lists 48 installed skills (about 6,100 tokens of descriptions, measured with `/context` in Blogpaper on 2026-12-06) and 14 of them a second time as `anthropic-skills:*`, at under 20 tokens each: find-cause, grilling, guide-decision, guide-purchase, handoff, research, search-first, teach, token-codebase-exploration, token-file-ops, verify-sources, write-documents, write-french, write-skill. `skills.txt` itself holds no duplicate: the second copies come from the owner's claude.ai skills. `addyosmani/agent-skills *` installs every skill of that repo, including ones a Hugo theme never uses (deprecation-and-migration, observability-and-instrumentation, api-and-interface-design...).
-- **Next:** the gain is clarity more than size (duplicates cost about 300 tokens, the whole roster about 1% of a 1M window); decide with the owner which copy of each duplicate stays (repo install or claude.ai), then replace `addyosmani/agent-skills *` in `skills.txt` with an explicit list of the skills every consumer needs, leaving the rest to each consumer's own `skills.txt`.
+- **Status:** owner steps pending
+- **Context:** owner, 2026-12-06, from a Blogpaper session on reducing context. A consumer session listed 48 installed skills (about 6,100 tokens of descriptions, measured with `/context` in Blogpaper on 2026-12-06) and 14 of them a second time as `anthropic-skills:*`, at under 20 tokens each. Owner decisions: keep those duplicates, except `token-file-ops` and `token-codebase-exploration`, which are not meant to be on claude.ai (`SKILLS.md` marks them `Web: no`); `skills.txt` names a core of skills, the rest goes to each consumer's own `skills.txt` ([PR#163](https://github.com/NormandErwan/Claude/pull/163)).
+- **Next:** once the owner confirms the steps below worked, delete this task.
 - **Done when:**
-  - [ ] A fresh consumer session lists each skill once.
-  - [ ] `skills.txt` names its `addyosmani/agent-skills` skills one by one.
-  - [ ] The README says a consumer adds project-specific skills in its own `skills.txt`.
-- **Owner steps:** before the PR merges, for each duplicate the owner chooses to keep only in the repo
-  1. Remove it from claude.ai: Settings > Capabilities > Skills, the skill's menu, Delete.
-     - Check: a new cloud session no longer lists `anthropic-skills:<name>`.
-     - Undo: upload the skill's folder again from this repo's `skills/` or its upstream repo.
+  - [ ] A fresh consumer session lists `token-file-ops` and `token-codebase-exploration` once.
+  - [x] `skills.txt` names its `addyosmani/agent-skills` skills one by one.
+  - [x] The README says a consumer adds project-specific skills in its own `skills.txt`.
+- **Owner steps:** after the PR merges
+  1. Remove `token-file-ops` and `token-codebase-exploration` from claude.ai: Settings > Capabilities > Skills, each skill's menu, Delete.
+     - Check: a new cloud session no longer lists `anthropic-skills:token-file-ops` nor `anthropic-skills:token-codebase-exploration`.
+     - Undo: upload the skill's folder again from this repo's `skills/`.
 
 ### slim-claude-md: Move situational rules out of CLAUDE.md into documents it cites
 - **Status:** ready

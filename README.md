@@ -32,7 +32,7 @@ A plugin's `version` in `plugin.json` matches its `SKILL.md` (CI checks).
 
 Consumer repos pull this repo's `CLAUDE.md` and `skills/` fresh at every
 session start via a `SessionStart` hook - no subtree, no submodule, no
-manual sync. The same hook installs the skills in `skills.txt` (among them
+manual sync. The same hook installs the skills in `skills.txt` (among them a core of
 [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills)) before
 the first turn: a skill installed mid-session is never invocable, because the
 roster froze at session start.
@@ -54,6 +54,31 @@ In the consumer repo:
    ```
    A `+branch` refspec force-pushes with no flag and slips past `ask`: protect the trunk on
    GitHub too (see [Owner steps](#owner-steps)).
+   Optionally deny more of what a cloud session loads but a code session rarely uses (about
+   15,000 tokens together, estimated 2026-12-06). Keep `send_later` and `delete_trigger`: the
+   [idle handoff](#idle-handoff) needs them. Connectors come from your claude.ai account: deny
+   only those you have.
+   ```json
+   "deny": [
+     "mcp__claude-artifacts",
+     "mcp__claude-code-remote__create_environment",
+     "mcp__claude-code-remote__update_environment",
+     "mcp__claude-code-remote__switch_environment",
+     "mcp__claude-code-remote__create_trigger",
+     "mcp__claude-code-remote__update_trigger",
+     "mcp__claude-code-remote__fire_trigger",
+     "mcp__claude-code-remote__get_trigger",
+     "mcp__claude-code-remote__list_triggers",
+     "mcp__claude-code-remote__list_computer_folders",
+     "mcp__claude-code-remote__request_computer_folder",
+     "mcp__Claude_Docs",
+     "mcp__PubMed",
+     "mcp__Microsoft_Learn"
+   ]
+   ```
+   Never driving one session from another: also deny `create_session`, `send_message`,
+   `list_sessions`, `get_session`, `list_events`, `interrupt_session` and `archive_session`
+   (same `mcp__claude-code-remote__` prefix).
 2. Copy `templates/hooks/session-start.sh` to `.claude/hooks/session-start.sh`
    (keep it executable) - clones this repo fresh each session, refreshes the
    generated files, then runs `templates/hooks/install-skills.sh` from
@@ -81,7 +106,7 @@ In the consumer repo:
       If the file cannot be read, stop and report the error before proceeding.
    ```
 
-5. Optionally list topic-specific skills in a root `skills.txt` in the consumer repo, same format
+5. List the skills the project's type needs in a root `skills.txt` in the consumer repo, same format
    as this repo's (`<repo> <skill>...`, or `<repo> *` for every skill under its `skills/`; one upstream repo per line), gated on the consumer
    project's own stack. The hook installs them with this repo's, before the Skill roster
    freezes. They used to auto-trigger from this repo's `CLAUDE.md`, but most consumer projects
@@ -95,8 +120,19 @@ In the consumer repo:
    # https://github.com/NormandErwan/Claude/blob/main/skills.txt - list here only what this repo adds.
    ```
 
+   This repo's `skills.txt` holds only the core every consumer needs. Pick the rest from this
+   table:
+
    | Need | `skills.txt` line |
    |---|---|
+   | Web UI, accessibility | `addyosmani/agent-skills frontend-ui-engineering accessibility-engineering browser-testing-with-devtools` (the last one needs the chrome-devtools MCP server) |
+   | Speed, Core Web Vitals | `addyosmani/agent-skills performance-optimization` |
+   | APIs, module boundaries | `addyosmani/agent-skills api-and-interface-design` |
+   | CI, deployment, production | `addyosmani/agent-skills ci-cd-and-automation shipping-and-launch observability-and-instrumentation` |
+   | Removing or migrating a system | `addyosmani/agent-skills deprecation-and-migration` |
+   | A written quality bar (`CONSTRAINTS.md`) | `addyosmani/agent-skills constraint-driven-development` |
+   | Claude Code hooks | `NormandErwan/claude-casebook write-hook` |
+   | Research notes in the repo, plan grilling | `mattpocock/skills research grilling` |
    | .NET/C#/Blazor work | `aaronontheweb/dotnet-skills <skill>...` - name the skills you need (e.g. `modern-csharp-coding-standards efcore-patterns`; the name is the one in its `SKILL.md`, not its folder), a line with no skill name is skipped |
    | Web/frontend design work | `anthropics/skills frontend-design`, `arvindrk/extract-design-system extract-design-system` and `vercel-labs/agent-skills web-design-guidelines` |
    | Test design with 3+ combinable parameters | `omkamal/pypict-claude-skill pict-test-designer` |
