@@ -77,8 +77,9 @@ In the consumer repo:
    ]
    ```
    Never driving one session from another: also deny `create_session`, `send_message`,
-   `list_sessions`, `get_session`, `list_events`, `interrupt_session` and `archive_session`
-   (same `mcp__claude-code-remote__` prefix).
+   `list_sessions`, `list_events`, `get_event`, `interrupt_session`, `archive_session`,
+   `unarchive_session`, `set_session_title` and `set_session_tags` (same
+   `mcp__claude-code-remote__` prefix). Keep `get_session`: it tells which model runs.
 2. Copy `templates/hooks/session-start.sh` to `.claude/hooks/session-start.sh`
    (keep it executable) - clones this repo fresh each session, refreshes the
    generated files, then runs `templates/hooks/install-skills.sh` from
