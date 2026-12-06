@@ -147,3 +147,24 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] a dated research file compares the two procedures, tier by tier, with sources
   - [ ] each idea worth adopting is either applied in a PR or filed as its own task
 - **Out of scope:** the runner-fidelity question, task `plugin-eval-fidelity-gap`.
+
+### readme-consumer-claude-md: Document the structure of a consumer's root CLAUDE.md
+- **Status:** ready
+- **Context:** owner, 2026-12-06, from a Blogpaper session on reducing context. `README.md` section `Adding this repo to another project` says how to wire the hook, but not what the consumer's own root `CLAUDE.md` holds. Blogpaper's (`NormandErwan/Blogpaper` `CLAUDE.md`, branch `ccr-dd17159c-mxa3ql`) is a working example: `Session Bootstrap`, then `Project` with the build command, `Layout` and `Conventions`. It holds only what the generated `.claude/CLAUDE.md` does not, and points to the README for user-facing facts.
+- **Next:** add a step to `README.md` `Adding this repo to another project` giving the sections a consumer's root `CLAUDE.md` holds, each with one line on what goes in it, and link Blogpaper's as the example.
+- **Done when:**
+  - [ ] The setup section lists the root `CLAUDE.md` sections and what each holds.
+  - [ ] It says what stays out: rules already in this repo's `CLAUDE.md`, facts the consumer's README states.
+
+### trim-skill-rosters: Remove duplicate skills and install only those a consumer uses
+- **Status:** ready
+- **Context:** owner, 2026-12-06, from a Blogpaper session on reducing context. A consumer session lists 48 installed skills (about 6,100 tokens of descriptions, measured with `/context` in Blogpaper on 2026-12-06) and 14 of them a second time as `anthropic-skills:*`, at under 20 tokens each: find-cause, grilling, guide-decision, guide-purchase, handoff, research, search-first, teach, token-codebase-exploration, token-file-ops, verify-sources, write-documents, write-french, write-skill. `skills.txt` itself holds no duplicate: the second copies come from the owner's claude.ai skills. `addyosmani/agent-skills *` installs every skill of that repo, including ones a Hugo theme never uses (deprecation-and-migration, observability-and-instrumentation, api-and-interface-design...).
+- **Next:** the gain is clarity more than size (duplicates cost about 300 tokens, the whole roster about 1% of a 1M window); decide with the owner which copy of each duplicate stays (repo install or claude.ai), then replace `addyosmani/agent-skills *` in `skills.txt` with an explicit list of the skills every consumer needs, leaving the rest to each consumer's own `skills.txt`.
+- **Done when:**
+  - [ ] A fresh consumer session lists each skill once.
+  - [ ] `skills.txt` names its `addyosmani/agent-skills` skills one by one.
+  - [ ] The README says a consumer adds project-specific skills in its own `skills.txt`.
+- **Owner steps:** before the PR merges, for each duplicate the owner chooses to keep only in the repo
+  1. Remove it from claude.ai: Settings > Capabilities > Skills, the skill's menu, Delete.
+     - Check: a new cloud session no longer lists `anthropic-skills:<name>`.
+     - Undo: upload the skill's folder again from this repo's `skills/` or its upstream repo.
