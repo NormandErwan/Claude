@@ -106,6 +106,18 @@ In the consumer repo:
    1. Read and follow `.claude/CLAUDE.md`.
       If the file cannot be read, stop and report the error before proceeding.
    ```
+   Then add the project's own sections. They hold only what neither `.claude/CLAUDE.md` nor the
+   consumer's README says:
+   - `## Project`: what the project is, the command that checks a change (build, tests, lint),
+     and where CI runs it.
+     - `### Layout`: one line per directory or key file an agent edits; files never to edit
+       (vendored code) say so.
+     - `### Conventions`: the project's own rules, one per line, e.g. "new user-visible string ->
+       a key in every `i18n/*.yaml`".
+
+   Keep out rules this repo's `CLAUDE.md` already states (they load from `.claude/CLAUDE.md`),
+   and user-facing facts the README states: name the README section instead of copying it.
+   Example: [Blogpaper's `CLAUDE.md`](https://github.com/NormandErwan/blogpaper/blob/main/CLAUDE.md).
 
 5. List the skills the project's type needs in a root `skills.txt` in the consumer repo, same format
    as this repo's (`<repo> <skill>...`, or `<repo> *` for every skill under its `skills/`; one upstream repo per line), gated on the consumer

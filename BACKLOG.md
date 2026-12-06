@@ -148,27 +148,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] each idea worth adopting is either applied in a PR or filed as its own task
 - **Out of scope:** the runner-fidelity question, task `plugin-eval-fidelity-gap`.
 
-### readme-consumer-claude-md: Document the structure of a consumer's root CLAUDE.md
-- **Status:** in progress (claude/reduce-initial-context-ph02db)
-- **Context:** owner, 2026-12-06, from a Blogpaper session on reducing context. `README.md` section `Adding this repo to another project` says how to wire the hook, but not what the consumer's own root `CLAUDE.md` holds. Blogpaper's (`NormandErwan/Blogpaper` `CLAUDE.md`, branch `ccr-dd17159c-mxa3ql`) is a working example: `Session Bootstrap`, then `Project` with the build command, `Layout` and `Conventions`. It holds only what the generated `.claude/CLAUDE.md` does not, and points to the README for user-facing facts.
-- **Next:** add a step to `README.md` `Adding this repo to another project` giving the sections a consumer's root `CLAUDE.md` holds, each with one line on what goes in it, and link Blogpaper's as the example.
-- **Done when:**
-  - [ ] The setup section lists the root `CLAUDE.md` sections and what each holds.
-  - [ ] It says what stays out: rules already in this repo's `CLAUDE.md`, facts the consumer's README states.
-
-### trim-skill-rosters: Remove duplicate skills and install only those a consumer uses
-- **Status:** owner steps pending
-- **Context:** owner, 2026-12-06, from a Blogpaper session on reducing context. A consumer session listed 48 installed skills (about 6,100 tokens of descriptions, measured with `/context` in Blogpaper on 2026-12-06) and 14 of them a second time as `anthropic-skills:*`, at under 20 tokens each. Owner decisions: keep those duplicates, except `token-file-ops` and `token-codebase-exploration`, which are not meant to be on claude.ai (`SKILLS.md` marks them `Web: no`); `skills.txt` names a core of skills, the rest goes to each consumer's own `skills.txt` ([PR#163](https://github.com/NormandErwan/Claude/pull/163)).
-- **Next:** once the owner confirms the steps below worked, delete this task.
-- **Done when:**
-  - [ ] A fresh consumer session lists `token-file-ops` and `token-codebase-exploration` once.
-  - [x] `skills.txt` names its `addyosmani/agent-skills` skills one by one.
-  - [x] The README says a consumer adds project-specific skills in its own `skills.txt`.
-- **Owner steps:** after the PR merges
-  1. Remove `token-file-ops` and `token-codebase-exploration` from claude.ai: Settings > Capabilities > Skills, each skill's menu, Delete.
-     - Check: a new cloud session no longer lists `anthropic-skills:token-file-ops` nor `anthropic-skills:token-codebase-exploration`.
-     - Undo: upload the skill's folder again from this repo's `skills/`.
-
 ### restructure-contributing: Make CONTRIBUTING.md loadable by section and fill its gaps
 - **Status:** ready
 - **Context:** owner, 2026-12-06, from a `context-engineering` review of `CONTRIBUTING.md` ([report](docs/research/2026-12-06-contributing-context-review.md), [PR#163](https://github.com/NormandErwan/Claude/pull/163)). The owner chose all three goals: less reading per task (A), the missing rules (B), a structure ready for `slim-claude-md` (C). `context-engineering` left the `skills.txt` core in PR#163: the report says how to load it for this task.
