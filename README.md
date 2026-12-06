@@ -39,11 +39,15 @@ roster froze at session start.
 
 In the consumer repo:
 
-1. Copy `templates/settings.json` to `.claude/settings.json` - wires the hook.
-   Then add this `permissions` block to it: the `CLAUDE.md` git rules cannot remove the
+1. Copy `templates/settings.json` to `.claude/settings.json` - wires the hook. Its
+   `permissions.deny` drops the Artifacts connector's tools from the session context (about
+   6,400 tokens, measured with `/context` on 2026-12-06): code sessions publish no pages. A repo
+   set up before 2026-12-06 adds that `deny` line by hand: `settings.json` is not synced.
+   Then add these `allow` and `ask` lists to its `permissions` block: the `CLAUDE.md` git rules cannot remove the
    CLI's prompt, only a permission rule can. Force pushes still prompt (`ask` beats `allow`).
    ```json
    "permissions": {
+     "deny": ["mcp__claude-artifacts"],
      "allow": ["Bash(git add *)", "Bash(git switch -c *)", "Bash(git checkout -b *)", "Bash(git commit *)", "Bash(git push *)"],
      "ask": ["Bash(git push *--force*)", "Bash(git push -f *)", "Bash(git push * -f)", "Bash(git push * -f *)"]
    }
