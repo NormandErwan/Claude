@@ -169,6 +169,19 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
      - Check: a new cloud session no longer lists `anthropic-skills:token-file-ops` nor `anthropic-skills:token-codebase-exploration`.
      - Undo: upload the skill's folder again from this repo's `skills/`.
 
+### restructure-contributing: Make CONTRIBUTING.md loadable by section and fill its gaps
+- **Status:** ready
+- **Context:** owner, 2026-12-06, from a `context-engineering` review of `CONTRIBUTING.md` ([report](docs/research/2026-12-06-contributing-context-review.md), [PR#163](https://github.com/NormandErwan/Claude/pull/163)). The owner chose all three goals: less reading per task (A), the missing rules (B), a structure ready for `slim-claude-md` (C). `context-engineering` left the `skills.txt` core in PR#163: the report says how to load it for this task.
+- **Next:** load `context-engineering` per the report's last section, then do the report's order step 1 (index, single governed-file list, misplaced and ambiguous lines, `Skills` section, `skills.txt` core criterion), asking the owner which other gaps recent sessions hit.
+- **Done when:**
+  - [ ] `CONTRIBUTING.md` opens with an index mapping each task to its sections.
+  - [ ] The governed-file list is written once; `CLAUDE.md` cites it.
+  - [ ] A `Skills` section holds the `skills.txt` core criterion.
+  - [ ] The owner chose where `slim-claude-md`'s moved rules go (report, C2).
+  - [ ] Every rewritten rule kept its meaning, checked by an independent review (`CONTRIBUTING.md` `Rule maintenance`).
+  - [ ] No `context-engineering` line left in `skills.txt` on `main`.
+- **Out of scope:** `Testing a rule change` step 2: `plugin-eval-fidelity-gap` and `runner-rules-real-sessions` rewrite it.
+
 ### slim-claude-md: Move situational rules out of CLAUDE.md into documents it cites
 - **Status:** ready
 - **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidates: `Bootstrap` (fires at session start or on an install failure) and `Retrospective` (fires on a correction), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules.
