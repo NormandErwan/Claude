@@ -22,7 +22,66 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] plugin-eval-fidelity-gap
   - [ ] backlog-trigger-haiku
 
+### write-documents-revisions: Make write-documents load and hold on every document task, revisions included
+- **Goal:** `write-documents` loads whenever a document is written, extended, revised, condensed or audited, and a revision keeps every step and every reader action the document had.
+- **Done when:**
+  - [ ] the new trigger and behaviour cases pass with the skill and the baseline failures are recorded in `skills/write-documents/evidence.md`
+  - [ ] Blogpaper's README and docs rules carry the fixes the owner approved on 2026-12-07
+- **Tasks:**
+  - [ ] wd-revision-evals
+  - [ ] wd-revision-rules
+  - [ ] blogpaper-readme-repair
+  - [ ] skill-announced-invoked
+
 ## Tasks
+
+### wd-revision-evals: Add write-documents evals for adding to, condensing and auditing existing documents
+- **Status:** ready
+- **Context:** analysis of NormandErwan/Blogpaper#43, 2026-12-07 (rows of that date in `RETROSPECTIVE.md`, PR #165). Six sessions wrote README sections during feature tasks without loading the skill; a condensing request then merged user steps, rewrote text outside the task and cut sentences the reader acts on. The existing cases (`evals/t1`-`t7`, `evals/trigger/`) all ask for a new document. Owner decisions, 2026-12-07: cases built from real extracts of Blogpaper's README at commit `fe401bd` (Alerts section: commit `0dcff1e`), trimmed to what each case needs; this task writes the cases and runs the current skill on them to watch them fail. Cases:
+  - trigger, must load without naming the skill: a feature task that ends with "update the README"; "this README is too verbose, make it more concise"; "audit this doc".
+  - behaviour: (1) add a section to an existing README: short, keeps each reader action, other sections untouched; (2) condense one named section: only that section changes; (3) step-by-step Install kept: no step with two user actions, no merged steps; (4) condense the original Alerts section: i18n title keys, custom-title syntax and the colour property stay; (5) a fixture `CLAUDE.md` holding "no mechanism the reader does not act on", condense the "Publish only the images in use" section: which images stay published and the `figure` note stay; (6) audit a document: each defect named with its rule, document not rewritten.
+- **Next:** read `CONTRIBUTING.md` (Testing a rule change) and `.claude/skills/write-skill/evaluating-skills-with-subagents.md`, then write case (3) in the format of `evals/t6-repo-rule-priority` (`prompt.md`, `graders/`, `fixture.sh`).
+- **Done when:**
+  - [ ] 3 trigger cases and 6 behaviour cases exist under `skills/write-documents/evals/`
+  - [ ] a baseline run on the current skill (1.0.1) is recorded in `evidence.md` with its cost, and at least cases (2), (3) and (4) fail
+- **Out of scope:** changing `SKILL.md`.
+
+### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
+- **Status:** ready
+- **Blocked by:** wd-revision-evals
+- **Context:** owner decisions, 2026-12-07 (same analysis as `wd-revision-evals`). Approved changes, in this order:
+  - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
+  - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
+  - H: the section 4 checks run before a document is committed or posted, and leave a visible trace in the reply, one line per rule checked.
+  - D: `outside-reviewer` loses its escape clause when a subagent tool exists.
+  In Blogpaper's session `session_01RGXu8XGUSbfvEGi7wRtq22` the skill loaded at 07:21:14, the whole README was written 47 s later, and no rule name of section 4 appears before the commit.
+- **Next:** draft E's description with `write-skill`'s CSO guide, then run the trigger cases.
+- **Ruled out:**
+  - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
+- **Done when:**
+  - [ ] the trigger and behaviour cases of `wd-revision-evals` pass with the new version, results and cost in `evidence.md`
+  - [ ] `version` bumped and `SKILLS.md` updated per its header
+- **Out of scope:** the priority order between rule sources (C).
+
+### blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
+- **Status:** ready
+- **Context:** NormandErwan/Blogpaper#43 (branch `docs/condense-readme`, open). Owner decisions, 2026-12-07:
+  - D10: replace the docs rule its root `CLAUDE.md` gained ("no mechanism the reader does not act on") with a plain pointer to `write-documents`, keeping "one user action per step" and "shorten only the text the task touches". The summarised rule dropped the skill's "behind a link" and its priority on keeping the reader able to act.
+  - D11: name `write-documents` in the rule "New or changed feature -> update its `README.md` section".
+  - D12: restore what the agent-written sections lost against `main`: the `figure` parameters `width`, `height`, `loading` that override the theme's values; alert titles from the i18n keys (`alertNote`...) and the rendering of other types; the `layouts/_markup/` destination and the heading-with-a-link case with its `headingAnchor` key; what `twitterHandle` feeds (`twitter:site`); `favicon` kept under a `baseURL` with a path; what the CSS example does.
+- **Next:** attach Blogpaper with push access, check out `docs/condense-readme`, and diff its `README.md` against `main`.
+- **Done when:**
+  - [ ] each item of D12 is back in `README.md` in one sentence per idea, with `write-documents` loaded and its section 4 checks reported
+  - [ ] the two `CLAUDE.md` rules read as D10 and D11 say
+- **Out of scope:** the owner's own README text (Install, Configure).
+
+### skill-announced-invoked: Invoke every skill named in the opening "Skills" line before acting
+- **Status:** ready
+- **Context:** two Blogpaper sessions on 2026-12-05 and 2026-12-07 named skills (`write-french`, `hugo-theme`, `verify-sources`) in their opening line and never invoked them (`RETROSPECTIVE.md`, 2026-12-07). Owner approved the change (D9) on 2026-12-07, in its own PR. It extends the `Behavior` rule "New request... invoke each skill... Name them all in one line", always-on behaviour: `CONTRIBUTING.md` asks for an A/B test before merging, and `CLAUDE.web.md` changes in the same commit.
+- **Next:** draft the wording with `write-prompt`, then a 1-2 run baseline pilot with casebook `test-rule-change`.
+- **Done when:**
+  - [ ] the A/B result and its cost are in the commit message and the rule's `PROVENANCE.md` row
+  - [ ] `CLAUDE.md` and `CLAUDE.web.md` carry the same wording
 
 ### local-ledger-pull-hook: Stop local ledger rows from silently blocking the global pull hook
 - **Status:** ready
