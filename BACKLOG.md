@@ -36,7 +36,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ## Tasks
 
 ### wd-revision-evals: Add write-documents evals for adding to, condensing and auditing existing documents
-- **Status:** ready
+- **Status:** in progress (ccr-da71a3b1-l4r4i4)
 - **Context:** analysis of NormandErwan/Blogpaper#43, 2026-12-07 (rows of that date in `RETROSPECTIVE.md`, PR #165). Six sessions wrote README sections during feature tasks without loading the skill; a condensing request then merged user steps, rewrote text outside the task and cut sentences the reader acts on. The existing cases (`evals/t1`-`t7`, `evals/trigger/`) all ask for a new document. Owner decisions, 2026-12-07: cases built from real extracts of Blogpaper's README at commit `fe401bd` (Alerts section: commit `0dcff1e`), trimmed to what each case needs; this task writes the cases and runs the current skill on them to watch them fail. Cases:
   - trigger, must load without naming the skill: a feature task that ends with "update the README"; "this README is too verbose, make it more concise"; "audit this doc".
   - behaviour: (1) add a section to an existing README: short, keeps each reader action, other sections untouched; (2) condense one named section: only that section changes; (3) step-by-step Install kept: no step with two user actions, no merged steps; (4) condense the original Alerts section: i18n title keys, custom-title syntax and the colour property stay; (5) a fixture `CLAUDE.md` holding "no mechanism the reader does not act on", condense the "Publish only the images in use" section: which images stay published and the `figure` note stay; (6) audit a document: each defect named with its rule, document not rewritten.
