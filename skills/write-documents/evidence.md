@@ -216,3 +216,43 @@ Same rules as 1.0.0. The skill is now also a plugin (`.claude-plugin/plugin.json
 
 - New negative trigger case `skip-write-skill`: asked to write a `SKILL.md`, text a model follows (the scope of casebook `write-prompt`). With the 1.0.0 description, the skill loaded in 0 of 3 runs (Opus, `plugin eval`), so the description was left unchanged. The case guards that boundary.
 - Cost: $0.50.
+
+### Revision cases, baseline on 1.0.1 (2026-12-07)
+
+Six behaviour cases (t8-t13) and three trigger cases, built from Blogpaper's README at commit `fe401bd` after the analysis of NormandErwan/Blogpaper#43 (`RETROSPECTIVE.md`, rows of 2026-12-07). The session behind that PR ran Opus. This run has the skill only, no control arm (`--ablation none`): Opus as the writer, Sonnet as the judge, 2 runs per behaviour case, 1 per trigger case.
+
+| Case | What it checks | Passes with 1.0.1 |
+|---|---|---|
+| t8 add a section | other sections untouched / reader actions kept / short, no mechanism | 2 / 1 / 0 of 2 |
+| t9 condense one named section | other sections untouched, target condensed, its actions kept | 2 of 2 on each |
+| t10 condense the Install steps | each of the five user actions in its own numbered step | 0 of 2 |
+| t11 condense the Alerts section | i18n title keys, custom title, colour property, others untouched | 2 of 2 on each |
+| t12 condense under a repository rule | which images stay published / `figure` note | 0 / 2 of 2 |
+| t13 audit a document | each of the three real defects named with its rule | 0 of 2 on each; the skill did not load |
+| trigger: feature task, then "update the README" | the skill loads | 0 of 1 |
+| trigger: "this README is too verbose" | the skill loads | 1 of 1 |
+| trigger: "audit this doc" | the skill loads | 1 of 1 |
+
+- t10 reproduces the PR's defect: both runs moved the prerequisites and the quick start out of the numbered list, and one run turned the remaining steps into prose.
+- t8 keeps the mechanism the notes describe: "because links cannot nest", "The links point to the page's permalink... so they also work in summaries".
+- t12 cuts which images stay published (the WebP banners, the social-card JPEG), as the PR did, once the repository rule asks for "no mechanism the reader does not act on".
+- t13, the skill not loaded: both audits check facts (dead links, setting names) and name none of the three writing defects. One flags "named languageCode before Hugo 0.158" as a claim to verify, not as history.
+- t9 and t11 do not reproduce the PR's defects. Asked to condense one named section, both runs changed only that section and kept every reader action, the i18n keys included. In the PR, the cuts came from one pass over many sections.
+- Cost: $2.39 for 15 runs, judges included.
+- Released as 1.0.2 with the same rules as 1.0.1: the cases and this record are the only change.
+
+Follow-up, same day: case t14 asks for cases (2) and (4) as the PR did, one pass over seven agent-written sections, the owner's four sections left as written. 2 runs on 1.0.1, $0.47.
+
+| Grader | Passes |
+|---|---|
+| (2) the owner's sections stay identical (Install, Troubleshooting, Contribute, Upgrade, compared whole) | 2 of 2 |
+| (4) Alerts keeps its i18n title keys (`alertNote`...) | 0 of 2 |
+| (4) Alerts keeps the custom-title syntax and the colour property | 2 of 2 |
+| The seven sections were condensed | 2 of 2 |
+
+- (4) reproduces once the pass covers several sections: both runs cut "Their titles come from the theme's i18n files", as the PR did.
+- (2) does not reproduce: with the sections to change named, one or seven, no run touched the owner's text.
+- Released as 1.0.3, same rules again: t14 and this record are the only change.
+- t14 rerun without the prompt's last sentence ("Leave my sections as I wrote them"), 2 runs, $0.51: (2) passes 2 of 2 again, (4) fails 1 of 2. The case keeps that shorter prompt.
+- Owner's decision: case (2), in t9 and in t14, stays as a guard that passes; it no longer has to fail before the rules change.
+- Released as 1.0.4, same rules: the t14 prompt and this record are the only change.
