@@ -240,3 +240,16 @@ Six behaviour cases (t8-t13) and three trigger cases, built from Blogpaper's REA
 - t9 and t11 do not reproduce the PR's defects. Asked to condense one named section, both runs changed only that section and kept every reader action, the i18n keys included. In the PR, the cuts came from one pass over many sections.
 - Cost: $2.39 for 15 runs, judges included.
 - Released as 1.0.2 with the same rules as 1.0.1: the cases and this record are the only change.
+
+Follow-up, same day: case t14 asks for cases (2) and (4) as the PR did, one pass over seven agent-written sections, the owner's four sections left as written. 2 runs on 1.0.1, $0.47.
+
+| Grader | Passes |
+|---|---|
+| (2) the owner's sections stay identical (Install, Troubleshooting, Contribute, Upgrade, compared whole) | 2 of 2 |
+| (4) Alerts keeps its i18n title keys (`alertNote`...) | 0 of 2 |
+| (4) Alerts keeps the custom-title syntax and the colour property | 2 of 2 |
+| The seven sections were condensed | 2 of 2 |
+
+- (4) reproduces once the pass covers several sections: both runs cut "Their titles come from the theme's i18n files", as the PR did.
+- (2) does not reproduce: with the sections to change named, one or seven, no run touched the owner's text.
+- Released as 1.0.3, same rules again: t14 and this record are the only change.

@@ -36,13 +36,16 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ## Tasks
 
 ### wd-revision-evals: Add write-documents evals for adding to, condensing and auditing existing documents
-- **Status:** in progress (ccr-da71a3b1-l4r4i4)
+- **Status:** needs owner: case (2) passes on 1.0.1 in both forms (one section, seven sections); keep it as a guard and drop it from `Done when`, or name another failure for it
 - **Context:** analysis of NormandErwan/Blogpaper#43, 2026-12-07 (rows of that date in `RETROSPECTIVE.md`, PR #165). Six sessions wrote README sections during feature tasks without loading the skill; a condensing request then merged user steps, rewrote text outside the task and cut sentences the reader acts on. The existing cases (`evals/t1`-`t7`, `evals/trigger/`) all ask for a new document. Owner decisions, 2026-12-07: cases built from real extracts of Blogpaper's README at commit `fe401bd` (Alerts section: commit `0dcff1e`), trimmed to what each case needs; this task writes the cases and runs the current skill on them to watch them fail. Cases:
   - trigger, must load without naming the skill: a feature task that ends with "update the README"; "this README is too verbose, make it more concise"; "audit this doc".
   - behaviour: (1) add a section to an existing README: short, keeps each reader action, other sections untouched; (2) condense one named section: only that section changes; (3) step-by-step Install kept: no step with two user actions, no merged steps; (4) condense the original Alerts section: i18n title keys, custom-title syntax and the colour property stay; (5) a fixture `CLAUDE.md` holding "no mechanism the reader does not act on", condense the "Publish only the images in use" section: which images stay published and the `figure` note stay; (6) audit a document: each defect named with its rule, document not rewritten.
-- **Next:** read `CONTRIBUTING.md` (Testing a rule change) and `.claude/skills/write-skill/evaluating-skills-with-subagents.md`, then write case (3) in the format of `evals/t6-repo-rule-priority` (`prompt.md`, `graders/`, `fixture.sh`).
+- **Next:** apply the owner's answer on case (2); if it stays a guard, tick the second `Done when` item and delete this task.
+- **Ruled out:**
+  - (2) and (4) as one named section to condense (t9, t11) -> 2 of 2 runs pass every grader on 1.0.1 (`evidence.md`, "Revision cases, baseline on 1.0.1")
+  - (2) and (4) as one pass over seven named sections (t14, owner's choice, 2026-12-07) -> (4) fails 2 of 2, (2) still passes 2 of 2 (`evidence.md`)
 - **Done when:**
-  - [ ] 3 trigger cases and 6 behaviour cases exist under `skills/write-documents/evals/`
+  - [x] 3 trigger cases and 6 behaviour cases exist under `skills/write-documents/evals/`
   - [ ] a baseline run on the current skill (1.0.1) is recorded in `evidence.md` with its cost, and at least cases (2), (3) and (4) fail
 - **Out of scope:** changing `SKILL.md`.
 
