@@ -36,15 +36,16 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ## Tasks
 
 ### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
-- **Status:** in progress (ccr-3f25a315-mw4vqt)
+- **Status:** needs owner: whether C (out of scope here) becomes its own task for t12, and how to handle t8 and t13 (see `evidence.md`, "Revision rules, 1.1.0")
 - **Context:** owner decisions, 2026-12-07 (analysis of NormandErwan/Blogpaper#43). Approved changes, in this order:
   - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
   - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
   - H: the section 4 checks run before a document is committed or posted, and leave a visible trace in the reply, one line per rule checked.
   - D: `outside-reviewer` loses its escape clause when a subagent tool exists.
   In Blogpaper's session `session_01RGXu8XGUSbfvEGi7wRtq22` the skill loaded at 07:21:14, the whole README was written 47 s later, and no rule name of section 4 appears before the commit.
-- **Next:** draft E's description with `write-skill`'s CSO guide, then run the trigger cases.
+- **Next:** E, A, H, D landed as 1.1.0 (PR on branch `ccr-3f25a315-mw4vqt`). Still failing: t8 (keeps the commit's reasons, over 110 words), t12 (which images stay published, the repository rule wins), t13 (two-idea sentence not flagged). Apply the owner's answer, then rerun t8, t12, t13.
 - **Ruled out:**
+  - Two lines in `revise-in-place` (an audit takes the rules one at a time; a section for a code change leaves the code's reasons in the commit) -> no gain on t8 or t13, t13 history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
   - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
 - **Done when:**
   - [ ] the revision cases (`evals/t8`-`t14`, triggers `load-feature-update-readme`, `load-condense-readme`, `load-audit-doc`) pass with the new version, results and cost in `evidence.md`; baseline: `evidence.md`, "Revision cases, baseline on 1.0.1"

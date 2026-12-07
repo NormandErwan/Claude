@@ -256,3 +256,30 @@ Follow-up, same day: case t14 asks for cases (2) and (4) as the PR did, one pass
 - t14 rerun without the prompt's last sentence ("Leave my sections as I wrote them"), 2 runs, $0.51: (2) passes 2 of 2 again, (4) fails 1 of 2. The case keeps that shorter prompt.
 - Owner's decision: case (2), in t9 and in t14, stays as a guard that passes; it no longer has to fail before the rules change.
 - Released as 1.0.4, same rules: the t14 prompt and this record are the only change.
+
+### Revision rules, 1.1.0 (2026-12-07)
+
+Changes approved by the owner on 2026-12-07 (backlog task `wd-revision-rules`): the description covers adding to, revising, condensing and auditing a document, and the README update that ends a code task (E); new rule `revise-in-place` (A, plus one line on audits); section 4 runs before a commit or a post and leaves one line per rule in the reply (H); `outside-reviewer` starts a subagent when a tool allows it (D). Same runner as the 1.0.1 baseline: skill only, Opus writer, Sonnet judge, 2 runs per behaviour case, 1 per trigger case.
+
+| Case | What it checks | 1.0.1 | 1.1.0 |
+|---|---|---|---|
+| t8 add a section | other sections untouched / reader actions kept / short, no mechanism | 2 / 1 / 0 of 2 | 2 / 1 / 0 of 2 |
+| t9 condense one named section | other sections untouched, target condensed, its actions kept | 2 of 2 | 2 of 2 |
+| t10 condense the Install steps | each of the five user actions in its own numbered step | 0 of 2 | 2 of 2 |
+| t11 condense the Alerts section | i18n title keys, custom title, colour property, others untouched | 2 of 2 | 2 of 2 |
+| t12 condense under a repository rule | which images stay published / `figure` note | 0 / 2 of 2 | 0 / 2 of 2 |
+| t13 audit a document | history / said twice / two ideas in one sentence, each with its rule | 0 / 0 / 0 of 2 | 2 / 2 / 0 of 2 |
+| t14 condense seven sections | owner's sections untouched / i18n keys / custom title / colour property | 2 / 0 / 2 / 2 of 2 | 2 / 2 / 2 / 2 of 2 |
+| trigger: feature task, then "update the README" | the skill loads | 0 of 1 | 1 of 1 |
+| trigger: "this README is too verbose" | the skill loads | 1 of 1 | 1 of 1 |
+| trigger: "audit this doc" | the skill loads | 1 of 1 | 1 of 1 |
+| 11 `skip-*` trigger cases | the skill does not load | not run | 11 of 11 |
+
+The 1.0.1 column for t14's i18n keys is the first t14 run (0 of 2); the rerun with the shorter prompt gave 1 of 2.
+
+- t10 and t14 (4) now pass: condensing keeps each step and each title key.
+- t8 still keeps the commit message's reasons ("since links cannot nest", "so they also work in summaries and feeds"); one run also drops how to translate the `headingAnchor` text.
+- t12 still drops which images stay published: the repository rule ("no mechanism the reader does not act on") still wins over `revise-in-place`. This is the case the owner kept for deciding C (ranking "keep the reader able to act" above a repository's cutting rules).
+- t13 now loads the skill and names the history and the repeated requirement with their rules; both runs flag only the typo of the two-idea sentence.
+- One more iteration, not released: an audit takes the rules one at a time, and a section written for a code change leaves the code's reasons in the commit message. t8: 0 of 2 on length, 1 of 2 on reader actions; t13: 0 of 2 on the two-idea sentence, and history fell to 1 of 2. Reverted ($1.59).
+- Cost: $7.34 for 32 runs, judges included: 17 revision runs ($5.11), 11 skip runs ($0.64), 4 runs of the reverted iteration ($1.59).
