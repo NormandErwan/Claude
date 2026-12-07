@@ -36,7 +36,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ## Tasks
 
 ### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
-- **Status:** ready
+- **Status:** in progress (ccr-3f25a315-mw4vqt)
 - **Context:** owner decisions, 2026-12-07 (analysis of NormandErwan/Blogpaper#43). Approved changes, in this order:
   - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
   - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
