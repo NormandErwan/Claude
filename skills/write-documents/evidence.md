@@ -253,3 +253,6 @@ Follow-up, same day: case t14 asks for cases (2) and (4) as the PR did, one pass
 - (4) reproduces once the pass covers several sections: both runs cut "Their titles come from the theme's i18n files", as the PR did.
 - (2) does not reproduce: with the sections to change named, one or seven, no run touched the owner's text.
 - Released as 1.0.3, same rules again: t14 and this record are the only change.
+- t14 rerun without the prompt's last sentence ("Leave my sections as I wrote them"), 2 runs, $0.51: (2) passes 2 of 2 again, (4) fails 1 of 2. The case keeps that shorter prompt.
+- Owner's decision: case (2), in t9 and in t14, stays as a guard that passes; it no longer has to fail before the rules change.
+- Released as 1.0.4, same rules: the t14 prompt and this record are the only change.

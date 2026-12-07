@@ -28,31 +28,16 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] the new trigger and behaviour cases pass with the skill and the baseline failures are recorded in `skills/write-documents/evidence.md`
   - [ ] Blogpaper's README and docs rules carry the fixes the owner approved on 2026-12-07
 - **Tasks:**
-  - [ ] wd-revision-evals
+  - [x] wd-revision-evals
   - [ ] wd-revision-rules
   - [ ] blogpaper-readme-repair
   - [ ] skill-announced-invoked
 
 ## Tasks
 
-### wd-revision-evals: Add write-documents evals for adding to, condensing and auditing existing documents
-- **Status:** needs owner: case (2) passes on 1.0.1 in both forms (one section, seven sections); keep it as a guard and drop it from `Done when`, or name another failure for it
-- **Context:** analysis of NormandErwan/Blogpaper#43, 2026-12-07 (rows of that date in `RETROSPECTIVE.md`, PR #165). Six sessions wrote README sections during feature tasks without loading the skill; a condensing request then merged user steps, rewrote text outside the task and cut sentences the reader acts on. The existing cases (`evals/t1`-`t7`, `evals/trigger/`) all ask for a new document. Owner decisions, 2026-12-07: cases built from real extracts of Blogpaper's README at commit `fe401bd` (Alerts section: commit `0dcff1e`), trimmed to what each case needs; this task writes the cases and runs the current skill on them to watch them fail. Cases:
-  - trigger, must load without naming the skill: a feature task that ends with "update the README"; "this README is too verbose, make it more concise"; "audit this doc".
-  - behaviour: (1) add a section to an existing README: short, keeps each reader action, other sections untouched; (2) condense one named section: only that section changes; (3) step-by-step Install kept: no step with two user actions, no merged steps; (4) condense the original Alerts section: i18n title keys, custom-title syntax and the colour property stay; (5) a fixture `CLAUDE.md` holding "no mechanism the reader does not act on", condense the "Publish only the images in use" section: which images stay published and the `figure` note stay; (6) audit a document: each defect named with its rule, document not rewritten.
-- **Next:** apply the owner's answer on case (2); if it stays a guard, tick the second `Done when` item and delete this task.
-- **Ruled out:**
-  - (2) and (4) as one named section to condense (t9, t11) -> 2 of 2 runs pass every grader on 1.0.1 (`evidence.md`, "Revision cases, baseline on 1.0.1")
-  - (2) and (4) as one pass over seven named sections (t14, owner's choice, 2026-12-07) -> (4) fails 2 of 2, (2) still passes 2 of 2 (`evidence.md`)
-- **Done when:**
-  - [x] 3 trigger cases and 6 behaviour cases exist under `skills/write-documents/evals/`
-  - [ ] a baseline run on the current skill (1.0.1) is recorded in `evidence.md` with its cost, and at least cases (2), (3) and (4) fail
-- **Out of scope:** changing `SKILL.md`.
-
 ### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
 - **Status:** ready
-- **Blocked by:** wd-revision-evals
-- **Context:** owner decisions, 2026-12-07 (same analysis as `wd-revision-evals`). Approved changes, in this order:
+- **Context:** owner decisions, 2026-12-07 (analysis of NormandErwan/Blogpaper#43). Approved changes, in this order:
   - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
   - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
   - H: the section 4 checks run before a document is committed or posted, and leave a visible trace in the reply, one line per rule checked.
@@ -62,7 +47,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Ruled out:**
   - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
 - **Done when:**
-  - [ ] the trigger and behaviour cases of `wd-revision-evals` pass with the new version, results and cost in `evidence.md`
+  - [ ] the revision cases (`evals/t8`-`t14`, triggers `load-feature-update-readme`, `load-condense-readme`, `load-audit-doc`) pass with the new version, results and cost in `evidence.md`; baseline: `evidence.md`, "Revision cases, baseline on 1.0.1"
   - [ ] `version` bumped and `SKILLS.md` updated per its header
 - **Out of scope:** the priority order between rule sources (C).
 
