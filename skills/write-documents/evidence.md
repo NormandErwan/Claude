@@ -283,3 +283,7 @@ The 1.0.1 column for t14's i18n keys is the first t14 run (0 of 2); the rerun wi
 - t13 now loads the skill and names the history and the repeated requirement with their rules; both runs flag only the typo of the two-idea sentence.
 - One more iteration, not released: an audit takes the rules one at a time, and a section written for a code change leaves the code's reasons in the commit message. t8: 0 of 2 on length, 1 of 2 on reader actions; t13: 0 of 2 on the two-idea sentence, and history fell to 1 of 2. Reverted ($1.59).
 - Cost: $7.34 for 32 runs, judges included: 17 revision runs ($5.11), 11 skip runs ($0.64), 4 runs of the reverted iteration ($1.59).
+
+### Review fixes, 1.1.1 (2026-12-08)
+
+An outside review of 1.1.0 led to wording fixes: `revise-in-place` names audits in its scope, and only an audit that asks for no fix leaves the document unchanged; `outside-reviewer` splits its new sentence in three, applies findings to the targeted text only, and gains an avoid/write pair; "revised" joins the "Applies to" line; the description says "review" once. Rerun of the cases those lines touch: t13 gives the same result as 1.1.0 (history 2 of 2, said twice 2 of 2, two ideas 0 of 2); trigger "audit this doc" loads (1 of 1). Cost: $1.23 for 3 runs.

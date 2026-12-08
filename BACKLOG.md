@@ -42,8 +42,9 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
   - H: the section 4 checks run before a document is committed or posted, and leave a visible trace in the reply, one line per rule checked.
   - D: `outside-reviewer` loses its escape clause when a subagent tool exists.
+  E, A, H, D are in 1.1.x, NormandErwan/Claude#167.
   In Blogpaper's session `session_01RGXu8XGUSbfvEGi7wRtq22` the skill loaded at 07:21:14, the whole README was written 47 s later, and no rule name of section 4 appears before the commit.
-- **Next:** E, A, H, D landed as 1.1.0 (PR on branch `ccr-3f25a315-mw4vqt`). Still failing: t8 (keeps the commit's reasons, over 110 words), t12 (which images stay published, the repository rule wins), t13 (two-idea sentence not flagged). Apply the owner's answer, then rerun t8, t12, t13.
+- **Next:** Still failing: t8 (keeps the commit's reasons, over 110 words), t12 (which images stay published, the repository rule wins), t13 (two-idea sentence not flagged). Apply the owner's answer, then rerun t8, t12, t13.
 - **Ruled out:**
   - Two lines in `revise-in-place` (an audit takes the rules one at a time; a section for a code change leaves the code's reasons in the commit) -> no gain on t8 or t13, t13 history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
   - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
