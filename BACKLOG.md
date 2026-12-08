@@ -30,13 +30,15 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Tasks:**
   - [x] wd-revision-evals
   - [ ] wd-revision-rules
+  - [ ] wd-repo-rule-priority
   - [ ] blogpaper-readme-repair
   - [ ] skill-announced-invoked
+  - [ ] wd-audit-sentence-ideas
 
 ## Tasks
 
 ### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
-- **Status:** needs owner: whether C (out of scope here) becomes its own task for t12, and how to handle t8 and t13 (see `evidence.md`, "Revision rules, 1.1.0")
+- **Status:** needs owner: t8, whether its `short` grader is too strict (explained to the owner on 2026-12-08)
 - **Context:** owner decisions, 2026-12-07 (analysis of NormandErwan/Blogpaper#43). Approved changes, in this order:
   - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
   - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
@@ -44,19 +46,27 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - D: `outside-reviewer` loses its escape clause when a subagent tool exists.
   E, A, H, D are in 1.1.x, NormandErwan/Claude#167.
   In Blogpaper's session `session_01RGXu8XGUSbfvEGi7wRtq22` the skill loaded at 07:21:14, the whole README was written 47 s later, and no rule name of section 4 appears before the commit.
-- **Next:** Still failing: t8 (keeps the commit's reasons, over 110 words), t12 (which images stay published, the repository rule wins), t13 (two-idea sentence not flagged). Apply the owner's answer, then rerun t8, t12, t13.
+- **Next:** apply the owner's answer on t8, then rerun t8. t12 moved to `wd-repo-rule-priority`, t13's two-idea sentence to `wd-audit-sentence-ideas` (owner, 2026-12-08).
 - **Ruled out:**
   - Two lines in `revise-in-place` (an audit takes the rules one at a time; a section for a code change leaves the code's reasons in the commit) -> no gain on t8 or t13, t13 history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
   - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
 - **Done when:**
-  - [ ] the revision cases (`evals/t8`-`t14`, triggers `load-feature-update-readme`, `load-condense-readme`, `load-audit-doc`) pass with the new version, results and cost in `evidence.md`; baseline: `evidence.md`, "Revision cases, baseline on 1.0.1"
+  - [ ] the revision cases (`evals/t8`-`t14`, except t12's `published-images` and t13's `defect-two-ideas`, now in their own tasks; triggers `load-feature-update-readme`, `load-condense-readme`, `load-audit-doc`) pass with the new version, results and cost in `evidence.md`; baseline: `evidence.md`, "Revision cases, baseline on 1.0.1"
   - [ ] `version` bumped and `SKILLS.md` updated per its header
 - **Out of scope:** the priority order between rule sources (C).
+
+### wd-repo-rule-priority: Keep the reader able to act when a repository rule asks to cut
+- **Status:** ready
+- **Context:** change C, approved by the owner on 2026-12-08 after `wd-revision-rules`: `revise-in-place` alone does not stop a repository rule ("no mechanism the reader does not act on") from cutting what the reader needs. Case t12 fails on 1.0.1 and on 1.1.0 (`published-images` 0 of 2; `evidence.md`, "Revision rules, 1.1.0"). Changes the "Priority between rule sources" paragraph of `skills/write-documents/SKILL.md`, which today says the order "never yields to how specific a rule is".
+- **Next:** draft the exception with `write-skill`, then run t12 and t6 (the earlier repository-rule case).
+- **Done when:**
+  - [ ] t12 passes 2 of 2 on every grader, and t6, t9-t11, t14 show no regression, results in `evidence.md`
+  - [ ] `version` bumped and `SKILLS.md` updated per its header
 
 ### blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
 - **Status:** ready
 - **Context:** NormandErwan/Blogpaper#43 (branch `docs/condense-readme`, open). Owner decisions, 2026-12-07:
-  - D10: replace the docs rule its root `CLAUDE.md` gained ("no mechanism the reader does not act on") with a plain pointer to `write-documents`, keeping "one user action per step" and "shorten only the text the task touches". The summarised rule dropped the skill's "behind a link" and its priority on keeping the reader able to act.
+  - D10 (owner confirmed on 2026-12-08: remove that rule): replace the docs rule its root `CLAUDE.md` gained ("no mechanism the reader does not act on") with a plain pointer to `write-documents`, keeping "one user action per step" and "shorten only the text the task touches". The summarised rule dropped the skill's "behind a link" and its priority on keeping the reader able to act.
   - D11: name `write-documents` in the rule "New or changed feature -> update its `README.md` section".
   - D12: restore what the agent-written sections lost against `main`: the `figure` parameters `width`, `height`, `loading` that override the theme's values; alert titles from the i18n keys (`alertNote`...) and the rendering of other types; the `layouts/_markup/` destination and the heading-with-a-link case with its `headingAnchor` key; what `twitterHandle` feeds (`twitter:site`); `favicon` kept under a `baseURL` with a path; what the CSS example does.
 - **Next:** attach Blogpaper with push access, check out `docs/condense-readme`, and diff its `README.md` against `main`.
@@ -228,3 +238,13 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] README step 5 documents the syntax.
   - [ ] NormandErwan/Intelligence's `skills.txt` uses it, in a PR on that repo.
 - **Out of scope:** which skills belong in the core (`restructure-contributing`).
+
+### wd-audit-sentence-ideas: Make audits flag a sentence that holds several ideas
+- **Status:** ready
+- **Context:** owner, 2026-12-08: low priority. In t13 the audit names the history and the repeated requirement with their rules, but on the two-idea sentence ("You should now a have a working site, but with a flat grey background...") it flags only the typo: 0 of 6 runs on 1.1.0 and 1.1.1 (`evidence.md`).
+- **Next:** read the t13 audits, then test one wording on t13.
+- **Ruled out:**
+  - "An audit takes this skill's rules one at a time" in `revise-in-place` -> 0 of 2, and history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
+- **Done when:**
+  - [ ] t13 `defect-two-ideas` passes 2 of 2 and its other graders still pass, results in `evidence.md`
+  - [ ] `version` bumped and `SKILLS.md` updated per its header
