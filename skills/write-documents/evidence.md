@@ -338,7 +338,7 @@ Backlog task `wd-skill-structure`, option 2 of a review against `write-skill` ch
 
 ### Repository rules that cut, 1.3.0 (2026-12-09)
 
-Not released: the owner held it on 2026-12-09 to find the cause first, and the wording was reverted to 1.2.0. These runs stay as the record of what was tried.
+Not released: the owner held it on 2026-12-09 to find the cause first, and the wording was reverted. 1.2.1 has the rules of 1.2.0 and adds this record. These runs stay as the record of what was tried.
 
 Backlog task `wd-repo-rule-priority`, change C approved by the owner on 2026-12-08: the "Priority between rule sources" paragraph gains one exception. A rule from any source that asks to cut, or to leave out a kind of content, never removes what the reader needs to understand or act: an action, a condition, a setting, a link, or a result the reader sees. An avoid/write pair on a backup option (`pruneOld`) shows it. An outside review of the first draft changed five points: the exception names rules that leave out a kind of content ("no internals"), the list of what stays matches `revise-in-place` (link added, "such as" dropped), "Shorten it if you can; never remove it", a rule that names the content to leave out still wins, and the example keeps the option's name. Same runner as 1.2.0: skill only, Opus writer, Sonnet judge.
 
