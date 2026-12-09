@@ -33,7 +33,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] wd-repo-rule-priority
   - [ ] blogpaper-readme-repair
   - [ ] skill-announced-invoked
-  - [ ] wd-audit-sentence-ideas
+  - [x] wd-audit-sentence-ideas
   - [ ] wd-heading-anchor-action
 
 ## Tasks
@@ -221,24 +221,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] README step 5 documents the syntax.
   - [ ] NormandErwan/Intelligence's `skills.txt` uses it, in a PR on that repo.
 - **Out of scope:** which skills belong in the core (`restructure-contributing`).
-
-### wd-audit-sentence-ideas: Make audits flag a sentence that holds several ideas
-- **Status:** ready
-- **Context:** owner, 2026-12-08: low priority. In t13 the audit names the history and the repeated requirement with their rules, but on the two-idea sentence ("You should now a have a working site, but with a flat grey background...") it flags only the typo: 0 of 6 runs on 1.1.0 and 1.1.1 (`evidence.md`).
-- **Next:** read the t13 audits, then test one wording on t13.
-- **Ruled out:**
-  - "An audit takes this skill's rules one at a time" in `revise-in-place` -> 0 of 2, and history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
-- **Done when:**
-  - [ ] t13 `defect-two-ideas` passes 2 of 2 and its other graders still pass, results in `evidence.md`
-  - [ ] `version` bumped and `SKILLS.md` updated per its header
-
-### wd-skill-structure: Give write-documents the sections write-skill asks for
-- **Status:** ready
-- **Context:** owner, 2026-12-09, option 2 of a review against `write-skill`: replace the "Applies to" and "Not for" lines of the Overview with a "When to Use" section (tasks: new document, section added during a code change, revision, condensing, audit; symptoms: runs long, buries its point, needs a table or a diagram; not for chat replies), and add a "Quick Reference" table of the rule names and a "Common Mistakes" list drawn from the t8-t14 failures. The two lists of cases (description and "Applies to") already differ. Separate PR from NormandErwan/Claude#167. Not addressed: the body's length (2,062 words against `write-skill`'s 500) and tests limited to Opus.
-- **Next:** draft the three sections with `write-skill`, keeping the description unchanged.
-- **Done when:**
-  - [ ] `SKILL.md` has the three sections and no "Applies to" line; the trigger cases and t8-t14 show no regression, results in `evidence.md`
-  - [ ] `version` bumped to 1.2.0 and `SKILLS.md` updated per its header
 
 ### wd-heading-anchor-action: Make a new README section say how to change each text the reader can override
 - **Status:** ready

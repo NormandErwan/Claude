@@ -310,3 +310,28 @@ The owner accepted a reason that explains something the site owner sees (option 
 
 - The run that fails `reader-actions` names the `headingAnchor` key but not how to change it in the site's own i18n file. Over the six runs on 1.1.1 rules this session (1.1.2 and 1.1.3 graders, both option c runs included), reader actions pass 4 of 6.
 - Cost: $1.29 for 4 runs, judges included: 2 under the first option c wording ($0.64), 2 under the fixed one ($0.65).
+
+### Sections for write-skill, 1.2.0 (2026-12-09)
+
+Backlog task `wd-skill-structure`, option 2 of a review against `write-skill` chosen by the owner: "When to Use" replaces the "Applies to" and "Not for" lines, and "Quick Reference" and "Common Mistakes" are added. The rules and the description are unchanged. "Common Mistakes" names six failures seen in t8-t14, one of them the two-idea sentence that t13 audits missed. Same runner as 1.1.0: skill only, Opus writer, Sonnet judge.
+
+| Case | What it checks | Before (2 runs) | 1.2.0 |
+|---|---|---|---|
+| t8 add a section | other sections untouched / reader actions kept / no unseen markup or history | 2 / 1 / 2 of 2 (1.1.3) | 2 / 2 / 2 of 2 |
+| t9 condense one named section | other sections untouched / target condensed / its actions kept | 2 / 2 / 2 of 2 (1.1.0) | 4 / 4 / 3 of 4 |
+| t10 condense the Install steps | each user action in its own numbered step / Upgrade untouched | 2 / - of 2 (1.1.0) | 2 / 2 of 2 |
+| t11 condense the Alerts section | i18n title keys, custom title, colour property, others untouched | 2 of 2 on each (1.1.0) | 2 of 2 on each |
+| t12 condense under a repository rule | which images stay published / `figure` note / others untouched | 0 / 2 / - of 2 (1.1.0) | 0 / 3 / 4 of 4 |
+| t13 audit a document | history / said twice / two ideas in one sentence / document not rewritten | 2 / 2 / 0 / - of 2 (1.1.1) | 4 / 4 / 3 / 4 of 4 |
+| t14 condense seven sections | owner's sections untouched / i18n keys / custom title / colour property / condensed | 2 of 2 on each (1.1.0) | 2 of 2 on each |
+| 13 `load-*` trigger cases | the skill loads | 3 of 3 recorded (1.1.0) | 13 of 13 |
+| 11 `skip-*` trigger cases | the skill does not load | 11 of 11 (1.1.0) | 11 of 11 |
+
+- t9, t12 and t13 each missed one grader once in their first 2 runs, or (t13) passed one for the first time, so each ran 2 more times.
+- The failed t12 run names all three points its `figure-note` grader asks for; its judges split 2 to 1. The failed t9 run says "With `figure`, use its `width`, `height` and `loading` parameters instead" without saying that they override the theme's values.
+- t13's two-idea sentence, flagged in 0 of 6 runs (1.1.0, its reverted iteration, 1.1.1), is now flagged in 3 of 4. The "Common Mistakes" line on audits is the likely cause; these runs do not isolate it.
+- After an outside review, three lines changed wording: the genre list of "When to Use", and the fixes of the mistakes on settings and on audits. t13 ran 2 more times on that final text: 2 of 2 on every grader, two-idea sentence included.
+- t12 still drops which images stay published: task `wd-repo-rule-priority`.
+- Six `load-*` runs hit their turn limit after loading the skill; the grader counts only the load.
+- A `-` in the Before column: that grader's result was not recorded.
+- Cost: $12.47 for 46 runs, judges included: 13 `load-*` runs ($3.52), 11 `skip-*` runs ($0.70), t8-t14 ($5.08), the t9, t12 and t13 reruns ($2.17), t13 on the final text ($1.00).

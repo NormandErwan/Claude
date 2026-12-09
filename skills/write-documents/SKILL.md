@@ -20,7 +20,7 @@ Example: a gloss stays even when it lengthens the sentence.
 
 ## When to Use
 
-Documents someone reads outside the chat: PR bodies, issues, issue and review comments, READMEs, docs pages, user guides, research reports, handoffs, knowledge-base pages, decision requests.
+Documents someone reads outside the chat: PR bodies, issues and their comments, review comments, READMEs, docs pages, user guides, research reports, handoffs, knowledge-base pages, decision requests.
 
 - Writing one of them whole.
 - Adding a section to one, including the README or docs update that ends a code change.
@@ -223,7 +223,7 @@ Only with no such tool, say so in your reply, not in the document.
 |---|---|
 | Condensing steps by merging two of them, or by moving a prerequisite out of the numbered list | Keep one user action per numbered step (`revise-in-place`) |
 | Condensing several sections in one pass, and cutting a sentence that names a key or a setting the reader uses | Check each sentence before cutting it; one that carries an action, a condition or a link gets shorter (`revise-in-place`) |
-| A new section naming a setting the reader can change, without saying where to change it | Say where and how the reader changes it (`self-contained`) |
+| A new section naming a setting the reader can change, without saying where to change it | Put what the reader does in the document: where and how they change it (`self-contained`) |
 | Explaining the markup or code the reader never sees, or how the feature came about | Say what the reader sees and does; the mechanism goes behind a link, the history goes nowhere (`self-contained`, `nothing-extra`) |
 | An audit that checks only facts, such as dead links and setting names | Also list each writing defect with the rule it breaks (`revise-in-place`) |
-| An audit that flags a typo in a sentence holding two ideas, and stops there | Flag the two ideas too (`one-idea`) |
+| An audit that flags a typo in a sentence holding two ideas, and stops there | List that defect too, with its rule (`revise-in-place`, `one-idea`) |
