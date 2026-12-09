@@ -256,3 +256,57 @@ Follow-up, same day: case t14 asks for cases (2) and (4) as the PR did, one pass
 - t14 rerun without the prompt's last sentence ("Leave my sections as I wrote them"), 2 runs, $0.51: (2) passes 2 of 2 again, (4) fails 1 of 2. The case keeps that shorter prompt.
 - Owner's decision: case (2), in t9 and in t14, stays as a guard that passes; it no longer has to fail before the rules change.
 - Released as 1.0.4, same rules: the t14 prompt and this record are the only change.
+
+### Revision rules, 1.1.0 (2026-12-07)
+
+Changes approved by the owner on 2026-12-07 (backlog task `wd-revision-rules`): the description covers adding to, revising, condensing and auditing a document, and the README update that ends a code task (E); new rule `revise-in-place` (A, plus one line on audits); section 4 runs before a commit or a post and leaves one line per rule in the reply (H); `outside-reviewer` starts a subagent when a tool allows it (D). Same runner as the 1.0.1 baseline: skill only, Opus writer, Sonnet judge, 2 runs per behaviour case, 1 per trigger case.
+
+| Case | What it checks | 1.0.1 | 1.1.0 |
+|---|---|---|---|
+| t8 add a section | other sections untouched / reader actions kept / short, no mechanism | 2 / 1 / 0 of 2 | 2 / 1 / 0 of 2 |
+| t9 condense one named section | other sections untouched, target condensed, its actions kept | 2 of 2 | 2 of 2 |
+| t10 condense the Install steps | each of the five user actions in its own numbered step | 0 of 2 | 2 of 2 |
+| t11 condense the Alerts section | i18n title keys, custom title, colour property, others untouched | 2 of 2 | 2 of 2 |
+| t12 condense under a repository rule | which images stay published / `figure` note | 0 / 2 of 2 | 0 / 2 of 2 |
+| t13 audit a document | history / said twice / two ideas in one sentence, each with its rule | 0 / 0 / 0 of 2 | 2 / 2 / 0 of 2 |
+| t14 condense seven sections | owner's sections untouched / i18n keys / custom title / colour property | 2 / 0 / 2 / 2 of 2 | 2 / 2 / 2 / 2 of 2 |
+| trigger: feature task, then "update the README" | the skill loads | 0 of 1 | 1 of 1 |
+| trigger: "this README is too verbose" | the skill loads | 1 of 1 | 1 of 1 |
+| trigger: "audit this doc" | the skill loads | 1 of 1 | 1 of 1 |
+| 11 `skip-*` trigger cases | the skill does not load | not run | 11 of 11 |
+
+The 1.0.1 column for t14's i18n keys is the first t14 run (0 of 2); the rerun with the shorter prompt gave 1 of 2.
+
+- t10 and t14 (4) now pass: condensing keeps each step and each title key.
+- t8 still keeps the commit message's reasons ("since links cannot nest", "so they also work in summaries and feeds"); one run also drops how to translate the `headingAnchor` text.
+- t12 still drops which images stay published: the repository rule ("no mechanism the reader does not act on") still wins over `revise-in-place`. This is the case the owner kept for deciding C (ranking "keep the reader able to act" above a repository's cutting rules).
+- t13 now loads the skill and names the history and the repeated requirement with their rules; both runs flag only the typo of the two-idea sentence.
+- One more iteration, not released: an audit takes the rules one at a time, and a section written for a code change leaves the code's reasons in the commit message. t8: 0 of 2 on length, 1 of 2 on reader actions; t13: 0 of 2 on the two-idea sentence, and history fell to 1 of 2. Reverted ($1.59).
+- Cost: $7.34 for 32 runs, judges included: 17 revision runs ($5.11), 11 skip runs ($0.64), 4 runs of the reverted iteration ($1.59).
+
+### Review fixes, 1.1.1 (2026-12-08)
+
+An outside review of 1.1.0 led to wording fixes: `revise-in-place` names audits in its scope, and only an audit that asks for no fix leaves the document unchanged; `outside-reviewer` splits its new sentence in three, applies findings to the targeted text only, and gains an avoid/write pair; "revised" joins the "Applies to" line; the description says "review" once. Rerun of the cases those lines touch: t13 gives the same result as 1.1.0 (history 2 of 2, said twice 2 of 2, two ideas 0 of 2); trigger "audit this doc" loads (1 of 1). Cost: $1.23 for 3 runs.
+
+### t8 grader without a word cap, 1.1.2 (2026-12-09)
+
+The owner dropped `short`'s 110-word cap: it had no recorded basis, and the skill measures length in ideas, not in words. `short` now fails only on an internal reason the site owner cannot observe (links cannot nest, how the hook wraps the text) or on the feature's history; that links work in feeds and that screen readers announce the heading as before are allowed. The rules are unchanged from 1.1.1.
+
+| Case | What it checks | 1.1.2 |
+|---|---|---|
+| t8 add a section | other sections untouched / reader actions kept / no internal reason | 2 / 2 / 0 of 2 |
+
+- Both runs keep "because a link cannot contain another link" (or "cannot sit inside"). Both also say "the heading text is the link", which a judge later read as the hook's wrapping; the run judges' reasons are not stored, so which clause failed `short` is not known.
+- Reader actions 2 of 2, against 1 of 2 on 1.1.0. One of the two runs does not say how to change `headingAnchor` in the site's own i18n file.
+- Cost: $0.63 for 2 runs, judges included. A first rerun without `--allow-tools Edit Write` could not write the README and scored nothing ($0.69).
+
+### t8 grader on visible behaviour, 1.1.3 (2026-12-09; record fixed in 1.1.4)
+
+The owner accepted a reason that explains something the site owner sees (option c): "links cannot nest" explains why a second `#` link appears. `short` now fails only on markup or code the site owner never sees (the HTML the hook outputs, the steps it runs) and on the feature's history. A first wording also refused "the heading text is the link" and the `headingAnchor` key, which `reader-actions` requires; it failed both runs for that reason and was fixed. The fixed wording was checked by hand with Sonnet: both of those sections pass, and a section naming the `<a>` and `<span>` output and the history fails. The rules are unchanged from 1.1.1.
+
+| Case | What it checks | 1.1.3 |
+|---|---|---|
+| t8 add a section | other sections untouched / reader actions kept / no unseen markup or history | 2 / 1 / 2 of 2 |
+
+- The run that fails `reader-actions` names the `headingAnchor` key but not how to change it in the site's own i18n file. Over the six runs on 1.1.1 rules this session (1.1.2 and 1.1.3 graders, both option c runs included), reader actions pass 4 of 6.
+- Cost: $1.29 for 4 runs, judges included: 2 under the first option c wording ($0.64), 2 under the fixed one ($0.65).

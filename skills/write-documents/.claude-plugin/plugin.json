@@ -1,6 +1,6 @@
 {
   "name": "write-documents",
-  "version": "1.0.4",
+  "version": "1.1.4",
   "description": "Writes documents a person reads outside the chat - PR bodies, issues, READMEs, guides, research reports, handoffs, decision requests - so the reader gets the answer first and can act on it.",
   "author": {
     "name": "Erwan Normand"

@@ -29,32 +29,27 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] Blogpaper's README and docs rules carry the fixes the owner approved on 2026-12-07
 - **Tasks:**
   - [x] wd-revision-evals
-  - [ ] wd-revision-rules
+  - [x] wd-revision-rules
+  - [ ] wd-repo-rule-priority
   - [ ] blogpaper-readme-repair
   - [ ] skill-announced-invoked
+  - [ ] wd-audit-sentence-ideas
+  - [ ] wd-heading-anchor-action
 
 ## Tasks
 
-### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
+### wd-repo-rule-priority: Keep the reader able to act when a repository rule asks to cut
 - **Status:** ready
-- **Context:** owner decisions, 2026-12-07 (analysis of NormandErwan/Blogpaper#43). Approved changes, in this order:
-  - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
-  - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
-  - H: the section 4 checks run before a document is committed or posted, and leave a visible trace in the reply, one line per rule checked.
-  - D: `outside-reviewer` loses its escape clause when a subagent tool exists.
-  In Blogpaper's session `session_01RGXu8XGUSbfvEGi7wRtq22` the skill loaded at 07:21:14, the whole README was written 47 s later, and no rule name of section 4 appears before the commit.
-- **Next:** draft E's description with `write-skill`'s CSO guide, then run the trigger cases.
-- **Ruled out:**
-  - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
+- **Context:** change C, approved by the owner on 2026-12-08 after `wd-revision-rules`: `revise-in-place` alone does not stop a repository rule ("no mechanism the reader does not act on") from cutting what the reader needs. Case t12 fails on 1.0.1 and on 1.1.0 (`published-images` 0 of 2; `evidence.md`, "Revision rules, 1.1.0"). Changes the "Priority between rule sources" paragraph of `skills/write-documents/SKILL.md`, which today says the order "never yields to how specific a rule is".
+- **Next:** draft the exception with `write-skill`, then run t12 and t6 (the earlier repository-rule case).
 - **Done when:**
-  - [ ] the revision cases (`evals/t8`-`t14`, triggers `load-feature-update-readme`, `load-condense-readme`, `load-audit-doc`) pass with the new version, results and cost in `evidence.md`; baseline: `evidence.md`, "Revision cases, baseline on 1.0.1"
+  - [ ] t12 passes 2 of 2 on every grader, and t6, t9-t11, t14 show no regression, results in `evidence.md`
   - [ ] `version` bumped and `SKILLS.md` updated per its header
-- **Out of scope:** the priority order between rule sources (C).
 
 ### blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
 - **Status:** ready
 - **Context:** NormandErwan/Blogpaper#43 (branch `docs/condense-readme`, open). Owner decisions, 2026-12-07:
-  - D10: replace the docs rule its root `CLAUDE.md` gained ("no mechanism the reader does not act on") with a plain pointer to `write-documents`, keeping "one user action per step" and "shorten only the text the task touches". The summarised rule dropped the skill's "behind a link" and its priority on keeping the reader able to act.
+  - D10 (owner confirmed on 2026-12-08: remove that rule): replace the docs rule its root `CLAUDE.md` gained ("no mechanism the reader does not act on") with a plain pointer to `write-documents`, keeping "one user action per step" and "shorten only the text the task touches". The summarised rule dropped the skill's "behind a link" and its priority on keeping the reader able to act.
   - D11: name `write-documents` in the rule "New or changed feature -> update its `README.md` section".
   - D12: restore what the agent-written sections lost against `main`: the `figure` parameters `width`, `height`, `loading` that override the theme's values; alert titles from the i18n keys (`alertNote`...) and the rendering of other types; the `layouts/_markup/` destination and the heading-with-a-link case with its `headingAnchor` key; what `twitterHandle` feeds (`twitter:site`); `favicon` kept under a `baseURL` with a path; what the CSS example does.
 - **Next:** attach Blogpaper with push access, check out `docs/condense-readme`, and diff its `README.md` against `main`.
@@ -226,3 +221,29 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] README step 5 documents the syntax.
   - [ ] NormandErwan/Intelligence's `skills.txt` uses it, in a PR on that repo.
 - **Out of scope:** which skills belong in the core (`restructure-contributing`).
+
+### wd-audit-sentence-ideas: Make audits flag a sentence that holds several ideas
+- **Status:** ready
+- **Context:** owner, 2026-12-08: low priority. In t13 the audit names the history and the repeated requirement with their rules, but on the two-idea sentence ("You should now a have a working site, but with a flat grey background...") it flags only the typo: 0 of 6 runs on 1.1.0 and 1.1.1 (`evidence.md`).
+- **Next:** read the t13 audits, then test one wording on t13.
+- **Ruled out:**
+  - "An audit takes this skill's rules one at a time" in `revise-in-place` -> 0 of 2, and history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
+- **Done when:**
+  - [ ] t13 `defect-two-ideas` passes 2 of 2 and its other graders still pass, results in `evidence.md`
+  - [ ] `version` bumped and `SKILLS.md` updated per its header
+
+### wd-skill-structure: Give write-documents the sections write-skill asks for
+- **Status:** ready
+- **Context:** owner, 2026-12-09, option 2 of a review against `write-skill`: replace the "Applies to" and "Not for" lines of the Overview with a "When to Use" section (tasks: new document, section added during a code change, revision, condensing, audit; symptoms: runs long, buries its point, needs a table or a diagram; not for chat replies), and add a "Quick Reference" table of the rule names and a "Common Mistakes" list drawn from the t8-t14 failures. The two lists of cases (description and "Applies to") already differ. Separate PR from NormandErwan/Claude#167. Not addressed: the body's length (2,062 words against `write-skill`'s 500) and tests limited to Opus.
+- **Next:** draft the three sections with `write-skill`, keeping the description unchanged.
+- **Done when:**
+  - [ ] `SKILL.md` has the three sections and no "Applies to" line; the trigger cases and t8-t14 show no regression, results in `evidence.md`
+  - [ ] `version` bumped to 1.2.0 and `SKILLS.md` updated per its header
+
+### wd-heading-anchor-action: Make a new README section say how to change each text the reader can override
+- **Status:** ready
+- **Context:** owner, 2026-12-09, split from `wd-revision-rules` (NormandErwan/Claude#167). In t8, the section names the `headingAnchor` i18n key but, in 2 of 6 runs on 1.1.1 rules, not how to change it in the site's own `i18n/<language>.yaml` (`evidence.md`, "t8 grader without a word cap, 1.1.2" and "t8 grader on visible behaviour, 1.1.3"). `self-contained` already says what the reader does goes in the document.
+- **Next:** first make `reader-actions` decide whether the section must say where to set the translation: its "so they can translate it" is read both ways (on 2026-12-09, three sections that name the key without saying where to set it got PASS once and FAIL twice). Then test one wording on t8 (about $0.65 for 2 runs).
+- **Done when:**
+  - [ ] t8 `reader-actions` passes 4 of 4 runs and its other graders still pass, results in `evidence.md`
+  - [ ] `version` bumped and `SKILLS.md` updated per its header

@@ -1,7 +1,7 @@
 ---
 name: write-documents
-version: 1.0.4
-description: Use when writing or revising a document someone will read outside the chat - a PR body, a GitHub issue or comment, a README or docs page, a user guide, a research report, a handoff, a knowledge-base page, or a message asking someone to decide. Also when such a document runs long for what it delivers, buries its point, or needs a table or a diagram. Not for chat replies.
+version: 1.1.4
+description: Use when writing, adding to, revising, condensing or auditing a document someone will read outside the chat - a PR body, a GitHub issue or comment, a README or docs page, a user guide, a research report, a handoff, a knowledge-base page, or a message asking someone to decide. Also when a code change ends with updating its README or docs, when such a document runs long for what it delivers or buries its point, when it needs a table or a diagram, and when asked to review one. Not for chat replies.
 ---
 
 # Write Documents
@@ -11,7 +11,7 @@ description: Use when writing or revising a document someone will read outside t
 A document works when its reader gets what they need, finds it, understands it and can use it (ISO 24495-1, the plain-language standard).
 Length is measured in ideas, not in words. Cut an idea the reader does not need, never a word a sentence needs.
 
-**Applies to:** PR bodies, issue and review comments, READMEs, documentation, guides, research reports, handoffs, knowledge-base pages, decision requests.
+**Applies to:** PR bodies, issue and review comments, READMEs, documentation, guides, research reports, handoffs, knowledge-base pages, decision requests; new or existing, written whole, added to, revised, condensed or audited.
 **Not for:** chat replies.
 
 **Priority between rule sources:** the repository's own written rules come first, then any skill made for the document's genre or language (a guide, a knowledge-base page, a French text), then this skill.
@@ -37,6 +37,17 @@ Give reasoning only where it changes the reader's decision.
 | Avoid | Write |
 |---|---|
 | A guide that starts at step 1 | "This guide covers the Export screen. It does not cover scheduled exports or the export file format." |
+
+**`revise-in-place`** - A task on an existing document (add a section, revise, condense, audit) changes only the text the task targets.
+- Leave every other section as written, even where it breaks a rule of this skill.
+- Steps the reader follows stay a numbered list, one user action per step. Condensing merges no two steps and moves none out of the list.
+- Before cutting a sentence, check that it carries no action, condition or link the reader needs. A sentence that carries one gets shorter; it is not cut.
+- An audit lists each defect with the rule it breaks. An audit that asks for no fix leaves the document as it is.
+
+| Avoid (condensing an Install section) | Write |
+|---|---|
+| "1. Install Go 1.22 and run `make deps`. 2. Build." then "New to Go? Read the tour first." under the list | "1. Install Go 1.22. 2. New to Go? Read the tour. 3. Run `make deps`. 4. Build." |
+| Cutting "Logs older than 30 days are deleted" while condensing a Logging section | "Logs are kept 30 days." |
 
 ## 2. Content and form
 
@@ -141,6 +152,10 @@ flowchart LR
 
 ## 4. Before delivering
 
+Run these checks before the document is committed, pushed or posted, not after.
+Your reply then gives one line per rule checked: its name, and what it found or changed.
+Example: "`recheck-rewrites`: the split Install step 3 had an unglossed `SRI`; glossed."
+
 **`obey-own-rules`** - A document that states rules obeys them, its examples and format included.
 Before delivering, take each rule the document states, one at a time, and check every sentence of every example against it.
 Checking all the rules in one pass misses the ones you are not looking for.
@@ -162,8 +177,12 @@ Checking all the rules in one pass misses the ones you are not looking for.
 | Splitting a long sentence, then shipping the split without checking it | Splitting it, then checking the new sentences for an unglossed term or a lost link word |
 
 **`outside-reviewer`** - Before delivery, a reader who did not write the text reviews it, because a writer cannot see their own jargon.
-With no way to start a reviewer, say so in your reply, not in the document.
+With a tool that starts a subagent, start one.
+Give it the document and its reader, not your reasoning.
+Apply what it finds in the text the task targets.
+Only with no such tool, say so in your reply, not in the document.
 
 | Avoid | Write |
 |---|---|
 | "Note: this README was not reviewed." at the end of the README | The README, and in the reply: "No reviewer was available; the README is unreviewed." |
+| A subagent tool exists, and the reply says "No reviewer was available" | A subagent reviews the README; the reply names what it found and what changed |
