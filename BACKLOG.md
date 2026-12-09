@@ -38,7 +38,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ## Tasks
 
 ### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
-- **Status:** needs owner: t8, whether its `short` grader is too strict (explained to the owner on 2026-12-08)
+- **Status:** needs owner: t8 `short` still fails 0 of 2 on "a link cannot contain another link"; close here and move it to its own task, or iterate the rule
 - **Context:** owner decisions, 2026-12-07 (analysis of NormandErwan/Blogpaper#43). Approved changes, in this order:
   - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
   - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
@@ -46,7 +46,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - D: `outside-reviewer` loses its escape clause when a subagent tool exists.
   E, A, H, D are in 1.1.x, NormandErwan/Claude#167.
   In Blogpaper's session `session_01RGXu8XGUSbfvEGi7wRtq22` the skill loaded at 07:21:14, the whole README was written 47 s later, and no rule name of section 4 appears before the commit.
-- **Next:** apply the owner's answer on t8, then rerun t8. t12 moved to `wd-repo-rule-priority`, t13's two-idea sentence to `wd-audit-sentence-ideas` (owner, 2026-12-08).
+- **Next:** apply the owner's answer on t8 (2026-12-09: `short` lost its 110-word cap, which had no recorded basis; 1.1.2 gives reader actions 2 of 2, `short` 0 of 2; `evidence.md`). t12 moved to `wd-repo-rule-priority`, t13's two-idea sentence to `wd-audit-sentence-ideas` (owner, 2026-12-08).
 - **Ruled out:**
   - Two lines in `revise-in-place` (an audit takes the rules one at a time; a section for a code change leaves the code's reasons in the commit) -> no gain on t8 or t13, t13 history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
   - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
@@ -250,7 +250,8 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `version` bumped and `SKILLS.md` updated per its header
 
 ### wd-skill-structure: Give write-documents the sections write-skill asks for
-- **Status:** blocked: starts once `wd-revision-rules` is merged (owner, 2026-12-09)
+- **Status:** ready
+- **Blocked by:** wd-revision-rules
 - **Context:** owner, 2026-12-09, option 2 of a review against `write-skill`: replace the "Applies to" and "Not for" lines of the Overview with a "When to Use" section (tasks: new document, section added during a code change, revision, condensing, audit; symptoms: runs long, buries its point, needs a table or a diagram; not for chat replies), and add a "Quick Reference" table of the rule names and a "Common Mistakes" list drawn from the t8-t14 failures. The two lists of cases (description and "Applies to") already differ. Separate PR from NormandErwan/Claude#167. Not addressed: the body's length (2,062 words against `write-skill`'s 500) and tests limited to Opus.
 - **Next:** draft the three sections with `write-skill`, keeping the description unchanged.
 - **Done when:**
