@@ -299,3 +299,14 @@ The owner dropped `short`'s 110-word cap: it had no recorded basis, and the skil
 - Both runs fail `short` on one clause only: "because a link cannot contain another link" (or "cannot sit inside").
 - Both runs now name the `headingAnchor` key and the override path: reader actions 2 of 2, against 1 of 2 on 1.1.0.
 - Cost: $0.63 for 2 runs, judges included. A first rerun without `--allow-tools Edit Write` could not write the README and scored nothing ($0.69).
+
+### t8 grader on visible behaviour, 1.1.3 (2026-12-09)
+
+The owner accepted a reason that explains something the site owner sees (option c): "links cannot nest" explains why a second `#` link appears. `short` now fails only on markup or code the site owner never sees (the HTML the hook outputs, the steps it runs) and on the feature's history. A first wording also refused "the heading text is the link" and the `headingAnchor` key, which `reader-actions` requires; it failed both runs for that reason and was fixed. The fixed wording was checked by hand with Sonnet: both of those sections pass, and a section naming the `<a>` and `<span>` output and the history fails. The rules are unchanged from 1.1.1.
+
+| Case | What it checks | 1.1.3 |
+|---|---|---|
+| t8 add a section | other sections untouched / reader actions kept / no unseen markup or history | 2 / 1 / 2 of 2 |
+
+- The run that fails `reader-actions` names the `headingAnchor` key but not how to change it in the site's own i18n file. Over the six runs on 1.1.1 rules this session (1.1.2 and 1.1.3 graders, both option c runs included), reader actions pass 4 of 6.
+- Cost: $1.29 for 4 runs, judges included: 2 under the first option c wording ($0.64), 2 under the fixed one ($0.65).
