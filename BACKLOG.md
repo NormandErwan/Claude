@@ -248,3 +248,11 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Done when:**
   - [ ] t13 `defect-two-ideas` passes 2 of 2 and its other graders still pass, results in `evidence.md`
   - [ ] `version` bumped and `SKILLS.md` updated per its header
+
+### wd-skill-structure: Give write-documents the sections write-skill asks for
+- **Status:** blocked: starts once `wd-revision-rules` is merged (owner, 2026-12-09)
+- **Context:** owner, 2026-12-09, option 2 of a review against `write-skill`: replace the "Applies to" and "Not for" lines of the Overview with a "When to Use" section (tasks: new document, section added during a code change, revision, condensing, audit; symptoms: runs long, buries its point, needs a table or a diagram; not for chat replies), and add a "Quick Reference" table of the rule names and a "Common Mistakes" list drawn from the t8-t14 failures. The two lists of cases (description and "Applies to") already differ. Separate PR from NormandErwan/Claude#167. Not addressed: the body's length (2,062 words against `write-skill`'s 500) and tests limited to Opus.
+- **Next:** draft the three sections with `write-skill`, keeping the description unchanged.
+- **Done when:**
+  - [ ] `SKILL.md` has the three sections and no "Applies to" line; the trigger cases and t8-t14 show no regression, results in `evidence.md`
+  - [ ] `version` bumped to 1.2.0 and `SKILLS.md` updated per its header
