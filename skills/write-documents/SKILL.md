@@ -1,6 +1,6 @@
 ---
 name: write-documents
-version: 1.1.4
+version: 1.2.0
 description: Use when writing, adding to, revising, condensing or auditing a document someone will read outside the chat - a PR body, a GitHub issue or comment, a README or docs page, a user guide, a research report, a handoff, a knowledge-base page, or a message asking someone to decide. Also when a code change ends with updating its README or docs, when such a document runs long for what it delivers or buries its point, when it needs a table or a diagram, and when asked to review one. Not for chat replies.
 ---
 
@@ -11,15 +11,45 @@ description: Use when writing, adding to, revising, condensing or auditing a doc
 A document works when its reader gets what they need, finds it, understands it and can use it (ISO 24495-1, the plain-language standard).
 Length is measured in ideas, not in words. Cut an idea the reader does not need, never a word a sentence needs.
 
-**Applies to:** PR bodies, issue and review comments, READMEs, documentation, guides, research reports, handoffs, knowledge-base pages, decision requests; new or existing, written whole, added to, revised, condensed or audited.
-**Not for:** chat replies.
-
 **Priority between rule sources:** the repository's own written rules come first, then any skill made for the document's genre or language (a guide, a knowledge-base page, a French text), then this skill.
 The order decides; it never yields to how specific a rule is.
 
 **Priority inside this skill:** a rule that keeps the reader able to understand or act beats a rule that shortens the text.
 The rules that shorten are `nothing-extra` and the "no idea twice" part of `one-idea`.
 Example: a gloss stays even when it lengthens the sentence.
+
+## When to Use
+
+Documents someone reads outside the chat: PR bodies, issues, issue and review comments, READMEs, docs pages, user guides, research reports, handoffs, knowledge-base pages, decision requests.
+
+- Writing one of them whole.
+- Adding a section to one, including the README or docs update that ends a code change.
+- Revising, condensing, auditing or reviewing one.
+- A document runs long for what it delivers.
+- A document buries its point.
+- Content needs a table, a chart or a diagram.
+
+**Not for:** chat replies.
+
+## Quick Reference
+
+| Stage | Rule | Applies when |
+|---|---|---|
+| 1. Frame | `answer-first` | Every document |
+| | `scope` | A guide or a design document |
+| | `revise-in-place` | A task on an existing document |
+| 2. Content and form | `self-contained` | Every document except a pure reference page |
+| | `provenance` | A number kept, or a claim behind a decision |
+| | `nothing-extra` | Every document |
+| | `decision-context` | A document asking for a decision |
+| | `examples` | An abstract rule or notion |
+| | `form-by-use` | Choosing prose, a table, a list or a figure |
+| 3. Sentences and words | `one-idea` | Every sentence, paragraph and section |
+| | `define-terms` | Every reference at its first use |
+| 4. Before delivering | `obey-own-rules` | A document that states rules |
+| | `dated-names` | A document whose content no longer changes |
+| | `recheck-rewrites` | After any rewrite |
+| | `outside-reviewer` | Every document |
 
 ## 1. Frame, before writing
 
@@ -186,3 +216,14 @@ Only with no such tool, say so in your reply, not in the document.
 |---|---|
 | "Note: this README was not reviewed." at the end of the README | The README, and in the reply: "No reviewer was available; the README is unreviewed." |
 | A subagent tool exists, and the reply says "No reviewer was available" | A subagent reviews the README; the reply names what it found and what changed |
+
+## Common Mistakes
+
+| Mistake | Instead |
+|---|---|
+| Condensing steps by merging two of them, or by moving a prerequisite out of the numbered list | Keep one user action per numbered step (`revise-in-place`) |
+| Condensing several sections in one pass, and cutting a sentence that names a key or a setting the reader uses | Check each sentence before cutting it; one that carries an action, a condition or a link gets shorter (`revise-in-place`) |
+| A new section naming a setting the reader can change, without saying where to change it | Say where and how the reader changes it (`self-contained`) |
+| Explaining the markup or code the reader never sees, or how the feature came about | Say what the reader sees and does; the mechanism goes behind a link, the history goes nowhere (`self-contained`, `nothing-extra`) |
+| An audit that checks only facts, such as dead links and setting names | Also list each writing defect with the rule it breaks (`revise-in-place`) |
+| An audit that flags a typo in a sentence holding two ideas, and stops there | Flag the two ideas too (`one-idea`) |
