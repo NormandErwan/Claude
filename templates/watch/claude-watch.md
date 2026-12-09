@@ -63,36 +63,36 @@ skills (video, icons, finance) unless their method transfers to the repos above.
    | Agent Skills spec, official skills | `git clone --filter=blob:none --no-checkout --depth 50` of `agentskills/agentskills` and `anthropics/skills`, then `git log --since=CUTOFF` | Changes to the `SKILL.md` format or to official skills |
 
    A source fails (non-2xx, blocked, unparsable) -> go on, and name it in the issue's
-   "Sources indisponibles" line with its status.
+   "Unavailable sources" line with its status.
 5. **Select** at most 10 practice items. Keep an item only if you can name the repo it touches
    and the concrete change it suggests there. Open each kept item's primary page before writing
    its summary: never summarize from a feed title.
 6. **Breaking changes.** List only changes that can break or obsolete something in the repos
    above: a model retired or changing behavior, a hook or skill format change, a setting
-   removed. None -> write the line `Aucune rupture cette semaine.`
-7. **Write** the issue (schema below), in French. Live run -> create the label `claude-watch` if
+   removed. None -> write the line `No breaking change this week.`
+7. **Write** the issue (schema below), in English. Live run -> create the label `claude-watch` if
    missing, then `gh api repos/NormandErwan/Claude/issues -f title=... -f body=... -f 'labels[]=claude-watch'`.
 
 ## Issue schema
 
-Title: `Veille Claude - semaine du <YYYY-MM-DD>`, the Monday of the run's ISO week.
+Title: `Claude watch - week of <YYYY-MM-DD>`, the Monday of the run's ISO week.
 
 Body, in this order:
 
-1. One line: period covered (`du <cutoff> au <now>`, dates only), then `<N> pratiques, <M> ruptures`.
-2. `## Pratiques` - one checkbox entry per item, best first.
-3. `## Ruptures` - entries in the same format, or `Aucune rupture cette semaine.`
-4. `## Comment s'en servir` - two lines: tick what to keep, it becomes a backlog task at the
+1. One line: period covered (`<cutoff> to <now>`, dates only), then `<N> practices, <M> breaking changes`.
+2. `## Practices` - one checkbox entry per item, best first.
+3. `## Breaking changes` - entries in the same format, or `No breaking change this week.`
+4. `## How to use` - two lines: tick what to keep, it becomes a backlog task at the
    next run; paste in a comment any link (LinkedIn included) to analyse next week.
-5. `Sources indisponibles : ...` - only if a source failed.
+5. `Unavailable sources: ...` - only if a source failed.
 6. The footer.
 
 Entry format - each field required:
 
 ```
-- [ ] **<short French title>** - <source name>, <YYYY-MM-DD>
+- [ ] **<short title>** - <source name>, <YYYY-MM-DD>
   <What it is, 1-2 sentences.>
-  -> `<repo short name>` : <the concrete change it suggests there, 1 sentence>
+  -> `<repo short name>`: <the concrete change it suggests there, 1 sentence>
   <primary URL>
 ```
 
@@ -102,9 +102,9 @@ such as `#21341` for 2.1.341, so each version is its own URL for deduplication.
 Worked example (a breaking change touching two repos):
 
 ```
-- [ ] **Hooks `PreToolUse` sous Windows : doubler les antislashs devient nuisible** - Journal des versions de Claude Code, 2026-12-09
-  Depuis la 2.1.341, Bash sous Windows refuse la plupart des commandes dont un hook `PreToolUse` a doublé les antislashs. Ce hook est inutile depuis la 2.1.340 et peut faire supprimer les mauvais fichiers par `rm`.
-  -> `Claude` : vérifier que les hooks de `templates/hooks/` ne réécrivent pas les chemins Windows ; `claude-casebook` : ajouter ce cas à `write-hook`.
+- [ ] **Windows `PreToolUse` hooks that double backslashes now do harm** - Claude Code changelog, 2026-12-09
+  Since 2.1.341, Bash on Windows refuses most commands whose backslashes a `PreToolUse` hook doubled. Such a hook is unneeded since 2.1.340 and can make `rm` delete the wrong files.
+  -> `Claude`: check that no hook in `templates/hooks/` rewrites Windows paths; `claude-casebook`: add this case to `write-hook`.
   https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21341
 ```
 
