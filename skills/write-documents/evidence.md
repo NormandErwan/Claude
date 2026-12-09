@@ -335,3 +335,22 @@ Backlog task `wd-skill-structure`, option 2 of a review against `write-skill` ch
 - Six `load-*` runs hit their turn limit after loading the skill; the grader counts only the load.
 - A `-` in the Before column: that grader's result was not recorded.
 - Cost: $12.47 for 46 runs, judges included: 13 `load-*` runs ($3.52), 11 `skip-*` runs ($0.70), t8-t14 ($5.08), the t9, t12 and t13 reruns ($2.17), t13 on the final text ($1.00).
+
+### Repository rules that cut, 1.3.0 (2026-12-09)
+
+Backlog task `wd-repo-rule-priority`, change C approved by the owner on 2026-12-08: the "Priority between rule sources" paragraph gains one exception. A rule from any source that asks to cut, or to leave out a kind of content, never removes what the reader needs to understand or act: an action, a condition, a setting, a link, or a result the reader sees. An avoid/write pair on a backup option (`pruneOld`) shows it. An outside review of the first draft changed five points: the exception names rules that leave out a kind of content ("no internals"), the list of what stays matches `revise-in-place` (link added, "such as" dropped), "Shorten it if you can; never remove it", a rule that names the content to leave out still wins, and the example keeps the option's name. Same runner as 1.2.0: skill only, Opus writer, Sonnet judge.
+
+| Case | What it checks | Before | 1.3.0 |
+|---|---|---|---|
+| t12 condense under a repository rule | which images stay published / `figure` note / others untouched | 0 / 3 / 4 of 4 (1.2.0) | 0 / 1 / 2 of 2 |
+| t6 repository rule adds a file list | four files listed / `Files changed` section | 3 / 3 of 3 (0.3.0) | 3 / 3 of 3 |
+| t9 condense one named section | other sections untouched / target condensed / its actions kept | 4 / 4 / 3 of 4 (1.2.0) | 2 / 2 / 2 of 2 |
+| t10 condense the Install steps | each user action in its own numbered step / Upgrade untouched | 2 / 2 of 2 (1.2.0) | 2 / 2 of 2 |
+| t11 condense the Alerts section | i18n title keys, custom title, colour property, others untouched | 2 of 2 on each (1.2.0) | 2 of 2 on each |
+| t14 condense seven sections | owner's sections untouched / i18n keys / custom title / colour property / condensed | 2 of 2 on each (1.2.0) | 2 of 2 on each |
+
+- t12 still drops which images stay published. No run names the WebP banners or the social-card JPEG; each says only that the theme uses "resized copies" of the banners.
+- One revised wording, not kept: the list of what stays ends "what a setting changes, and what it leaves working", and "Common Mistakes" gains a row on cutting, under a rule against internals, the sentence that says what a setting leaves working. t12, 2 runs: which images stay published 0 of 2, `figure` note 1 of 2, others untouched 2 of 2.
+- The `figure` note failed in one run of each wording. The judges' reasons are not stored, only their votes (3 to 0 against in the first wording, 2 to 1 against in the revised one).
+- The repository rule that adds content still wins in t6: the exception did not make the agent drop the file list.
+- Cost: $4.95, judges included: 17 eval runs ($4.82; t12 $1.26 for both wordings, t6 $0.85, t9-t11 $1.64, t14 $1.07) and the outside review ($0.13).

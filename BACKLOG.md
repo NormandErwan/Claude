@@ -41,7 +41,10 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ### wd-repo-rule-priority: Keep the reader able to act when a repository rule asks to cut
 - **Status:** ready
 - **Context:** change C, approved by the owner on 2026-12-08 after `wd-revision-rules`: `revise-in-place` alone does not stop a repository rule ("no mechanism the reader does not act on") from cutting what the reader needs. Case t12 fails on 1.0.1 and on 1.1.0 (`published-images` 0 of 2; `evidence.md`, "Revision rules, 1.1.0"). Changes the "Priority between rule sources" paragraph of `skills/write-documents/SKILL.md`, which today says the order "never yields to how specific a rule is".
-- **Next:** draft the exception with `write-skill`, then run t12 and t6 (the earlier repository-rule case).
+- **Next:** owner decides on the 1.3.0 wording left uncommitted in the working tree of branch `ccr-80d7800d-29uwkx` (no regression on t6, t9-t11, t14; t12 still fails): ship it as is, or first find why the agent reads "which images stay published" as a mechanism, e.g. by reading a t12 trace with `--keep-temp`.
+- **Ruled out:**
+  - An exception in "Priority between rule sources" (a rule that cuts never removes an action, a condition, a setting, a link, or a result the reader sees) -> t12 `published-images` 0 of 2 (`evidence.md`, "Repository rules that cut, 1.3.0")
+  - The same, plus "what a setting changes, and what it leaves working" and a "Common Mistakes" row -> t12 `published-images` 0 of 2 (same section)
 - **Done when:**
   - [ ] t12 passes 2 of 2 on every grader, and t6, t9-t11, t14 show no regression, results in `evidence.md`
   - [ ] `version` bumped and `SKILLS.md` updated per its header
