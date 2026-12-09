@@ -1,6 +1,6 @@
 ---
 name: write-documents
-version: 1.3.0
+version: 1.2.0
 description: Use when writing, adding to, revising, condensing or auditing a document someone will read outside the chat - a PR body, a GitHub issue or comment, a README or docs page, a user guide, a research report, a handoff, a knowledge-base page, or a message asking someone to decide. Also when a code change ends with updating its README or docs, when such a document runs long for what it delivers or buries its point, when it needs a table or a diagram, and when asked to review one. Not for chat replies.
 ---
 
@@ -12,15 +12,7 @@ A document works when its reader gets what they need, finds it, understands it a
 Length is measured in ideas, not in words. Cut an idea the reader does not need, never a word a sentence needs.
 
 **Priority between rule sources:** the repository's own written rules come first, then any skill made for the document's genre or language (a guide, a knowledge-base page, a French text), then this skill.
-When two rules conflict, the higher source wins, however specific the lower rule is.
-One exception: applying a rule that asks to cut or to leave out a kind of content, such as "no internals", never removes what the reader needs to understand or act.
-That content is an action, a condition, a setting, a link, or a result the reader sees.
-Shorten it if you can; never remove it.
-A rule that names the content to leave out still wins.
-
-| Avoid (repository rule: "no internals"; condensing a section on the `pruneOld` option) | Write |
-|---|---|
-| "`pruneOld` runs a nightly job that walks the snapshot index. It deletes snapshots older than 30 days. The last weekly snapshot of each month is kept." condensed to "`pruneOld` deletes old snapshots." | "`pruneOld` deletes snapshots older than 30 days, except each month's last weekly one." |
+The order decides; it never yields to how specific a rule is.
 
 **Priority inside this skill:** a rule that keeps the reader able to understand or act beats a rule that shortens the text.
 The rules that shorten are `nothing-extra` and the "no idea twice" part of `one-idea`.
