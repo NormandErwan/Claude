@@ -29,31 +29,14 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] Blogpaper's README and docs rules carry the fixes the owner approved on 2026-12-07
 - **Tasks:**
   - [x] wd-revision-evals
-  - [ ] wd-revision-rules
+  - [x] wd-revision-rules
   - [ ] wd-repo-rule-priority
   - [ ] blogpaper-readme-repair
   - [ ] skill-announced-invoked
   - [ ] wd-audit-sentence-ideas
+  - [ ] wd-heading-anchor-action
 
 ## Tasks
-
-### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
-- **Status:** needs owner: t8 `reader-actions` passes 4 of 6 (a run omits how to change `headingAnchor`); close here and move it to its own task, or work on it here
-- **Context:** owner decisions, 2026-12-07 (analysis of NormandErwan/Blogpaper#43). Approved changes, in this order:
-  - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
-  - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
-  - H: the section 4 checks run before a document is committed or posted, and leave a visible trace in the reply, one line per rule checked.
-  - D: `outside-reviewer` loses its escape clause when a subagent tool exists.
-  E, A, H, D are in 1.1.x, NormandErwan/Claude#167.
-  In Blogpaper's session `session_01RGXu8XGUSbfvEGi7wRtq22` the skill loaded at 07:21:14, the whole README was written 47 s later, and no rule name of section 4 appears before the commit.
-- **Next:** apply the owner's answer on t8. Owner, 2026-12-09: `short` lost its 110-word cap (no recorded basis) and accepts a reason that explains what the site owner sees ("links cannot nest"); on 1.1.3, `short` passes 2 of 2 (`evidence.md`).
-- **Ruled out:**
-  - Two lines in `revise-in-place` (an audit takes the rules one at a time; a section for a code change leaves the code's reasons in the commit) -> no gain on t8 or t13, t13 history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
-  - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
-- **Done when:**
-  - [ ] the revision cases (`evals/t8`-`t14`, except t12's `published-images` and t13's `defect-two-ideas`, now in their own tasks; triggers `load-feature-update-readme`, `load-condense-readme`, `load-audit-doc`) pass with the new version, results and cost in `evidence.md`; baseline: `evidence.md`, "Revision cases, baseline on 1.0.1"
-  - [ ] `version` bumped and `SKILLS.md` updated per its header
-- **Out of scope:** the priority order between rule sources (C).
 
 ### wd-repo-rule-priority: Keep the reader able to act when a repository rule asks to cut
 - **Status:** ready
@@ -251,9 +234,16 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### wd-skill-structure: Give write-documents the sections write-skill asks for
 - **Status:** ready
-- **Blocked by:** wd-revision-rules
 - **Context:** owner, 2026-12-09, option 2 of a review against `write-skill`: replace the "Applies to" and "Not for" lines of the Overview with a "When to Use" section (tasks: new document, section added during a code change, revision, condensing, audit; symptoms: runs long, buries its point, needs a table or a diagram; not for chat replies), and add a "Quick Reference" table of the rule names and a "Common Mistakes" list drawn from the t8-t14 failures. The two lists of cases (description and "Applies to") already differ. Separate PR from NormandErwan/Claude#167. Not addressed: the body's length (2,062 words against `write-skill`'s 500) and tests limited to Opus.
 - **Next:** draft the three sections with `write-skill`, keeping the description unchanged.
 - **Done when:**
   - [ ] `SKILL.md` has the three sections and no "Applies to" line; the trigger cases and t8-t14 show no regression, results in `evidence.md`
   - [ ] `version` bumped to 1.2.0 and `SKILLS.md` updated per its header
+
+### wd-heading-anchor-action: Make a new README section say how to change each text the reader can override
+- **Status:** ready
+- **Context:** owner, 2026-12-09, split from `wd-revision-rules` (NormandErwan/Claude#167). In t8, the section names the `headingAnchor` i18n key but, in 2 of 6 runs on 1.1.1 rules, not how to change it in the site's own `i18n/<language>.yaml` (`evidence.md`, "t8 grader without a word cap, 1.1.2" and "t8 grader on visible behaviour, 1.1.3"). `self-contained` already says what the reader does goes in the document.
+- **Next:** read the t8 runs that fail `reader-actions`, then test one wording on t8 (about $0.65 for 2 runs).
+- **Done when:**
+  - [ ] t8 `reader-actions` passes 4 of 4 runs and its other graders still pass, results in `evidence.md`
+  - [ ] `version` bumped and `SKILLS.md` updated per its header
