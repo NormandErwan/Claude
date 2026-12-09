@@ -38,7 +38,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ## Tasks
 
 ### wd-revision-rules: Make write-documents cover additions, revisions and audits, and enforce its delivery checks
-- **Status:** needs owner: t8 `short` still fails 0 of 2 on "a link cannot contain another link"; close here and move it to its own task, or iterate the rule
+- **Status:** needs owner: t8 `reader-actions` passes 4 of 6 (a run omits how to change `headingAnchor`); close here and move it to its own task, or work on it here
 - **Context:** owner decisions, 2026-12-07 (analysis of NormandErwan/Blogpaper#43). Approved changes, in this order:
   - E: the description covers every document task: a new document, a section added during a code change, a revision, condensing, an audit.
   - A: a revision rule: touch only the text the task targets; keep one user action per step; cut a sentence only after checking it carries no action, condition or link the reader needs.
@@ -46,7 +46,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - D: `outside-reviewer` loses its escape clause when a subagent tool exists.
   E, A, H, D are in 1.1.x, NormandErwan/Claude#167.
   In Blogpaper's session `session_01RGXu8XGUSbfvEGi7wRtq22` the skill loaded at 07:21:14, the whole README was written 47 s later, and no rule name of section 4 appears before the commit.
-- **Next:** apply the owner's answer on t8 (2026-12-09: `short` lost its 110-word cap, which had no recorded basis; 1.1.2 gives reader actions 2 of 2, `short` 0 of 2; `evidence.md`). t12 moved to `wd-repo-rule-priority`, t13's two-idea sentence to `wd-audit-sentence-ideas` (owner, 2026-12-08).
+- **Next:** apply the owner's answer on t8. Owner, 2026-12-09: `short` lost its 110-word cap (no recorded basis) and accepts a reason that explains what the site owner sees ("links cannot nest"); on 1.1.3, `short` passes 2 of 2 (`evidence.md`).
 - **Ruled out:**
   - Two lines in `revise-in-place` (an audit takes the rules one at a time; a section for a code change leaves the code's reasons in the commit) -> no gain on t8 or t13, t13 history fell to 1 of 2; `evidence.md`, "Revision rules, 1.1.0"
   - C, ranking "keep the reader able to act" above a repository's cutting rules -> deferred by the owner until case (5) shows whether A is enough.
