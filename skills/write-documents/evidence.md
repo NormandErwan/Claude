@@ -287,3 +287,15 @@ The 1.0.1 column for t14's i18n keys is the first t14 run (0 of 2); the rerun wi
 ### Review fixes, 1.1.1 (2026-12-08)
 
 An outside review of 1.1.0 led to wording fixes: `revise-in-place` names audits in its scope, and only an audit that asks for no fix leaves the document unchanged; `outside-reviewer` splits its new sentence in three, applies findings to the targeted text only, and gains an avoid/write pair; "revised" joins the "Applies to" line; the description says "review" once. Rerun of the cases those lines touch: t13 gives the same result as 1.1.0 (history 2 of 2, said twice 2 of 2, two ideas 0 of 2); trigger "audit this doc" loads (1 of 1). Cost: $1.23 for 3 runs.
+
+### t8 grader without a word cap, 1.1.2 (2026-12-09)
+
+The owner dropped `short`'s 110-word cap: it had no recorded basis, and the skill measures length in ideas, not in words. `short` now fails only on an internal reason the site owner cannot observe (links cannot nest, how the hook wraps the text) or on the feature's history; that links work in feeds and that screen readers announce the heading as before are allowed. The rules are unchanged from 1.1.1.
+
+| Case | What it checks | 1.1.2 |
+|---|---|---|
+| t8 add a section | other sections untouched / reader actions kept / no internal reason | 2 / 2 / 0 of 2 |
+
+- Both runs fail `short` on one clause only: "because a link cannot contain another link" (or "cannot sit inside").
+- Both runs now name the `headingAnchor` key and the override path: reader actions 2 of 2, against 1 of 2 on 1.1.0.
+- Cost: $0.63 for 2 runs, judges included. A first rerun without `--allow-tools Edit Write` could not write the README and scored nothing ($0.69).
