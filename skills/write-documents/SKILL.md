@@ -1,6 +1,6 @@
 ---
 name: write-documents
-version: 1.2.0
+version: 1.2.1
 description: Use when writing, adding to, revising, condensing or auditing a document someone will read outside the chat - a PR body, a GitHub issue or comment, a README or docs page, a user guide, a research report, a handoff, a knowledge-base page, or a message asking someone to decide. Also when a code change ends with updating its README or docs, when such a document runs long for what it delivers or buries its point, when it needs a table or a diagram, and when asked to review one. Not for chat replies.
 ---
 
