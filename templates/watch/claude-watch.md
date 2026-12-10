@@ -1,7 +1,8 @@
 # Claude practice watch - instructions for the scheduled session
 
 A scheduled cloud session runs these steps once a week (Monday morning, Paris time) and opens
-one GitHub issue for the owner. Research behind the source list:
+one GitHub issue for the owner. The session may hold earlier editions in its context: take
+state from the issues (footer, boxes, comments), never from memory of an earlier run. Research behind the source list:
 `docs/research/2026-12-09-claude-practice-watch-sources.md`.
 
 ## Goal
@@ -28,14 +29,17 @@ skills (video, icons, finance) unless their method transfers to the repos above.
 
 ## Steps
 
-1. **Repositories.** `NormandErwan/Claude` missing from the working directory -> attach it with
-   `add_repo` (access `push`) and clone it. Also clone `NormandErwan/claude-casebook` and
-   `NormandErwan/Intelligence` (attach with `add_repo` first): every `->` line must be checked
-   against the files it names. Use `gh api` only: `gh issue` and `gh pr` are refused in cloud
-   sessions.
+1. **Repositories.** `NormandErwan/Claude`, `NormandErwan/claude-casebook` and
+   `NormandErwan/Intelligence` are all needed: every `->` line must be checked against the files
+   it names.
+   - A repo missing from the working directory -> attach it with `add_repo` (access `push`),
+     then clone it.
+   - A repo already cloned -> `git pull` its default branch; no `add_repo`.
+   - Use `gh api` only: `gh issue` and `gh pr` are refused in cloud sessions.
 2. **Previous editions.** `gh api 'repos/NormandErwan/Claude/issues?labels=claude-watch&state=all&per_page=3'`.
    - Read the footer of the newest one (see "Footer"). Cutoff = its `cutoff`; none -> now minus
      7 days.
+   - Apply its `notes_for_next_edition` to this run (queries, sources, selection).
    - An issue titled for this run's week already exists -> stop: this run is a duplicate.
    - Skip every URL listed in the last 3 footers, unless the item has a stated delta (new
      version, breaking change).
@@ -119,8 +123,16 @@ An item touching two repos names both on its `->` line, as above. An item that o
 Last line of the body, one HTML comment holding JSON:
 
 ```
-<!-- claude-watch {"cutoff": "<ISO 8601 UTC of this run>", "claude_code_version": "<newest version read>", "deprecations_sha256": "<hex or null>", "urls": ["<every primary URL listed in this issue>"]} -->
+<!-- claude-watch {"cutoff": "<ISO 8601 UTC of this run>", "claude_code_version": "<newest version read>", "deprecations_sha256": "<hex or null>", "urls": ["<every primary URL listed in this issue>"], "notes_for_next_edition": ["<note>"]} -->
 ```
+
+`notes_for_next_edition`: at most 5 notes, one sentence each, for the next run to act on:
+- a source or query that kept nothing for several editions, or one that should be added;
+- what the owner's ticks and comments show about which items they keep or ignore;
+- a previous note that still holds -> carry it over, reworded if it changed.
+
+Nothing to note -> `[]`. Example:
+`["HN queries kept nothing for 3 editions: try 'claude skills' instead of 'agent skills'.", "Owner ticked only Claude-repo items twice: rank those first."]`
 
 Normalize URLs before writing and before comparing: lowercase host, no `www.`, no query
 string, no trailing slash. A value that cannot be read -> `null`, never a guess.
