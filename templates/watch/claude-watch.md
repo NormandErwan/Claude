@@ -47,6 +47,12 @@ skills (video, icons, finance) unless their method transfers to the repos above.
    happen):
    - Each checked box `- [x]` -> one backlog task in the repo the item names, written with the
      `backlog` skill, on a branch `chore/watch-backlog-<YYYY-MM-DD>`, one pull request per repo.
+     - A task already covers the item's topic -> extend that task instead of adding one.
+     - The task serves the `Goal` of a plan in that repo's backlog -> add its id to that plan's
+       `Tasks` list. No plan's goal fits -> leave it unplanned; never widen a plan's goal to
+       fit it.
+     - The pull request body and the closing comment give, per item, the task id and its plan
+       or `unplanned`.
    - Each URL the owner posted in a comment (LinkedIn or other) -> treat it as a candidate for
      this edition (step 5).
    - Close it with a comment listing where each checked item went (PR links).
