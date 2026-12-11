@@ -257,4 +257,4 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Done when:**
   - [ ] `handoff` carries the rule, `version` bumped and `SKILLS.md` updated per its header
   - [ ] a `test-run` row in `RETROSPECTIVE.md` names the observation and its horizon
-  - [ ] the 2026-12-09 row reads `applied - PR#<n>`
+  - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
