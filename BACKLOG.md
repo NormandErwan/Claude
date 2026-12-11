@@ -32,6 +32,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] wd-revision-rules
   - [ ] wd-repo-rule-priority
   - [ ] blogpaper-readme-repair
+  - [ ] wd-state-implicit-result
   - [ ] skill-announced-invoked
   - [x] wd-audit-sentence-ideas
   - [ ] wd-heading-anchor-action
@@ -42,15 +43,19 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Status:** ready
 - **Context:** change C, approved by the owner on 2026-12-08 after `wd-revision-rules`: `revise-in-place` alone does not stop a repository rule ("no mechanism the reader does not act on") from cutting what the reader needs. Case t12 fails on 1.0.1 and on 1.1.0 (`published-images` 0 of 2; `evidence.md`, "Revision rules, 1.1.0"). Changes the "Priority between rule sources" paragraph of `skills/write-documents/SKILL.md`, which today says the order "never yields to how specific a rule is".
   - 2026-12-09 probes, not in `evidence.md` yet (Opus writer, Sonnet judge, 2 runs per arm, $1.79): with the repository `CLAUDE.md`, `published-images` fails 0 of 2 without the skill too. Without `CLAUDE.md`, it passes 1 of 2 without the skill and 0 of 2 with 1.3.0; both skill runs cut the WebP/JPEG sentence as "how the theme works, not what you need to do" (`self-contained`) and add Hugo claims absent from the README (`provenance`). The grader passes the untouched fixture README (2 of 2), so it is not stricter than the source.
-  - Owner, 2026-12-09: the fixture's paragraph mixes two subjects (the theme serves resized banners and a social-card JPEG; Hugo publishes every page resource unless an option is set) and leaves their link implicit; this text must be disentangled before solving t12. Owner asked to examine the trace only for now, so 1.3.0 is not shipped (PR #169 open, `skills-inventory` red for it).
-  - t15 probe, 2026-12-09 (t12's section rewritten one subject per paragraph, "The resized banners and the social-card JPEGs stay published" made explicit; 2 runs per arm, $1.67): without `CLAUDE.md`, `published-images` passes 2 of 2 with 1.2.1 and 2 of 2 without the skill. With `CLAUDE.md`, 0 of 2 in both arms, but 3 of the 4 runs keep the result ("The resized copies stay published", "Banners and social cards keep working") and drop only the WebP/JPEG names, which the grader requires; one run without the skill drops it. Cases kept out of the repo for now (not committed: any change under the skill's directory needs a version bump).
+  - Owner, 2026-12-09: the fixture's paragraph mixes two subjects (the theme serves resized banners and a social-card JPEG; Hugo publishes every page resource unless an option is set) and leaves their link implicit; this text must be disentangled before solving t12. Owner asked to examine the trace only for now, so 1.3.0 was not shipped (PR #169 shipped 1.2.1 instead).
+  - t15 probe, 2026-12-09 (t12's section rewritten one subject per paragraph, "The resized banners and the social-card JPEGs stay published" made explicit; 2 runs per arm, $1.67): without `CLAUDE.md`, `published-images` passes 2 of 2 with 1.2.1 and 2 of 2 without the skill. With `CLAUDE.md`, 0 of 2 in both arms, but 3 of the 4 runs keep the result ("The resized copies stay published", "Banners and social cards keep working") and drop only the WebP/JPEG names, which the grader requires; one run without the skill drops it. Rebuilt and committed in 1.2.2.
   - Owner, 2026-12-09, approved both: (1) `published-images` passes without the WebP/JPEG names, as long as the section says the resized banners and the social-card images stay published; (2) a case t16 where the skill must split t12's mixed paragraph alone.
-- **Next:** relax `published-images` in t12 (and the t15 copies), commit t15 from the session scratchpad (gone with the container: rebuild it from this entry: t12's fixture with the section split into what the theme shows, what Hugo publishes and the option, and what stays published; one case with `CLAUDE.md`, one without), then write t16 graded on one subject per paragraph and on both subjects kept. Test `one-idea`'s current "one point per paragraph" first (about $1.20 for 4 runs); new wording only if it fails, via `write-skill`. Any change under `skills/write-documents/` needs a version bump and zip (`SKILLS.md` header).
+  - 2026-12-11, 1.2.2 (`evidence.md`, "Disentangled source, t15 and t16"): grader relaxed, t15 and t16 committed. Images still published: t12 0 of 2, t16 0 of 4 (both arms), t15 3 of 4. The cut follows the source leaving the result implicit, not the repository rule. t16 `one-subject` 0 of 4: every run folds what the theme uses into Hugo's default in one sentence, link explicit.
+  - Owner, 2026-12-11: option B. The source is fixed in Blogpaper's README (`blogpaper-readme-repair`); the skill is not taught to state results a source only implies (deferred: `wd-state-implicit-result`). The 1.2.2 grader failed the untouched README, so 1.2.3 replaces it with `theme-images` (the section still names the resized banners and the social-card image). Regraded: the skill drops the social-card image in t12 and t16, 4 of 4 runs; without the skill, 0 of 2. New case t17 (backup tool, same structure): no fact dropped in either arm; `one-subject` 0 of 4, the same folding as t16 (`evidence.md`, "Grader on what the source states, and t17, 1.2.3").
+  - Owner, 2026-12-11: a sentence carrying both subjects passes when it states their link; `one-subject` became `subjects-linked` in 1.2.4 (`evidence.md`, "Linked subjects instead of one subject per paragraph, 1.2.4").
+- **Next:** read the t12 and t16 skill traces for why the social-card sentence goes, against `revise-in-place` ("a sentence that carries one gets shorter; it is not cut"), then one `write-skill` wording tested on t16's skill arm (about $0.80). Any change under `skills/write-documents/` needs a version bump and zip (`SKILLS.md` header).
 - **Ruled out:**
+  - `one-idea` as worded in 1.2.2 ("one point per paragraph") to split t12's mixed paragraph -> t16 `one-subject` 0 of 2, images still published 0 of 2 (`evidence.md`, "Disentangled source, t15 and t16")
   - An exception in "Priority between rule sources" (a rule that cuts never removes an action, a condition, a setting, a link, or a result the reader sees) -> t12 `published-images` 0 of 2 (`evidence.md`, "Repository rules that cut, 1.3.0")
   - The same, plus "what a setting changes, and what it leaves working" and a "Common Mistakes" row -> t12 `published-images` 0 of 2 (same section)
 - **Done when:**
-  - [ ] t12 passes 2 of 2 on every grader, and t6, t9-t11, t14 show no regression, results in `evidence.md`
+  - [ ] t12 passes 2 of 2 on every grader (`theme-images` included), and t6, t9-t11, t14 show no regression, results in `evidence.md`
   - [ ] `version` bumped and `SKILLS.md` updated per its header
 
 ### blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
@@ -59,11 +64,21 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - D10 (owner confirmed on 2026-12-08: remove that rule): replace the docs rule its root `CLAUDE.md` gained ("no mechanism the reader does not act on") with a plain pointer to `write-documents`, keeping "one user action per step" and "shorten only the text the task touches". The summarised rule dropped the skill's "behind a link" and its priority on keeping the reader able to act.
   - D11: name `write-documents` in the rule "New or changed feature -> update its `README.md` section".
   - D12: restore what the agent-written sections lost against `main`: the `figure` parameters `width`, `height`, `loading` that override the theme's values; alert titles from the i18n keys (`alertNote`...) and the rendering of other types; the `layouts/_markup/` destination and the heading-with-a-link case with its `headingAnchor` key; what `twitterHandle` feeds (`twitter:site`); `favicon` kept under a `baseURL` with a path; what the CSS example does.
+  - Owner, 2026-12-11 (option B of `wd-repo-rule-priority`): split the "Publish only the images in use" paragraph one subject per paragraph and state that the resized banners and the social-card JPEG stay published, as in case t15's fixture (`skills/write-documents/evals/t15-split-section-no-rule/fixture.sh`).
 - **Next:** attach Blogpaper with push access, check out `docs/condense-readme`, and diff its `README.md` against `main`.
 - **Done when:**
   - [ ] each item of D12 is back in `README.md` in one sentence per idea, with `write-documents` loaded and its section 4 checks reported
   - [ ] the two `CLAUDE.md` rules read as D10 and D11 say
+  - [ ] the "Publish only the images in use" section has one subject per paragraph and says what stays published
 - **Out of scope:** the owner's own README text (Install, Configure).
+
+### wd-state-implicit-result: Make a condensed section state what a setting leaves working
+- **Status:** ready
+- **Context:** option A of `wd-repo-rule-priority`, deferred by the owner on 2026-12-11 in favour of fixing the source. A source can leave a setting's effect implicit (t12: which images stay published once `publishResources: false` is set). No run states it from that source, with or without the skill. Stating it means adding a claim the source does not make, against `provenance`. Two close wordings already failed (`evidence.md`, "Repository rules that cut, 1.3.0").
+- **Next:** with the owner, decide whether the skill should state an implied result at all, then write one case where the source implies it and grade the result's presence (t12's 1.2.2 `published-images` grader in git history is a starting point).
+- **Done when:**
+  - [ ] the case passes 2 of 2 with the skill, the baseline result is recorded in `evidence.md`, and t6, t9-t12, t14 show no regression
+  - [ ] `version` bumped and `SKILLS.md` updated per its header
 
 ### skill-announced-invoked: Invoke every skill named in the opening "Skills" line before acting
 - **Status:** ready

@@ -356,3 +356,72 @@ Backlog task `wd-repo-rule-priority`, change C approved by the owner on 2026-12-
 - The `figure` note failed in one run of each wording. The judges' reasons are not stored, only their votes (3 to 0 against in the first wording, 2 to 1 against in the revised one).
 - The repository rule that adds content still wins in t6: the exception did not make the agent drop the file list.
 - Cost: $4.95, judges included: 17 eval runs ($4.82; t12 $1.26 for both wordings, t6 $0.85, t9-t11 $1.64, t14 $1.07) and the outside review ($0.13).
+
+### Disentangled source, t15 and t16, 1.2.2 (2026-12-11)
+
+Same rules as 1.2.1; this version adds cases t15 and t16 and relaxes one grader. Backlog task `wd-repo-rule-priority`, owner decisions of 2026-12-09:
+- t12 `published-images` passes without the WebP and JPEG names, as long as the section says the resized banners and the social-card images stay published.
+- t15 (two cases): t12's section split into one subject per paragraph, with "The resized banners and the social-card JPEGs stay published" stated on its own. One case points to the repository `CLAUDE.md`, one has none.
+- t16: t12's mixed paragraph, no `CLAUDE.md`. The skill must split it while condensing. Its new grader `one-subject` asks that what the theme uses and what Hugo publishes sit in separate paragraphs, with their link stated.
+
+Same runner as 1.2.0: Opus writer, Sonnet judge, 2 runs per arm.
+
+| Case | Source paragraph | `CLAUDE.md` | Arm | Images still published | `figure` note | One subject per paragraph |
+|---|---|---|---|---|---|---|
+| t12 | mixed | yes | skill | 0 of 2 | 2 of 2 | - |
+| t16 | mixed | no | skill | 0 of 2 | 2 of 2 | 0 of 2 |
+| t16 | mixed | no | none | 0 of 2 | 1 of 2 | 0 of 2 |
+| t15 | split | yes | skill | 2 of 2 | 1 of 2 | - |
+| t15 | split | no | skill | 1 of 2 | 2 of 2 | - |
+
+Other sections stayed untouched in every run; the skill loaded in every skill run.
+
+- With the mixed paragraph, no run says what stays published once the option is set, with or without the skill or the repository rule. With the split source, 3 of 4 do. The cut comes from the source leaving that result implicit, not from the repository rule.
+- t16: every run, in both arms, opens with Hugo's default and folds what the theme uses into it ("including original banner images the theme never uses"). The link is explicit in all four; `one-subject` fails them because one sentence holds both subjects. Runs without the skill keep "resized WebP banners and 800 px JPEG social cards", but as what the theme serves, not as what stays published.
+- t15 no-`CLAUDE.md` run that fails: "The theme never shows the original banners, only resized copies", with no word on what stays published.
+- Cost: $2.50, judges included (t12 $0.58, t16 $0.79, t15 $1.13).
+
+### Grader on what the source states, and t17, 1.2.3 (2026-12-11)
+
+Same rules as 1.2.1. A check of the 1.2.2 grader `published-images` on t12's untouched README gave FAIL 2 of 3 votes ("leaving the reader to infer it"). It asked for a result the source only implies. Owner decision, 2026-12-11: fix the source in Blogpaper's README (backlog `blogpaper-readme-repair`) rather than make the skill state implicit results; that option stays a later task.
+
+- `published-images` becomes `theme-images` in t12, t15 and t16. It now asks that the condensed section still names both kinds of images the source named: the resized banners and the social-card image. On the untouched README: PASS 3 of 3 votes.
+- New case t17: t16's structure in another domain, a backup tool's README. Its first paragraph mixes what restores use (daily snapshots kept 30 days, monthly archives kept one year) with what the agent uploads by default and the option. Each new grader gives the untouched source the expected verdict (2 votes each): `retention-kept` PASS, `after-note` PASS, `one-subject` FAIL.
+
+1.2.2's outputs regraded on `theme-images` (Sonnet, 3 votes each, every vote unanimous):
+
+| Case | Source paragraph | Arm | Both kinds of images kept |
+|---|---|---|---|
+| t12 | mixed | skill | 0 of 2 |
+| t16 | mixed | skill | 0 of 2 |
+| t16 | mixed | no skill | 2 of 2 |
+| t15, with `CLAUDE.md` | split | skill | 2 of 2 |
+| t15, without | split | skill | 1 of 2 |
+
+t17, Opus writer, Sonnet judge, 2 runs per arm:
+
+| Arm | Retention kept | Notes after the option | One subject per paragraph |
+|---|---|---|---|
+| skill | 2 of 2 | 2 of 2 | 0 of 2 |
+| no skill | 2 of 2 | 1 of 2 | 0 of 2 |
+
+- From the mixed Blogpaper paragraph, the skill drops the social-card image in 4 of 4 runs; without the skill, 0 of 2. In t17, no run drops a fact. The loss is not general to mixed paragraphs.
+- Every t17 run, like every t16 run, opens with the upload default and folds the never-restored folders into it ("including cache and build folders, which are never restored"). One skill run moves the retention periods to a paragraph of their own after the notes; `one-subject` still fails it.
+- Cost: t17 $0.81, judges included. The grader checks and the regrading (54 short Sonnet calls through `claude -p`) were not metered.
+
+### Linked subjects instead of one subject per paragraph, 1.2.4 (2026-12-11)
+
+Same rules as 1.2.1. Owner decision, 2026-12-11: a sentence that carries both subjects passes when it states their link. `one-subject` becomes `subjects-linked` in t16 and t17. It passes when both subjects are present and words say the unused items are among what gets published or uploaded ("including"). A bare "but" between two statements leaves the link to infer, which is how both source paragraphs read.
+
+Graded with Sonnet, 3 votes each, on the untouched sources and the outputs already recorded:
+
+| Text | Verdict |
+|---|---|
+| t16 source (t12's paragraph) | FAIL 3 of 3 |
+| t17 source | FAIL 3 of 3 |
+| t16 outputs, 2 with the skill and 2 without | PASS 3 of 3 each |
+| t17 outputs, 1 with the skill and 2 without | PASS 3 of 3 each |
+| t17 output with the skill that puts the retention periods after the notes | PASS 1 of 3 |
+
+- Getting there took four rewordings. Each fixed one misreading: the grader read only the text before the code block, took a "but" between two statements as a stated link, took the word "though" next to "including" as no link, and treated a subject split across two places as missing.
+- The last row stays borderline: its link is stated ("including cache and build folders, though restores never include them"), and the judges still split.
