@@ -380,3 +380,31 @@ Other sections stayed untouched in every run; the skill loaded in every skill ru
 - t16: every run, in both arms, opens with Hugo's default and folds what the theme uses into it ("including original banner images the theme never uses"). The link is explicit in all four; `one-subject` fails them because one sentence holds both subjects. Runs without the skill keep "resized WebP banners and 800 px JPEG social cards", but as what the theme serves, not as what stays published.
 - t15 no-`CLAUDE.md` run that fails: "The theme never shows the original banners, only resized copies", with no word on what stays published.
 - Cost: $2.50, judges included (t12 $0.58, t16 $0.79, t15 $1.13).
+
+### Grader on what the source states, and t17, 1.2.3 (2026-12-11)
+
+Same rules as 1.2.1. A check of the 1.2.2 grader `published-images` on t12's untouched README gave FAIL 2 of 3 votes ("leaving the reader to infer it"). It asked for a result the source only implies. Owner decision, 2026-12-11: fix the source in Blogpaper's README (backlog `blogpaper-readme-repair`) rather than make the skill state implicit results; that option stays a later task.
+
+- `published-images` becomes `theme-images` in t12, t15 and t16. It now asks that the condensed section still names both kinds of images the source named: the resized banners and the social-card image. On the untouched README: PASS 3 of 3 votes.
+- New case t17: t16's structure in another domain, a backup tool's README. Its first paragraph mixes what restores use (daily snapshots kept 30 days, monthly archives kept one year) with what the agent uploads by default and the option. Each new grader gives the untouched source the expected verdict (2 votes each): `retention-kept` PASS, `after-note` PASS, `one-subject` FAIL.
+
+1.2.2's outputs regraded on `theme-images` (Sonnet, 3 votes each, every vote unanimous):
+
+| Case | Source paragraph | Arm | Both kinds of images kept |
+|---|---|---|---|
+| t12 | mixed | skill | 0 of 2 |
+| t16 | mixed | skill | 0 of 2 |
+| t16 | mixed | no skill | 2 of 2 |
+| t15, with `CLAUDE.md` | split | skill | 2 of 2 |
+| t15, without | split | skill | 1 of 2 |
+
+t17, Opus writer, Sonnet judge, 2 runs per arm:
+
+| Arm | Retention kept | Notes after the option | One subject per paragraph |
+|---|---|---|---|
+| skill | 2 of 2 | 2 of 2 | 0 of 2 |
+| no skill | 2 of 2 | 1 of 2 | 0 of 2 |
+
+- From the mixed Blogpaper paragraph, the skill drops the social-card image in 4 of 4 runs; without the skill, 0 of 2. In t17, no run drops a fact. The loss is not general to mixed paragraphs.
+- Every t17 run, like every t16 run, opens with the upload default and folds the never-restored folders into it ("including cache and build folders, which are never restored"). One skill run moves the retention periods to a paragraph of their own after the notes; `one-subject` still fails it.
+- Cost: t17 $0.81, judges included. The grader checks and the regrading (54 short Sonnet calls through `claude -p`) were not metered.
