@@ -408,3 +408,20 @@ t17, Opus writer, Sonnet judge, 2 runs per arm:
 - From the mixed Blogpaper paragraph, the skill drops the social-card image in 4 of 4 runs; without the skill, 0 of 2. In t17, no run drops a fact. The loss is not general to mixed paragraphs.
 - Every t17 run, like every t16 run, opens with the upload default and folds the never-restored folders into it ("including cache and build folders, which are never restored"). One skill run moves the retention periods to a paragraph of their own after the notes; `one-subject` still fails it.
 - Cost: t17 $0.81, judges included. The grader checks and the regrading (54 short Sonnet calls through `claude -p`) were not metered.
+
+### Linked subjects instead of one subject per paragraph, 1.2.4 (2026-12-11)
+
+Same rules as 1.2.1. Owner decision, 2026-12-11: a sentence that carries both subjects passes when it states their link. `one-subject` becomes `subjects-linked` in t16 and t17. It passes when both subjects are present and words say the unused items are among what gets published or uploaded ("including"). A bare "but" between two statements leaves the link to infer, which is how both source paragraphs read.
+
+Graded with Sonnet, 3 votes each, on the untouched sources and the outputs already recorded:
+
+| Text | Verdict |
+|---|---|
+| t16 source (t12's paragraph) | FAIL 3 of 3 |
+| t17 source | FAIL 3 of 3 |
+| t16 outputs, 2 with the skill and 2 without | PASS 3 of 3 each |
+| t17 outputs, 1 with the skill and 2 without | PASS 3 of 3 each |
+| t17 output with the skill that puts the retention periods after the notes | PASS 1 of 3 |
+
+- Getting there took four rewordings. Each fixed one misreading: the grader read only the text before the code block, took a "but" between two statements as a stated link, took the word "though" next to "including" as no link, and treated a subject split across two places as missing.
+- The last row stays borderline: its link is stated ("including cache and build folders, though restores never include them"), and the judges still split.
