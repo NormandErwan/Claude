@@ -42,7 +42,7 @@
 - Shell command on Windows -> Git for Windows' bash, never PowerShell.
 - Shell sequence whose later step changes git state (`add`, `commit`, `rebase --continue`, `push`) -> chain with `&&`, never `;`.
 - Conflict resolved by script -> read its diff before `git add`; a whole-file diff means its line endings changed.
-- Code and its docs (README, comments, commits, PRs, skills) -> English, unless the skill is already in another language.
+- Code and its docs (README, comments, commits, PRs, issues, skills) -> English, unless the skill is already in another language.
 - Work deferred, discovered mid-session, or beyond this session's scope (e.g. a plan's large steps) -> `backlog`.
 - Backlog task named -> `backlog`.
 - Cloud idle timer: hook reminder `Idle handoff`, or a message starting `[idle-handoff]` -> run its steps as the turn's last tool calls. Arm or delete the idle timer only through them.

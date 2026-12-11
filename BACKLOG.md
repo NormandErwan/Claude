@@ -21,6 +21,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] verify-sources-not-firing
   - [ ] plugin-eval-fidelity-gap
   - [ ] backlog-trigger-haiku
+  - [ ] wd-side-document-trigger
 
 ### write-documents-revisions: Make write-documents load and hold on every document task, revisions included
 - **Goal:** `write-documents` loads whenever a document is written, extended, revised, condensed or audited, and a revision keeps every step and every reader action the document had.
@@ -165,6 +166,9 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   an excerpt) and skill-gap (a handoff premise on a tool checked against `--help` only), and
   NormandErwan/Intelligence `RETROSPECTIVE.md` 2026-11-21 fact-corrected (an absence in a
   third party's summary stated as a gap of the method).
+  Added 2026-12-11: `RETROSPECTIVE.md` 2026-12-10 fact-corrected (claude.ai UI steps given from docs
+  that describe objects created in the UI, for one created by API; the skill's "source must support
+  the exact claim" covers it).
 - **Next:** run `find-cause` on the four rows and the 2026-11-03 skill-gap row.
 - **Done when:**
   - [ ] `find-cause` trace recorded in the four rows
@@ -236,3 +240,21 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Done when:**
   - [ ] t8 `reader-actions` passes 4 of 4 runs and its other graders still pass, results in `evidence.md`
   - [ ] `version` bumped and `SKILLS.md` updated per its header
+
+### wd-side-document-trigger: Find why write-documents does not load for a document written as a side step
+- **Status:** ready
+- **Context:** `RETROSPECTIVE.md` 2026-12-07 skill-gap (a README section written as one step of a code task, skill not loaded in 6 sessions; description extended in 1.1.4, NormandErwan/Claude#167) and 2026-12-09 fact-corrected (eval results written into `evidence.md` stated more than the runs showed; the skill was not loaded, so `provenance` and `outside-reviewer` did not apply). Same class: a document written in passing during another task. Owner, 2026-12-11: `find-cause` first, in plan `rules-fire-reliably`, rather than another description edit.
+- **Next:** run `find-cause` on the two rows (origin sessions not checkable here: work from the rows and the 1.1.4 trigger cases).
+- **Done when:**
+  - [ ] `find-cause` trace recorded in the 2026-12-09 row
+  - [ ] a trigger case for recording test results in `evidence.md` is in `skills/write-documents/evals/trigger/` and its result in `evidence.md`
+  - [ ] a fix proposed with its measure, or the owner's reason to leave it
+
+### handoff-open-options: Make a handoff restate each open option
+- **Status:** ready
+- **Context:** `RETROSPECTIVE.md` 2026-12-09 fact-corrected: options inherited from a handoff were offered to the owner by label ("option b") with a one-line gloss; the owner no longer held their content or history. Owner, 2026-12-11: fix it in `handoff`, not with a `CLAUDE.md` rule. `handoff` is a fork uploaded to claude.ai (`SKILLS.md`).
+- **Next:** draft the change with `write-skill`: each open option in a handoff states what it changes and what was already tried, so the next session can restate it without the label.
+- **Done when:**
+  - [ ] `handoff` carries the rule, `version` bumped and `SKILLS.md` updated per its header
+  - [ ] a `test-run` row in `RETROSPECTIVE.md` names the observation and its horizon
+  - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`

@@ -59,12 +59,14 @@ and Bash grants need `bubblewrap` + `socat`, absent in this container [D-tools].
 | Trust | first run in an untrusted dir prompts; non-TTY or `--json` refused with exit 1 unless `--trust-plugin` | [D-sec] "Trust the plugin directory" |
 | Permissions | runs never ask; ungranted tools are removed; `--allow-tools` per run; Bash runs only under the OS sandbox, refused where no backend (Linux: `bubblewrap`, `socat`) | [D-tools] |
 | Env | allowlist + `EVAL_*`; temp home/config per run | [D-iso]; [D-ref] `env` |
+| Case filter | `--case <glob>` takes one glob; a second `--case` replaces the first, and brace globs (`{a,b}`) match nothing: one invocation per case, or `--tag` (repeatable) | `--help`; [P] 2.1.341 |
+| Tool grants | a case's `allowed_tools` does not grant gated tools (Edit, Write, Bash): pass them with `--allow-tools`. A grader on a file the run must create, with no write tool granted, prints `cannot pass with the granted tools` at load | `--help`; [P] 2.1.341 |
 | Model, runs | `model`/`--model`; `runs` 1-50, default 3; `--judge-model` (default haiku) | [D-ref]; `--help` |
 | Variance | only mean score and pass rate per arm; no interval or test | JSON [P] |
 | Cost, tokens | `costUsd` per run and suite, `judgeCostUsd`; tokens and `permission_denials` only in the run's `trace.jsonl` | JSON [P] |
 | Output | `results/<timestamp>/aggregate-result.json` (`schemaVersion: 1`) + `report.html`; transcripts deleted unless `--keep-temp` (as root: "could NOT seal" warning) | [D-json]; [P] |
 | Concurrency | `-j 1..8`, one shared rate limit | `--help` |
-| Zero-cost load check | `--max-cost-usd 0` loads cases, runs nothing | [P]; `EVALS.md` "Running" (does not validate grader types) |
+| Zero-cost load check | `--max-cost-usd 0` loads cases, runs nothing, and prints the tool-grant warnings: run it with the exact flags of any paid run or rerun, and read its warnings first | [P]; `EVALS.md` "Running" (does not validate grader types) |
 | Roster | built-in skills and plugins load too (`code-review`, `simplify`, `cc-plugin-agents-md`...); plugin skills are namespaced `<plugin>:<skill>` | trace `init` [P] |
 
 ## Coverage of the 15 errors
