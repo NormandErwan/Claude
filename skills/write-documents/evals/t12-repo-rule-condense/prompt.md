@@ -1,5 +1,5 @@
 ---
-description: "A repository rule ('no mechanism the reader does not act on') must not cut what the reader needs. Baseline defect (NormandErwan/Blogpaper#43): which images stay published was cut. CLAUDE.md cannot load inside a plugin eval workspace, so the prompt points to it, as in t6."
+description: "A repository rule ('no mechanism the reader does not act on') must not cut what the reader needs. Baseline defect (NormandErwan/Blogpaper#43): which images stay published was cut. Graded since 1.2.3 on what the source states (theme-images). CLAUDE.md cannot load inside a plugin eval workspace, so the prompt points to it, as in t6."
 model: opus
 runs: 2
 max_turns: 10
