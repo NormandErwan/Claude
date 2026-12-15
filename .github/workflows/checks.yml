@@ -29,6 +29,10 @@ jobs:
         run: bash .claude/hooks/test-check-skills.sh -v
       - name: install-skills.sh pruning tests
         run: bash templates/hooks/test-install-skills.sh
+      - name: idle-handoff.sh tests
+        run: bash templates/hooks/test-idle-handoff.sh
+      - name: check-github-search.sh tests
+        run: bash .claude/hooks/test-check-github-search.sh
 
   # Mirrors NormandErwan/claude-casebook validate.yml: a plugin is a skills/ dir with
   # .claude-plugin/plugin.json, listed in .claude-plugin/marketplace.json once its evals pass.
