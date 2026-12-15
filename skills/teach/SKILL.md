@@ -1,6 +1,6 @@
 ---
 name: teach
-version: 1.1.0
+version: 1.1.1
 description: 'Use when the user sets learning a topic or skill as their own goal - "teach me X", "I want to learn X", "help me get good at X", a course or study plan for themselves. Not for a question one reply answers ("what is X", "explain X").'
 argument-hint: "What would you like to learn about?"
 ---
@@ -94,6 +94,8 @@ The user may specify an exact thing they want to learn. If they don't, figure ou
 Lessons should be designed around a skill the user is going to learn. The knowledge in the lesson should be only what's required to acquire that skill. You teach the knowledge first, then get the user to practice the skills via an interactive feedback loop.
 
 Knowledge should first be gathered from trusted resources. Use `RESOURCES.md` to keep track of them. Lessons should be littered with citations - links to external resources to back up any claim made. This increases the trustworthiness of the lesson.
+
+Only cite URLs you have opened this session.
 
 For acquiring knowledge, difficulty is the enemy. It eats working memory you need for understanding.
 
