@@ -79,7 +79,7 @@ case_on web-no
 sed -i 's/^| verify-sources | native | yes |/| verify-sources | native | no |/' SKILLS.md && commit web-no
 run "cited skill set Web no" 2
 case_on web-typo
-sed -i 's/^| teach | \(.*\) | yes |/| teach | \1 | Yes |/' SKILLS.md && commit web-typo
+sed -i 's/^| guide-purchase | \(.*\) | yes |/| guide-purchase | \1 | Yes |/' SKILLS.md && commit web-typo
 run "Web typo on uncited upload" 2
 case_on uncite
 sed -i 's/`write-french`/write-french/g' CLAUDE.web.md && commit uncite

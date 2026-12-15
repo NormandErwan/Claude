@@ -43,7 +43,6 @@ slip through.
 | guide-purchase | native | yes | 1.1.0 | `8f10c06aa7` | - |
 | handoff | fork of `mattpocock/skills@skills/productivity/handoff` | yes | 1.5.0 | `16915401ed` | `4536c43243` |
 | search-first | fork of `affaan-m/ECC@skills/search-first` | yes | 1.0.2 | `1a31dd78a1` | `90606c8315` |
-| teach | fork of `mattpocock/skills@skills/productivity/teach` | yes | 1.1.0 | `c6c8287ecf` | `3e16bfae7f` |
 | token-codebase-exploration | native | no | - | - | - |
 | token-file-ops | native | no | - | - | - |
 | verify-sources | native | yes | 1.5.2 | `b0f58f410a` | - |
@@ -72,9 +71,8 @@ slip through.
 
 On claude.ai but not provided by this repo: brainstorming, find-skills, grilling, research.
 
-The two mattpocock forks diverge from upstream by the dropped `disable-model-invocation:
-true` line and an added `version:` line. teach also keeps `GLOSSARY.md` and its `GLOSSARY-FORMAT.md`, which upstream dropped
-(3e16bfae7f). handoff also replaces the OS temp
+The mattpocock fork handoff diverges from upstream by the dropped `disable-model-invocation:
+true` line and an added `version:` line. It also replaces the OS temp
 directory with a save location per surface (scratchpad, temp directory, or a download on
 claude.ai).
 
@@ -93,7 +91,7 @@ step 5); `grilling` and `research` stay on claude.ai without a row here, so thei
 are no longer reported.
 
 Split, owner 2026-11-17: `addyosmani/agent-skills` for code, mattpocock for documentation work
-(`grilling`, `research`, `handoff`, `teach`). Removed then: `caveman`, `caveman-commit`,
+(`grilling`, `research`, `handoff`). Removed then: `caveman`, `caveman-commit`,
 `ponytail-review`, mattpocock `code-review` (on trial: `git-workflow-and-versioning` and
 `code-review-and-quality` replace them, evaluation row of 2026-11-17 in `RETROSPECTIVE.md`);
 `ponytail-audit`, `codebase-design`, `domain-modeling`, `prototype`,
