@@ -84,8 +84,8 @@ backlog: native here up to 2.0.0, then moved to NormandErwan/claude-casebook as 
 plugin at 0.1.1. Its defaults match 2.0.0; this repo's choices sit in `BACKLOG.md` `## Conventions`.
 
 `addyosmani/agent-skills` was installed whole (`*`) from 2026-11-19 to 2026-12-06. Since then
-`skills.txt` names a core every consumer gets (owner 2026-12-06, PR#163): the skills
-`CLAUDE.md` and `CONTRIBUTING.md` cite, plus general coding skills. The pack's other skills, and
+`skills.txt` names a core every consumer gets (owner 2026-12-06, PR#163; criterion in
+`CONTRIBUTING.md` `Skills`). The pack's other skills, and
 `grilling`, `research` and `write-hook`, are left to each consumer's `skills.txt` (`README.md`
 step 5); `grilling` and `research` stay on claude.ai without a row here, so their upstream moves
 are no longer reported.

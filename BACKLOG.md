@@ -198,13 +198,13 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Out of scope:** the runner-fidelity question, task `plugin-eval-fidelity-gap`.
 
 ### restructure-contributing: Make CONTRIBUTING.md loadable by section and fill its gaps
-- **Status:** ready
-- **Context:** owner, 2026-12-06, from a `context-engineering` review of `CONTRIBUTING.md` ([report](docs/research/2026-12-06-contributing-context-review.md), [PR#163](https://github.com/NormandErwan/Claude/pull/163)). The owner chose all three goals: less reading per task (A), the missing rules (B), a structure ready for `slim-claude-md` (C). `context-engineering` left the `skills.txt` core in PR#163: the report says how to load it for this task. A second `context-engineering` pass, 2026-12-15 (owner chose option A): this repo's own checks were written nowhere an agent reads, and two hook test suites ran outside CI. Done in the `docs/contributing-checks` PR: a `Checks` section in `CONTRIBUTING.md` and both suites in `checks.yml`. The index maps that section too.
-- **Next:** load `context-engineering` per the report's last section, then do the report's order step 1 (index, single governed-file list, misplaced and ambiguous lines, `Skills` section, `skills.txt` core criterion), asking the owner which other gaps recent sessions hit.
+- **Status:** needs owner: how `CLAUDE.md` cites the governed-file list (A3), where `slim-claude-md`'s moved rules go (C2), other gaps recent sessions hit (B3)
+- **Context:** owner, 2026-12-06, from a `context-engineering` review of `CONTRIBUTING.md` ([report](docs/research/2026-12-06-contributing-context-review.md), [PR#163](https://github.com/NormandErwan/Claude/pull/163)). The owner chose all three goals: less reading per task (A), the missing rules (B), a structure ready for `slim-claude-md` (C). `context-engineering` left the `skills.txt` core in PR#163: the report says how to load it for this task. A second `context-engineering` pass, 2026-12-15 (owner chose option A): this repo's own checks were written nowhere an agent reads, and two hook test suites ran outside CI. Done in the `docs/contributing-checks` PR: a `Checks` section in `CONTRIBUTING.md` and both suites in `checks.yml`. The index maps that section too. 2026-12-15, `docs/restructure-contributing` PR: index, A4, A5, `Skills` section with the core criterion (`skills.txt` and `SKILLS.md` now point to it), `skills.txt` added to the governed files; independent review applied. A3 left open: `CLAUDE.md` `Claude Code`'s "here:" list lacks `RETROSPECTIVE.md` and `skills.txt`, and replacing it by a pointer means the agent must read `CONTRIBUTING.md` to know the rule fires (a change to always-on behavior: A/B test or waiver).
+- **Next:** apply the owner's A3 choice to `CLAUDE.md` (with its `PROVENANCE.md` row), then C with the owner, tied to `slim-claude-md`.
 - **Done when:**
-  - [ ] `CONTRIBUTING.md` opens with an index mapping each task to its sections.
+  - [x] `CONTRIBUTING.md` opens with an index mapping each task to its sections.
   - [ ] The governed-file list is written once; `CLAUDE.md` cites it.
-  - [ ] A `Skills` section holds the `skills.txt` core criterion.
+  - [x] A `Skills` section holds the `skills.txt` core criterion.
   - [ ] The owner chose where `slim-claude-md`'s moved rules go (report, C2).
   - [ ] Every rewritten rule kept its meaning, checked by an independent review (`CONTRIBUTING.md` `Rule maintenance`).
   - [ ] No `context-engineering` line left in `skills.txt` on `main`.
