@@ -101,22 +101,10 @@ while read -r repo skills; do
   i=$((i + 1))
 done <"$MANIFEST"
 wait
-# agent-skills skills link ../../references/*.md, which neither path copies
-# (upstream #361): fetch the linked files raw (404 = dead upstream link),
-# else clone the pack.
-refs_raw=$(cat "$STAGING"/*/.claude/skills/*/SKILL.md 2>/dev/null | grep -o 'references/[A-Za-z0-9._-]*\.md' | sort -u)
-for r in $refs_raw; do
-  mkdir -p "$STAGING/refs/references"
-  curl -fsS --retry 2 --max-time 20 "https://raw.githubusercontent.com/addyosmani/agent-skills/HEAD/$r" -o "$STAGING/refs/$r" 2>/dev/null &
-done
-wait
-ls "$STAGING"/refs/references/*.md >/dev/null 2>&1 ||
-  ${CAP[@]+"${CAP[@]}"} git clone --depth 1 --quiet https://github.com/addyosmani/agent-skills.git "$STAGING/refs" </dev/null >/dev/null 2>&1
-if [ -d "$STAGING/refs/references" ]; then
-  rm -rf "$TARGET_DIR/references"
-  cp -r "$STAGING/refs/references" "$TARGET_DIR/references"
-  refs=ok
-fi
+# agent-skills ships its shared checklists inside each skill
+# (references/shared/, upstream 2026-10-19): drop the pack-level copy older
+# runs of this hook fetched.
+rm -rf "$TARGET_DIR/references"
 
 mkdir -p "$TARGET_DIR/skills"
 for d in "$STAGING"/*/.claude/skills; do
@@ -178,5 +166,4 @@ else
 fi
 [ ${#unlisted[@]} -eq 0 ] || echo "skills.txt: could not list ${unlisted[*]} (\`*\`): last session's copies kept, none pruned. See CLAUDE.md Bootstrap 3."
 [ ${#pruned[@]} -eq 0 ] || echo "skills.txt: removed ${#pruned[@]} skill(s) no longer listed: ${pruned[*]}."
-[ -n "${refs:-}" ] || echo "agent-skills references/ not cloned: skills' ../../references links are dead this session."
 [ ${#hidden[@]} -eq 0 ] || echo "skills.txt: hidden by disable-model-invocation: ${hidden[*]} - fork per CLAUDE.md Bootstrap 2."
