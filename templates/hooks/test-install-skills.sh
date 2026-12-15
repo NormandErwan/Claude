@@ -32,8 +32,6 @@ for s in dropped listed myfork; do
   mkdir -p "$T/claude/skills/$s" && echo "---" >"$T/claude/skills/$s/SKILL.md"
 done
 touch "$T/claude/skills/stray-file"
-# Pack-level agent-skills references/ fetched by older runs.
-mkdir -p "$T/claude/references" && touch "$T/claude/references/old.md"
 # Dropped skill linked to a dir outside target: unlink only, never empty it.
 mkdir -p "$T/outside/linked" && echo "---" >"$T/outside/linked/SKILL.md"
 ln -s "$T/outside/linked" "$T/claude/skills/linked"
@@ -47,7 +45,6 @@ check "local fork is kept" test -f "$T/claude/skills/myfork/SKILL.md"
 check "non-directory entry left alone" test -e "$T/claude/skills/stray-file"
 check "dropped symlinked skill is unlinked" test ! -L "$T/claude/skills/linked"
 check "symlink target outside skills/ is untouched" test -f "$T/outside/linked/SKILL.md"
-check "stale pack-level references/ is removed" test ! -e "$T/claude/references"
 check "prune reported in status output" grep -q "removed 2 skill(s) no longer listed: dropped linked" "$T/out"
 
 # `*` line: names come from the repo's skills/ tree.

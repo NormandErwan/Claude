@@ -101,10 +101,6 @@ while read -r repo skills; do
   i=$((i + 1))
 done <"$MANIFEST"
 wait
-# agent-skills ships its shared checklists inside each skill
-# (references/shared/, upstream 2026-10-19): drop the pack-level copy older
-# runs of this hook fetched.
-rm -rf "$TARGET_DIR/references"
 
 mkdir -p "$TARGET_DIR/skills"
 for d in "$STAGING"/*/.claude/skills; do
