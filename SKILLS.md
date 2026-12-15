@@ -90,8 +90,7 @@ plugin at 0.1.1. Its defaults match 2.0.0; this repo's choices sit in `BACKLOG.m
 `CLAUDE.md` and `CONTRIBUTING.md` cite, plus general coding skills. The pack's other skills, and
 `grilling`, `research` and `write-hook`, are left to each consumer's `skills.txt` (`README.md`
 step 5); `grilling` and `research` stay on claude.ai without a row here, so their upstream moves
-are no longer reported. `install-skills.sh` also clones the pack's `references/` into
-`.claude/references`, which per-skill installs skip (upstream #361).
+are no longer reported.
 
 Split, owner 2026-11-17: `addyosmani/agent-skills` for code, mattpocock for documentation work
 (`grilling`, `research`, `handoff`, `teach`). Removed then: `caveman`, `caveman-commit`,
