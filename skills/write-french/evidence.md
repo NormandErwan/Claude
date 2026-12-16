@@ -133,6 +133,10 @@ Common Mistakes, plus an `alors que`/`tandis que` worked example to defect
 6 - none of its prior rows used a contrast conjunction. Not benchmarked: the
 next test involving a parenthetical aside should confirm it's now caught.
 
+**v1.8.1 - "Not for" names the class.** The line listed PR bodies, which the
+1.8.0 scope includes when a repository writes them in French. It now excludes
+output a repository rule keeps in English, with examples.
+
 **v1.8.0 - scope narrowed to French output kept beyond the chat.** Owner
 request, 2026-12-16: the skill (about 3,000 tokens) loaded in every French
 session for chat replies, a context cost the owner judged useless there. It now

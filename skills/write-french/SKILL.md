@@ -1,6 +1,6 @@
 ---
 name: write-french
-version: 1.8.0
+version: 1.8.1
 description: "Use when writing French output kept beyond the chat - a document, guide, report, synthesis, issue, PR, artifact or handoff. A French chat reply only when the user explicitly asks for this skill. Prevents French that reads as translated English: word-for-word calques, sentences compressed until the meaning is gone, jargon used before it is defined, invented turns of phrase."
 ---
 
@@ -28,8 +28,8 @@ example proves nothing about French.
   issues, PRs, artifacts, handoffs
 - A French chat reply, only when the user explicitly asks for this skill
 
-**Not for:** skills, commit messages, PR bodies, code, code comments,
-README files and manifests - English by repo rule.
+**Not for:** output a repository rule keeps in English, such as code, code
+comments, commit messages, skills, README files and manifests.
 
 ## Concision Has A Floor
 
