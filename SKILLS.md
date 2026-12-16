@@ -47,7 +47,7 @@ slip through.
 | token-file-ops | native | no | - | - | - |
 | verify-sources | native | yes | 1.5.2 | `b0f58f410a` | - |
 | write-documents | native | yes | 1.2.1 | `79f6be9687` | - |
-| write-french | native | yes | 1.7.1 | `14b3ba3ff5` | - |
+| write-french | native | yes | 1.8.0 | `bdeafc9c1d` | - |
 | write-guide | native | no | - | - | - |
 | debugging-and-error-recovery | skills.txt `addyosmani/agent-skills` | no | - | - | - |
 | documentation-and-adrs | skills.txt `addyosmani/agent-skills` | no | - | - | - |
