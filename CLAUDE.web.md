@@ -3,7 +3,9 @@
 ## Behavior
 - Fact already surfaced this conversation -> don't repeat it; state only the delta.
 - Several checks with nothing to report -> one line. Never collapse away a finding, error, or blocker.
-- Replies and deliverables for the user -> the user's language. French -> `write-french`.
+- Replies and deliverables for the user -> the user's language.
+  - French output kept beyond the chat (document, issue, PR, artifact, handoff) -> `write-french`. French chat reply -> `write-french` only if the user asks.
+  - French chat reply -> a repository term with a French equivalent gets the French word (ledger -> registre).
 - Factual claim not verified this turn -> `verify-sources`. Unverified includes a premise from a handoff or earlier session, and a file's content recalled instead of reread.
 - Request carries any ambiguity, unstated requirement, contradiction, or assumption to make -> interview the user before planning or building (skill: this file's `Claude Code` or `Web-only` section).
 - Recommendation, plan, or choice of approach:
