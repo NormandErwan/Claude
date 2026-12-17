@@ -1,8 +1,28 @@
 # Contributing
 
 Governs changes to this repo's own files: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`,
-`PROVENANCE.md`, `RETROSPECTIVE.md`, and skills. A consumer repo never edits these: its
-`.claude/CLAUDE.md` is regenerated from this repo's at every session (see `README.md`).
+`PROVENANCE.md`, `RETROSPECTIVE.md`, `skills.txt`, and skills. A consumer repo never edits
+these: its `.claude/CLAUDE.md` is regenerated from this repo's at every session (see
+`README.md`).
+
+## Index
+
+Read only the sections your task needs:
+
+- Editing `CLAUDE.md` or `CLAUDE.web.md` -> `Rule maintenance`, `Testing a rule change`,
+  `PROVENANCE.md`, `CLAUDE.web.md`, `Skills`.
+- Editing a skill -> `Skills`, `Rule maintenance`, `Testing a rule change`, `PROVENANCE.md`.
+- Editing `skills.txt` or `SKILLS.md` -> `Skills`.
+- Editing `PROVENANCE.md` -> `PROVENANCE.md`.
+- Processing `RETROSPECTIVE.md` entries -> `RETROSPECTIVE.md`, then the rows above for each file
+  the change touches.
+- Before claiming a change done -> `Checks`.
+
+## Checks
+
+The checks that block a merge are the jobs of `.github/workflows/checks.yml`. The steps of its
+`skills-inventory` job run offline: they are this repo's tests for `CLAUDE.md` `Claude Code`
+"run the verification commands locally first".
 
 ## Rule maintenance
 
@@ -12,7 +32,9 @@ Governs changes to this repo's own files: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.
 - An outside skill compared with a rule of the same intent -> the rule counts as coverage only
   if its `PROVENANCE.md` row records a test; otherwise the skill stays a test candidate.
 - An owner quote turned into a rule -> state whether it holds beyond the material it was said about. Unclear -> apply it to that material only, and offer the general rule as a structuring choice.
-- Every rule reads trigger -> action. It goes in the section of its domain: `Behavior` (every session, mirrored to the web copy), `Claude Code`, `Agents`, `Bootstrap`, `Retrospective` (code only).
+- Every rule reads trigger -> action. It goes in the `CLAUDE.md` section of its domain:
+  `Behavior` (every session, mirrored to `CLAUDE.web.md`), or one of the code-only sections
+  `Claude Code`, `Agents`, `Bootstrap`, `Retrospective`.
 - Every `CLAUDE.md` change -> `write-prompt` pass first: exact trigger and action, fewest words a
   reader can follow. Cut a word only if the reader loses nothing; one idea per sentence.
 - Before any review or test of a `CLAUDE.md` or skill wording -> its pass: `write-prompt` for
@@ -30,9 +52,9 @@ Governs changes to this repo's own files: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.
   otherwise A/B test.
 - The owner waives a test -> record the waiver and its reason in the rule's `PROVENANCE.md` row.
 - An A/B test plan lists these steps, in this order:
-  1. Review the proposed wording (`code-review-and-quality`); test the
-     reviewed version.
-  2. Run it with casebook `test-rule-change`'s `scripts/test-rule-change.py` (`claude plugin eval`; each arm's `CLAUDE.md` injected by a plugin `SessionStart` hook; `test-rule-change.py preflight` before any scored run). Start with a principle test on 2-3 cases, with its cost estimate; run the full set only if the owner asks. Testing how a real `CLAUDE.md` is framed, or a case needing Bash where `bwrap`/`socat` are missing -> headless `claude -p` instead, keeping the fixture's `.claude/settings.json` and `templates/hooks/`.
+  1. Review the proposed wording (`code-review-and-quality`). Review changed it -> run its
+     wording pass again. Test that version.
+  2. Run it with casebook `test-rule-change`'s `scripts/test-rule-change.py` (`claude plugin eval`; each arm's `CLAUDE.md` injected by a plugin `SessionStart` hook; `test-rule-change.py preflight` before any scored run). Start with a principle test on 2-3 cases; run the full set only if the owner asks. The plan gives each parameter (cases, arms, runs per arm) with the reason for its value, and its cost estimated from a pilot on the same runner. Testing how a real `CLAUDE.md` is framed, or a case needing Bash where `bwrap`/`socat` are missing -> headless `claude -p` instead, keeping the fixture's `.claude/settings.json` and `templates/hooks/`; the plan names which condition applies. Rule adds a behavior agents never show unprompted -> no full baseline arm: a 1-2 run baseline pilot shows the failure, then only the new version runs the cases. Runner facts: `docs/research/2026-11-16-ab-test-harness.md`; how each runner compares with real sessions: `docs/research/2026-11-27-test-runner-fidelity.md`.
   3. Record the measure, result, and cost in the commit message and the rule's `PROVENANCE.md` row.
 
 ## PROVENANCE.md
@@ -46,6 +68,10 @@ Governs changes to this repo's own files: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.
 
 - Processing `proposed` entries -> read the whole ledger first. An entry whose class matches a
   prior one goes to `find-cause`, not to a re-extension of the same rule.
+- Processing -> take every attached repository's ledger together (e.g. NormandErwan/Intelligence,
+  NormandErwan/claude-casebook): an entry can apply to another repository than the one it was filed in.
+- Each decision cites the other rows on the same subject (grep the ledger for its date and
+  subject), or says there are none.
 - An entry needing an owner decision -> recall its incident and the rule in force, then its options and one recommendation. A question about several entries lists each one with its decision and reason.
 - A premise about the origin session the ledger cannot confirm -> mark it `not checkable here`.
 - A rule that only fires on one session's tool, file, or wording is out of scope.
@@ -70,4 +96,18 @@ project preferences.
 - It holds `Behavior` plus its own `Web-only` section, which is not derived from `CLAUDE.md`.
 - Run `prevent-drift`'s check on the two files' matching sections before committing.
 - Remind the owner to re-paste it into claude.ai.
-- Editing it, or an uploaded skill, refreshes `SKILLS.md` - procedure in that file's header, checked on push by its hook.
+- Editing it also refreshes `SKILLS.md`: see `Skills`.
+
+## Skills
+
+- Where each skill rule lives:
+  - Inventory, claude.ai uploads and fork pins -> the `SKILLS.md` header.
+  - Writing, editing or testing a skill's wording -> `write-skill`.
+  - Skills a consumer repo adds -> `README.md` step 5.
+- Editing `CLAUDE.web.md` or an uploaded skill -> refresh `SKILLS.md` per its header. Its hook
+  checks it on push.
+- `skills.txt` holds the core every consumer installs (owner, 2026-12-06, PR#163): the skills
+  `CLAUDE.md` and `CONTRIBUTING.md` cite, plus general coding skills. A project-type skill goes
+  in each consumer's own `skills.txt` instead.
+- This repo is its own consumer: a skill left out of the core is not installed in this repo's
+  sessions either. To use one, read it from its repo as `CLAUDE.md` `Bootstrap` 3 does.

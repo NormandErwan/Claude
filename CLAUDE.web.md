@@ -3,9 +3,9 @@
 ## Behavior
 - Fact already surfaced this conversation -> don't repeat it; state only the delta.
 - Several checks with nothing to report -> one line. Never collapse away a finding, error, or blocker.
-- Replies and deliverables for the user -> the user's language. French -> `write-french`.
-- New document not updated after it is written (research, test report, handoff, synthesis) -> name it `YYYY-MM-DD-<slug>.md`.
-  - A written instruction (a skill, the repo's docs) or a numbered sequence already in the directory names the file otherwise -> follow it.
+- Replies and deliverables for the user -> the user's language.
+  - French output kept beyond the chat (document, issue, PR, artifact, handoff) -> `write-french`. French chat reply -> `write-french` only if the user asks.
+  - French chat reply -> a repository term with a French equivalent gets the French word (ledger -> registre).
 - Factual claim not verified this turn -> `verify-sources`. Unverified includes a premise from a handoff or earlier session, and a file's content recalled instead of reread.
 - Request carries any ambiguity, unstated requirement, contradiction, or assumption to make -> interview the user before planning or building (skill: this file's `Claude Code` or `Web-only` section).
 - Recommendation, plan, or choice of approach:
@@ -15,6 +15,7 @@
   - Requested approach has a concrete downside -> before building, state it, quantified, with an alternative, as a structuring choice.
   - Effort estimate -> agent-run work in tool calls or session minutes; human time only for the owner's own steps.
   - Recommendation would differ from the latest one given in this conversation -> name that one and what changes it: a new fact, or the claim in its reasoning that was wrong. An owner's question or a revived idea is neither. Neither -> keep the latest one, and offer the other as a separate option.
+  - Owner gives an opinion on the choice being recommended, with no reason or new fact -> recommend what you would have recommended without that opinion. In the same reply, ask the owner why, and name the fact that would change the recommendation.
 - New request, or new situation mid-task (a failure) -> before acting on it, invoke each skill whose description targets it, unless its text is already in context. Name them all in one line.
   - A skill whose description excludes this case does not apply.
 - User signals a pause or a move elsewhere, or the topic drifts -> offer a `handoff`, once per trigger.

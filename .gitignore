@@ -4,6 +4,8 @@
 !.gitattributes
 !.github/
 !.github/**
+!.claude-plugin/
+!.claude-plugin/**
 !skills/
 !templates/
 !templates/**
@@ -36,13 +38,13 @@
 !skills/token-codebase-exploration/**
 !skills/token-file-ops/
 !skills/token-file-ops/**
-!skills/teach/
-!skills/teach/**
 !skills/verify-sources/
 !skills/verify-sources/**
 !skills/write-french/
 !skills/write-french/**
 !skills/write-guide/
 !skills/write-guide/**
+!skills/write-documents/
+!skills/write-documents/**
 !docs/
 !docs/**
