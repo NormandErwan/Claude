@@ -133,6 +133,19 @@ Common Mistakes, plus an `alors que`/`tandis que` worked example to defect
 6 - none of its prior rows used a contrast conjunction. Not benchmarked: the
 next test involving a parenthetical aside should confirm it's now caught.
 
+**v1.8.1 - "Not for" names the class.** The line listed PR bodies, which the
+1.8.0 scope includes when a repository writes them in French. It now excludes
+output a repository rule keeps in English, with examples.
+
+**v1.8.0 - scope narrowed to French output kept beyond the chat.** Owner
+request, 2026-12-16: the skill (about 3,000 tokens) loaded in every French
+session for chat replies, a context cost the owner judged useless there. It now
+applies to documents, guides, reports, syntheses, issues, PRs, artifacts and
+handoffs, and to a chat reply only when the user explicitly asks. The three
+"also applies to French chat replies" sentences and the chat-reply mentions in
+the review pass and Common Mistakes were removed. The rules themselves are
+unchanged. Untested.
+
 **v1.7.1 - review fixes.** Defect 3 keeps its strict test: `define-terms` exempts a term the document's named reader works with every day, and this skill never did, so defect 3 now says it allows no such exemption. The concision floor points to the `write-documents` Overview, which owns it, not to `nothing-extra`. Untested.
 
 **v1.7.0 - language-neutral rules moved to `write-documents`.** Success
