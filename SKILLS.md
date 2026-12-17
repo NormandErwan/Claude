@@ -42,7 +42,7 @@ slip through.
 | guide-decision | native | yes | 1.1.0 | `2ee6133ad3` | - |
 | guide-purchase | native | yes | 1.1.0 | `8f10c06aa7` | - |
 | handoff | fork of `mattpocock/skills@skills/productivity/handoff` | yes | 1.5.0 | `16915401ed` | `4536c43243` |
-| search-first | fork of `affaan-m/ECC@skills/search-first` | yes | 1.0.2 | `1a31dd78a1` | `90606c8315` |
+| search-first | fork of `affaan-m/ECC@skills/search-first` | yes | 1.0.3 | `d35991bd3b` | `9e53ecea64` |
 | token-codebase-exploration | native | no | - | - | - |
 | token-file-ops | native | no | - | - | - |
 | verify-sources | native | yes | 1.5.2 | `b0f58f410a` | - |
