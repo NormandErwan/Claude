@@ -43,7 +43,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Done when:**
   - [ ] every task below is done or dropped with the owner's reason
 - **Tasks:**
-  - [ ] restructure-contributing
+  - [x] restructure-contributing
   - [ ] slim-claude-md
   - [ ] consumer-core-exclusion
   - [ ] uniform-pr-merges
@@ -226,26 +226,13 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] each idea worth adopting is either applied in a PR or filed as its own task
 - **Out of scope:** the runner-fidelity question, task `plugin-eval-fidelity-gap`.
 
-### restructure-contributing: Make CONTRIBUTING.md loadable by section and fill its gaps
-- **Status:** needs owner: how `CLAUDE.md` cites the governed-file list (A3), where `slim-claude-md`'s moved rules go (C2), other gaps recent sessions hit (B3)
-- **Cost:** low
-- **Context:** owner, 2026-12-06, from a `context-engineering` review of `CONTRIBUTING.md` ([report](docs/research/2026-12-06-contributing-context-review.md), [PR#163](https://github.com/NormandErwan/Claude/pull/163)). The owner chose all three goals: less reading per task (A), the missing rules (B), a structure ready for `slim-claude-md` (C). `context-engineering` left the `skills.txt` core in PR#163: the report says how to load it for this task. A second `context-engineering` pass, 2026-12-15 (owner chose option A): this repo's own checks were written nowhere an agent reads, and two hook test suites ran outside CI. Done in the `docs/contributing-checks` PR: a `Checks` section in `CONTRIBUTING.md` and both suites in `checks.yml`. The index maps that section too. 2026-12-15, `docs/restructure-contributing` PR: index, A4, A5, `Skills` section with the core criterion (`skills.txt` and `SKILLS.md` now point to it), `skills.txt` added to the governed files; independent review applied. A3 left open: `CLAUDE.md` `Claude Code`'s "here:" list lacks `RETROSPECTIVE.md` and `skills.txt`, and replacing it by a pointer means the agent must read `CONTRIBUTING.md` to know the rule fires (a change to always-on behavior: A/B test or waiver).
-- **Next:** apply the owner's A3 choice to `CLAUDE.md` (with its `PROVENANCE.md` row), then C with the owner, tied to `slim-claude-md`.
-- **Done when:**
-  - [x] `CONTRIBUTING.md` opens with an index mapping each task to its sections.
-  - [ ] The governed-file list is written once; `CLAUDE.md` cites it.
-  - [x] A `Skills` section holds the `skills.txt` core criterion.
-  - [ ] The owner chose where `slim-claude-md`'s moved rules go (report, C2).
-  - [ ] Every rewritten rule kept its meaning, checked by an independent review (`CONTRIBUTING.md` `Rule maintenance`).
-  - [ ] No `context-engineering` line left in `skills.txt` on `main`.
-- **Out of scope:** `Testing a rule change` step 2: `plugin-eval-fidelity-gap` and `runner-rules-real-sessions` rewrite it.
-
 ### slim-claude-md: Move situational rules out of CLAUDE.md into documents it cites
 - **Status:** ready
 - **Cost:** medium
 - **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidates: `Bootstrap` (fires at session start or on an install failure) and `Retrospective` (fires on a correction), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules.
 - **Next:** list each `CLAUDE.md` rule with its trigger; mark those whose trigger is rare or tied to one file, and propose to the owner which move out and where.
 - **Done when:**
+  - [ ] The owner chose where moved rules go: one document per trigger (e.g. a session-start document for `Bootstrap`) or `CONTRIBUTING.md` widened in scope (`docs/research/2026-12-06-contributing-context-review.md`, C2; owner, 2026-12-17: decided in this task).
   - [ ] The owner chose which rules move.
   - [ ] Each moved rule has a cited pointer left in `CLAUDE.md`, and its A/B result or the owner's waiver is in its `PROVENANCE.md` row.
   - [ ] `CLAUDE.web.md` stays in step per `CONTRIBUTING.md`.
@@ -253,13 +240,13 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ### consumer-core-exclusion: Let a consumer leave out core skills it never uses
 - **Status:** ready
 - **Cost:** low
-- **Context:** owner, 2026-12-06. `templates/hooks/install-skills.sh` installs this repo's `skills.txt` core in every consumer, and a consumer's own `skills.txt` can only add to it. NormandErwan/Intelligence, a French knowledge base with no code, gets the core's coding skills (`test-driven-development`, `security-and-hardening`, `spec-driven-development`...) in its Skill roster every session without using them. The core's own criterion is `restructure-contributing`'s.
+- **Context:** owner, 2026-12-06. `templates/hooks/install-skills.sh` installs this repo's `skills.txt` core in every consumer, and a consumer's own `skills.txt` can only add to it. NormandErwan/Intelligence, a French knowledge base with no code, gets the core's coding skills (`test-driven-development`, `security-and-hardening`, `spec-driven-development`...) in its Skill roster every session without using them. The core's own criterion is in `CONTRIBUTING.md` `Skills`.
 - **Next:** list, per consumer, the core skills it never uses, then propose to the owner a syntax for its `skills.txt` (for example a `-<repo> <skill>...` line) before changing the installer.
 - **Done when:**
   - [ ] A consumer's `skills.txt` can name core skills not to install; `templates/hooks/test-install-skills.sh` covers it.
   - [ ] README step 5 documents the syntax.
   - [ ] NormandErwan/Intelligence's `skills.txt` uses it, in a PR on that repo.
-- **Out of scope:** which skills belong in the core (`restructure-contributing`).
+- **Out of scope:** which skills belong in the core (`CONTRIBUTING.md` `Skills`).
 
 ### wd-heading-anchor-action: Make a new README section say how to change each text the reader can override
 - **Status:** ready
