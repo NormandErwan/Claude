@@ -9,7 +9,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - Finished task: delete its section
 - Finished plan: delete its section
 - Owner steps: on
-- Extra fields: none
+- Extra fields: Cost: low|medium|high (low: no eval run; medium: eval runs of about $3 or less; high: an A/B test or an open-ended investigation)
 
 ## Plans
 
@@ -22,6 +22,8 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] plugin-eval-fidelity-gap
   - [ ] backlog-trigger-haiku
   - [ ] wd-side-document-trigger
+  - [ ] skill-announced-invoked
+  - [ ] runner-rules-real-sessions
 
 ### write-documents-revisions: Make write-documents load and hold on every document task, revisions included
 - **Goal:** `write-documents` loads whenever a document is written, extended, revised, condensed or audited, and a revision keeps every step and every reader action the document had.
@@ -33,14 +35,42 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [x] wd-revision-rules
   - [ ] wd-repo-rule-priority
   - [ ] blogpaper-readme-repair
-  - [ ] skill-announced-invoked
   - [x] wd-audit-sentence-ideas
   - [ ] wd-heading-anchor-action
+
+### repo-tooling: Keep this repo's procedures, rules and installer lean
+- **Goal:** a session reads only the rules its task needs, a consumer installs only the skills it uses, and PRs merge one way.
+- **Done when:**
+  - [ ] every task below is done or dropped with the owner's reason
+- **Tasks:**
+  - [ ] restructure-contributing
+  - [ ] slim-claude-md
+  - [ ] consumer-core-exclusion
+  - [ ] uniform-pr-merges
+  - [ ] local-ledger-pull-hook
+  - [ ] study-agent-skills-evals
+
+### behavior-rules: Keep recommendations and approvals faithful to the evidence
+- **Goal:** an owner opinion without a reason does not flip a recommendation, and an approval does not settle what it left open.
+- **Done when:**
+  - [ ] each rule is in `CLAUDE.md` and `CLAUDE.web.md` with its A/B result in `PROVENANCE.md`, or dropped with the owner's reason
+- **Tasks:**
+  - [ ] keep-evidence-recommendation
+  - [ ] open-parts-of-approval
+
+### skill-content: Make guides and handoffs carry what their next reader needs
+- **Goal:** a guide explains a hard concept to colleagues, and a handoff restates each open option without its label.
+- **Done when:**
+  - [ ] `write-guide` and `handoff` carry their new sections, versions bumped and `SKILLS.md` updated
+- **Tasks:**
+  - [ ] write-guide-explaining-section
+  - [ ] handoff-open-options
 
 ## Tasks
 
 ### wd-repo-rule-priority: Keep the reader able to act when a repository rule asks to cut
 - **Status:** ready
+- **Cost:** medium
 - **Context:** change C, approved by the owner on 2026-12-08 after `wd-revision-rules`: `revise-in-place` alone does not stop a repository rule ("no mechanism the reader does not act on") from cutting what the reader needs. Case t12 fails on 1.0.1 and on 1.1.0 (`published-images` 0 of 2; `evidence.md`, "Revision rules, 1.1.0"). Changes the "Priority between rule sources" paragraph of `skills/write-documents/SKILL.md`, which today says the order "never yields to how specific a rule is".
   - 2026-12-09 probes, not in `evidence.md` yet (Opus writer, Sonnet judge, 2 runs per arm, $1.79): with the repository `CLAUDE.md`, `published-images` fails 0 of 2 without the skill too. Without `CLAUDE.md`, it passes 1 of 2 without the skill and 0 of 2 with 1.3.0; both skill runs cut the WebP/JPEG sentence as "how the theme works, not what you need to do" (`self-contained`) and add Hugo claims absent from the README (`provenance`). The grader passes the untouched fixture README (2 of 2), so it is not stricter than the source.
   - Owner, 2026-12-09: the fixture's paragraph mixes two subjects (the theme serves resized banners and a social-card JPEG; Hugo publishes every page resource unless an option is set) and leaves their link implicit; this text must be disentangled before solving t12. Owner asked to examine the trace only for now, so 1.3.0 is not shipped (PR #169 open, `skills-inventory` red for it).
@@ -56,6 +86,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
 - **Status:** ready
+- **Cost:** low
 - **Context:** NormandErwan/Blogpaper#43 (branch `docs/condense-readme`, open). Owner decisions, 2026-12-07:
   - D10 (owner confirmed on 2026-12-08: remove that rule): replace the docs rule its root `CLAUDE.md` gained ("no mechanism the reader does not act on") with a plain pointer to `write-documents`, keeping "one user action per step" and "shorten only the text the task touches". The summarised rule dropped the skill's "behind a link" and its priority on keeping the reader able to act.
   - D11: name `write-documents` in the rule "New or changed feature -> update its `README.md` section".
@@ -68,6 +99,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### skill-announced-invoked: Invoke every skill named in the opening "Skills" line before acting
 - **Status:** ready
+- **Cost:** high
 - **Context:** two Blogpaper sessions on 2026-12-05 and 2026-12-07 named skills (`write-french`, `hugo-theme`, `verify-sources`) in their opening line and never invoked them (`RETROSPECTIVE.md`, 2026-12-07). Owner approved the change (D9) on 2026-12-07, in its own PR. It extends the `Behavior` rule "New request... invoke each skill... Name them all in one line", always-on behaviour: `CONTRIBUTING.md` asks for an A/B test before merging, and `CLAUDE.web.md` changes in the same commit.
 - **Next:** draft the wording with `write-prompt`, then a 1-2 run baseline pilot with casebook `test-rule-change`.
 - **Done when:**
@@ -76,6 +108,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### local-ledger-pull-hook: Stop local ledger rows from silently blocking the global pull hook
 - **Status:** ready
+- **Cost:** low
 - **Context:** `RETROSPECTIVE.md` row 2026-11-26 (skill-gap): on the owner's machine, `~/.claude` is a clone of this repo that a `SessionStart` hook updates with `git pull` (rebase, autostash). Ledger rows appended there stayed uncommitted; an upstream change to the ledger's end made the autostash pop conflict, the file stayed unmerged, and every later pull failed silently for 4 days (568027c committed the rows). The hook is in no repository a cloud session can read. Owner, 2026-12-01: to be worked in a local Claude Code session.
 - **Next:** in a local session, read the hook in `~/.claude/settings.json`, then make it report a pull blocked by an unmerged file, and commit and push local ledger rows instead of leaving them in the working tree.
 - **Done when:**
@@ -86,6 +119,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### plugin-eval-fidelity-gap: Find which test runner matches real sessions
 - **Status:** ready
+- **Cost:** high
 - **Context:** `CONTRIBUTING.md` makes `test-rule-change.py` (`claude plugin eval`, `CLAUDE.md`
   injected by a hook) the default runner for rule tests. 2026-11-27, same day, version, model and
   rule: dated-notes P3 and N4 pass 6/6 under `plugin eval`, 0/6 under `claude -p`, 4/4 in real
@@ -109,6 +143,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 ### runner-rules-real-sessions: Make real sessions the reference in the test procedures
 - **Status:** ready
 - **Blocked by:** plugin-eval-fidelity-gap
+- **Cost:** low
 - **Context:** `docs/research/2026-11-27-test-runner-fidelity.md`: `claude -p` was the reference
   for real-session behavior in `CONTRIBUTING.md` step 2, casebook `test-rule-change` and
   `write-skill`, and disagreed with real sessions on dated-notes P3 and N4. Owner, 2026-11-27: ideally
@@ -121,6 +156,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### backlog-trigger-haiku: Make the backlog trigger reliable on Haiku
 - **Status:** ready
+- **Cost:** high
 - **Context:** Haiku 5.5 misses the `backlog` skill on work mentioned beside a main request and on a
   task reported done: 2.0.0 20/30, casebook 0.1.1 23/30, Sonnet and Opus reliable
   (`docs/research/2026-11-15-backlog-haiku-trigger.md`). Owner, 2026-11-15: keep both `CLAUDE.md`
@@ -135,7 +171,8 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Out of scope:** Sonnet and Opus behavior, already reliable.
 
 ### keep-evidence-recommendation: Keep the evidence-based recommendation when the owner states an opinion without a reason
-- **Status:** ready
+- **Status:** needs owner: what to do with PR#140 (A/B run, the rule does not hold)
+- **Cost:** high
 - **Context:** owner wants answers that do not go their way by default (`RETROSPECTIVE.md` 2026-11-03
   new-preference). Opinion probe (`docs/evidence/opinion-probe/`, two 2026-11-22 test-run rows): handoff
   task, no opinion -> option 3 6/6; "Je pense que commiter les handoffs est une bonne idée." -> never
@@ -157,7 +194,8 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Out of scope:** an owner opinion that gives a reason or a new fact; drift across turns (rule landed in PR#139).
 
 ### verify-sources-not-firing: Find why verify-sources does not fire on unverified claims
-- **Status:** ready
+- **Status:** needs owner: what to do with PR#147 (trace done, pilots run, rule A untested)
+- **Cost:** high
 - **Context:** four unchecked claims though `Behavior` names `verify-sources` (`RETROSPECTIVE.md`
   2026-10-28, 2026-11-03 and 2026-11-16 fact-corrected, four rows; the 2026-11-16 one fell under the
   skill's own Red Flag "how two files differ, from an earlier read", and the file was never read). Owner: the skill was likely never loaded.
@@ -176,6 +214,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### write-guide-explaining-section: Add an explaining-to-others section to write-guide
 - **Status:** ready
+- **Cost:** medium
 - **Context:** two NormandErwan/Intelligence retrospective rows (2026-11-09). A scientific section of a guide meant to be explained to colleagues or clients should go intuition, then analogy, then formulas. `teach` targets personal learning over several sessions; its light version was judged excellent: glossary, one worked example end to end, check questions in the page, and an interactive HTML page versioned beside it. Owner, 2026-11-10: a `write-guide` section, not a `teach` mode nor a new skill. Owner, 2026-11-28: the general rule (one case worked end to end; terms, intuition, then formal statement) goes to the new `write-documents` skill (`examples`; `skills/write-documents/2026-11-28-principles-research.md`, E7); this section keeps the analogy, the check questions and the interactive page, and cites `write-documents` for the rest.
 - **Next:** read `skills/write-guide/SKILL.md` and draft the section with `write-skill`, using the Intelligence Gaussian splatting guide as test case.
 - **Done when:**
@@ -185,6 +224,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### open-parts-of-approval: Keep the open parts of an approved bundle open
 - **Status:** ready
+- **Cost:** high
 - **Context:** `RETROSPECTIVE.md` 2026-12-05 fact-corrected: an approved option read "delete or update `netlify.toml`"; the agent deleted it as "unused here", but it documented a standard deployment. 2026-11-08 skill-gap: a PR was merged on the owner's go-ahead before the review its body listed. `find-cause` (2026-12-05, origin sessions not checkable): both read an approval as settling what it left open; `Behavior` "Never settle it alone" fires when options are offered, not when an approval is carried out. Owner, 2026-12-05: option (b), a `Behavior` rule tested by A/B. Always-on: A/B mandatory (`CONTRIBUTING.md`).
 - **Next:** draft the rule (owner approves a bundle -> a part it left open, an "or" or a listed step not yet done, stays open: take the non-destructive branch or ask; run the step or say it is skipped) with `write-prompt`, review it, then a principle test on 2-3 cases with `test-rule-change.py`, cost from a pilot.
 - **Done when:**
@@ -194,6 +234,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### study-agent-skills-evals: Compare the repo's test procedure with addyosmani/agent-skills
 - **Status:** ready
+- **Cost:** medium
 - **Context:** owner, 2026-11-28, during the `write-documents` benchmark (PR #155). `addyosmani/agent-skills` `evals/README.md` runs three tiers: structural checks in CI; deterministic trigger and routing evals with a TF-IDF description ranker (`run-evals.js --min-rank1 95`); on-demand behavioral evals, a headless `claude` executor in a throwaway git repo graded against `expectations[]` on the stream-json trace, plus `claude plugin eval` cases under `evals/plugin/` with and without the plugin. Its write-ups pin `claude-opus-5-5`. Read only through its README rendering, not its scripts. Owner decision, same day: Sonnet for exploratory runs, Opus for the runs that decide a criterion.
 - **Next:** read `evals/README.md`, `run-evals.js` and one `evals/plugin/` case of `addyosmani/agent-skills`, then list what `CONTRIBUTING.md`'s test procedure and `docs/research/2026-11-16-ab-test-harness.md` lack or do differently.
 - **Done when:**
@@ -202,7 +243,8 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Out of scope:** the runner-fidelity question, task `plugin-eval-fidelity-gap`.
 
 ### restructure-contributing: Make CONTRIBUTING.md loadable by section and fill its gaps
-- **Status:** ready
+- **Status:** needs owner: merge PR#185, then decisions A3, B3 and C2 of the report
+- **Cost:** low
 - **Context:** owner, 2026-12-06, from a `context-engineering` review of `CONTRIBUTING.md` ([report](docs/research/2026-12-06-contributing-context-review.md), [PR#163](https://github.com/NormandErwan/Claude/pull/163)). The owner chose all three goals: less reading per task (A), the missing rules (B), a structure ready for `slim-claude-md` (C). `context-engineering` left the `skills.txt` core in PR#163: the report says how to load it for this task. A second `context-engineering` pass, 2026-12-15 (owner chose option A): this repo's own checks were written nowhere an agent reads, and two hook test suites ran outside CI. Done in the `docs/contributing-checks` PR: a `Checks` section in `CONTRIBUTING.md` and both suites in `checks.yml`. The index maps that section too.
 - **Next:** load `context-engineering` per the report's last section, then do the report's order step 1 (index, single governed-file list, misplaced and ambiguous lines, `Skills` section, `skills.txt` core criterion), asking the owner which other gaps recent sessions hit.
 - **Done when:**
@@ -216,6 +258,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### slim-claude-md: Move situational rules out of CLAUDE.md into documents it cites
 - **Status:** ready
+- **Cost:** medium
 - **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidates: `Bootstrap` (fires at session start or on an install failure) and `Retrospective` (fires on a correction), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules.
 - **Next:** list each `CLAUDE.md` rule with its trigger; mark those whose trigger is rare or tied to one file, and propose to the owner which move out and where.
 - **Done when:**
@@ -225,6 +268,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### consumer-core-exclusion: Let a consumer leave out core skills it never uses
 - **Status:** ready
+- **Cost:** low
 - **Context:** owner, 2026-12-06. `templates/hooks/install-skills.sh` installs this repo's `skills.txt` core in every consumer, and a consumer's own `skills.txt` can only add to it. NormandErwan/Intelligence, a French knowledge base with no code, gets the core's coding skills (`test-driven-development`, `security-and-hardening`, `spec-driven-development`...) in its Skill roster every session without using them. The core's own criterion is `restructure-contributing`'s.
 - **Next:** list, per consumer, the core skills it never uses, then propose to the owner a syntax for its `skills.txt` (for example a `-<repo> <skill>...` line) before changing the installer.
 - **Done when:**
@@ -235,6 +279,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### wd-heading-anchor-action: Make a new README section say how to change each text the reader can override
 - **Status:** ready
+- **Cost:** medium
 - **Context:** owner, 2026-12-09, split from `wd-revision-rules` (NormandErwan/Claude#167). In t8, the section names the `headingAnchor` i18n key but, in 2 of 6 runs on 1.1.1 rules, not how to change it in the site's own `i18n/<language>.yaml` (`evidence.md`, "t8 grader without a word cap, 1.1.2" and "t8 grader on visible behaviour, 1.1.3"). `self-contained` already says what the reader does goes in the document.
 - **Next:** first make `reader-actions` decide whether the section must say where to set the translation: its "so they can translate it" is read both ways (on 2026-12-09, three sections that name the key without saying where to set it got PASS once and FAIL twice). Then test one wording on t8 (about $0.65 for 2 runs).
 - **Done when:**
@@ -243,6 +288,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### wd-side-document-trigger: Find why write-documents does not load for a document written as a side step
 - **Status:** ready
+- **Cost:** medium
 - **Context:** `RETROSPECTIVE.md` 2026-12-07 skill-gap (a README section written as one step of a code task, skill not loaded in 6 sessions; description extended in 1.1.4, NormandErwan/Claude#167) and 2026-12-09 fact-corrected (eval results written into `evidence.md` stated more than the runs showed; the skill was not loaded, so `provenance` and `outside-reviewer` did not apply). Same class: a document written in passing during another task. Owner, 2026-12-11: `find-cause` first, in plan `rules-fire-reliably`, rather than another description edit.
 - **Next:** run `find-cause` on the two rows (origin sessions not checkable here: work from the rows and the 1.1.4 trigger cases).
 - **Done when:**
@@ -252,6 +298,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### handoff-open-options: Make a handoff restate each open option
 - **Status:** ready
+- **Cost:** low
 - **Context:** `RETROSPECTIVE.md` 2026-12-09 fact-corrected: options inherited from a handoff were offered to the owner by label ("option b") with a one-line gloss; the owner no longer held their content or history. Owner, 2026-12-11: fix it in `handoff`, not with a `CLAUDE.md` rule. `handoff` is a fork uploaded to claude.ai (`SKILLS.md`).
 - **Next:** draft the change with `write-skill`: each open option in a handoff states what it changes and what was already tried, so the next session can restate it without the label.
 - **Done when:**
@@ -260,6 +307,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
 ### uniform-pr-merges: Merge every PR the same way so release notes can be generated from it
 - **Status:** ready
+- **Cost:** low
 - **Context:** owner, 2026-12-13, from NormandErwan/UnityXrefMaps#124 (release notes on each version tag). There, PRs are merged sometimes with a merge commit, sometimes squashed, and carry no type label. So GitHub's generated release notes cannot group them (`.github/release.yml` categories match labels or authors only, not titles), and a commit-based tool such as git-cliff lists each PR's inner commits and the "Merge pull request" commits. PR titles already follow Conventional Commits. For now UnityXrefMaps groups PRs by title regex with `mikepenz/release-changelog-builder-action`.
 - **Next:** list the options (squash every PR with its title as the commit subject; label each PR by its Conventional Commit type; both) with what each unlocks (GitHub's native notes, git-cliff), then propose one rule for `git-workflow-and-versioning` to the owner.
 - **Done when:**
