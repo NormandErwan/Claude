@@ -21,8 +21,11 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Tasks:**
   - [ ] local-ledger-pull-hook
   - [ ] reassess-agents-rules
+  - [ ] process-retrospective-ledger
   - [ ] consumer-core-exclusion
   - [ ] uniform-pr-merges
+  - [ ] judge-due-observations
+  - [ ] port-retrospective-rules-casebook
   - [ ] adopt-log-rule-incident
   - [ ] study-agent-skills-evals
   - [ ] slim-claude-md
@@ -105,7 +108,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Status:** ready
 - **Cost:** low
 - **Gain:** high
-- **Context:** owner, 2026-12-17: the `Agents` section may be obsolete; re-evaluate it, delete it if so. Its six rules date from 2026-08-23 to 2026-09-22 (`PROVENANCE.md` `Agents` rows); two have no logged origin. Since then the Claude Code harness's own Agent tool guidance says not to spawn agents unless the user asks, which conflicts with "Raw output ... would flood this context -> delegate". `CONTRIBUTING.md` `Rule maintenance`: a rule that costs more than it returns is deleted.
+- **Context:** owner, 2026-12-17: the `Agents` section may be obsolete; re-evaluate it, delete it if so. Its six rules date from 2026-08-23 to 2026-09-22 (`PROVENANCE.md` `Agents` rows); two have no logged origin. Since then the Claude Code harness's own Agent tool guidance says not to spawn agents unless the user asks, which conflicts with "Raw output ... would flood this context -> delegate". `CONTRIBUTING.md` `Rule maintenance`: a rule that costs more than it returns is deleted. The review and the proposal need no test run; an A/B on a deletion waits on task `plugin-eval-fidelity-gap` unless the owner waives it.
 - **Next:** for each `Agents` rule, compare it with the current harness guidance (Agent tool description, subagent and worktree docs, checked this session) and its `PROVENANCE.md` row; classify it as covered by the harness, contradicted by it, or still needed, then propose the deletions and any rule kept to the owner.
 - **Done when:**
   - [ ] each `Agents` rule is kept, reworded or deleted by the owner's choice, with the reason in its `PROVENANCE.md` row (`retired (<commit>, <date>)` for a deletion)
@@ -196,6 +199,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `SKILLS.md` has a `Plugin` column and `.claude/hooks/check-skills.sh` checks it against `marketplace.json`, with a case in `test-check-skills.sh`
   - [ ] one task per native skill not yet published is filed here (evals to complete, then publish) and listed in plan `publish-skills`
   - [ ] the owner decided whether forks are published, with the reason
+  - [ ] for each skill already uploaded to claude.ai that does not meet the threshold (today `guide-decision`, `guide-purchase`, `verify-sources`, `write-french`), the owner decided: kept while its evals are written, or withdrawn
 - **Out of scope:** writing a skill's evals (its own task).
 
 ### wd-side-document-trigger: Find why write-documents does not load for a document written as a side step
@@ -208,6 +212,17 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `find-cause` trace recorded in the 2026-12-09 row
   - [ ] a trigger case for recording test results in `evidence.md` is in `skills/write-documents/evals/trigger/` and its result in `evidence.md`
   - [ ] a fix proposed with its measure, or the owner's reason to leave it
+
+### port-retrospective-rules-casebook: Port this repo's ledger rules into casebook's log-rule-incident
+- **Status:** ready
+- **Cost:** medium
+- **Gain:** high
+- **Context:** owner, 2026-12-17: the `Retrospective` rules go to NormandErwan/claude-casebook, where `log-rule-incident` 0.7.2 (plugin `casebook`) already files a row, records a rule change, processes entries and runs a maintenance pass. Differences with this repo: ledgers at `casebook/retrospective.md` and `casebook/provenance.md` vs root `RETROSPECTIVE.md` and `PROVENANCE.md`; an `evidence` column this repo's rows lack; no `test-run` event; `CONTRIBUTING.md` `RETROSPECTIVE.md` rules it lacks (cite the other rows on the same subject, take every attached repository's ledger together, one occurrence needing an A/B -> `no change` until it recurs). Its evals (`correction-files-row`, `control-no-correction`) were never scored (casebook `BACKLOG.md`).
+- **Next:** attach casebook with push access, list what `CONTRIBUTING.md` `RETROSPECTIVE.md` and the `CLAUDE.md` row format hold that `log-rule-incident` lacks, and propose to the owner: port each to the skill or keep it here; keep root ledger paths (a skill setting) or move the ledgers.
+- **Done when:**
+  - [ ] the owner's choices are applied in a casebook PR, `log-rule-incident` version bumped and its evals scored
+  - [ ] `log-rule-incident` is in this repo's `skills.txt` and `SKILLS.md`
+- **Out of scope:** changing `CLAUDE.md` (task `adopt-log-rule-incident`).
 
 ### skill-announced-invoked: Invoke every skill named in the opening "Skills" line before acting
 - **Status:** ready
@@ -258,14 +273,12 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### adopt-log-rule-incident: Replace the CLAUDE.md Retrospective section with casebook's log-rule-incident
 - **Status:** ready
-- **Blocked by:** plugin-eval-fidelity-gap
+- **Blocked by:** port-retrospective-rules-casebook, plugin-eval-fidelity-gap
 - **Cost:** high
 - **Gain:** high
-- **Context:** owner, 2026-12-17: extract `Retrospective` from `CLAUDE.md` into a skill in NormandErwan/claude-casebook. Casebook already has `log-rule-incident` 0.7.2 (plugin `casebook`): filing a row, recording a rule change, processing entries, a maintenance pass. Differences with this repo: ledgers at `casebook/retrospective.md` and `casebook/provenance.md` vs root `RETROSPECTIVE.md` and `PROVENANCE.md`; an `evidence` column this repo's rows lack; no `test-run` event; `CONTRIBUTING.md` `RETROSPECTIVE.md` rules it lacks (cite the other rows on the same subject, take every attached repository's ledger together, one occurrence needing an A/B -> `no change` until it recurs). Its evals (`correction-files-row`, `control-no-correction`) were never scored (casebook `BACKLOG.md`). The filing trigger is always-on: an A/B is required (`CONTRIBUTING.md`).
-- **Next:** in casebook, list what `CONTRIBUTING.md` `RETROSPECTIVE.md` and the `CLAUDE.md` row format hold that `log-rule-incident` lacks, and propose to the owner: port each to the skill, or keep it here; and keep root ledger paths (a skill setting) or move the ledgers.
+- **Context:** owner, 2026-12-17: extract `Retrospective` from `CLAUDE.md` into casebook's `log-rule-incident`, ported first by task `port-retrospective-rules-casebook`. The filing trigger is always-on: an A/B is required (`CONTRIBUTING.md` `Testing a rule change`).
+- **Next:** draft the reduced `Retrospective` section (its trigger and a pointer to the skill) with `write-prompt`, then the A/B plan.
 - **Done when:**
-  - [ ] the missing rules are in `log-rule-incident` (PR on casebook, version bumped, its evals scored) or kept here by the owner's choice
-  - [ ] `log-rule-incident` is in `skills.txt` and `SKILLS.md`
   - [ ] `CLAUDE.md` `Retrospective` is reduced to its trigger and a pointer to the skill, A/B result in its `PROVENANCE.md` row
   - [ ] `CONTRIBUTING.md` `RETROSPECTIVE.md` keeps only what the skill does not cover
 - **Out of scope:** `Bootstrap` and the other candidates of task `slim-claude-md`.
@@ -342,7 +355,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Status:** ready
 - **Cost:** medium
 - **Gain:** medium
-- **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidate: `Bootstrap` (fires at session start or on an install failure), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules. `Retrospective` goes to casebook's `log-rule-incident` (owner, 2026-12-17: task `adopt-log-rule-incident`); `Agents` is re-evaluated in task `reassess-agents-rules`.
+- **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidate: `Bootstrap` (fires at session start or on an install failure), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules. `Retrospective` goes to casebook's `log-rule-incident` (owner, 2026-12-17: tasks `port-retrospective-rules-casebook` and `adopt-log-rule-incident`); `Agents` is re-evaluated in task `reassess-agents-rules`.
 - **Next:** list each `CLAUDE.md` rule with its trigger; mark those whose trigger is rare or tied to one file, and propose to the owner which move out and where.
 - **Done when:**
   - [ ] The owner chose where moved rules go: one document per trigger (e.g. a session-start document for `Bootstrap`) or `CONTRIBUTING.md` widened in scope (`docs/research/2026-12-06-contributing-context-review.md`, C2; owner, 2026-12-17: decided in this task).
