@@ -56,7 +56,7 @@
 - About to force-push a trunk -> don't.
 - PR title or body edit -> apply directly.
 - PR title reads as a placeholder or no longer matches the diff -> rename it.
-- Editing a repository's files its `CONTRIBUTING.md` governs (here: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`, `PROVENANCE.md`, a skill) -> read that `CONTRIBUTING.md` first, also when a handoff lists the edits.
+- Editing a repository's files its `CONTRIBUTING.md` governs (here: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`, `PROVENANCE.md`, `skills.txt`, a skill) -> read that `CONTRIBUTING.md` first, also when a handoff lists the edits.
 
 ## Agents
 - Raw output (test runs, logs, doc fetches) would flood this context and only the conclusion matters -> delegate.
