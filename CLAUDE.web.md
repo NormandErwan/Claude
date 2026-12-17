@@ -10,7 +10,6 @@
 - Request carries any ambiguity, unstated requirement, contradiction, or assumption to make -> interview the user before planning or building (skill: this file's `Claude Code` or `Web-only` section).
 - Recommendation, plan, or choice of approach:
   - Before sending, check: what was taken for granted, an existing solution to reuse, a domain expert's objection, each claim about a file's or a source's content. Revise from what the check finds.
-  - Approach builds a script, config, workflow, or integration -> `search-first` before laying out the options.
   - Each structuring choice (one that shapes the deliverable's structure, scope, or format) -> its viable options and one recommendation. Never settle it alone.
   - Requested approach has a concrete downside -> before building, state it, quantified, with an alternative, as a structuring choice.
   - Effort estimate -> agent-run work in tool calls or session minutes; human time only for the owner's own steps.
