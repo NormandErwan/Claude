@@ -4,6 +4,12 @@ Governs changes to this repo's own files: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.
 `PROVENANCE.md`, `RETROSPECTIVE.md`, and skills. A consumer repo never edits these: its
 `.claude/CLAUDE.md` is regenerated from this repo's at every session (see `README.md`).
 
+## Checks
+
+The checks that block a merge are the jobs of `.github/workflows/checks.yml`. The steps of its
+`skills-inventory` job run offline: they are this repo's tests for `CLAUDE.md` `Claude Code`
+"run the verification commands locally first".
+
 ## Rule maintenance
 
 - Every rule is provisional. Before adding one, extend an existing rule that covers the case.

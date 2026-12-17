@@ -203,7 +203,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 
 ### restructure-contributing: Make CONTRIBUTING.md loadable by section and fill its gaps
 - **Status:** ready
-- **Context:** owner, 2026-12-06, from a `context-engineering` review of `CONTRIBUTING.md` ([report](docs/research/2026-12-06-contributing-context-review.md), [PR#163](https://github.com/NormandErwan/Claude/pull/163)). The owner chose all three goals: less reading per task (A), the missing rules (B), a structure ready for `slim-claude-md` (C). `context-engineering` left the `skills.txt` core in PR#163: the report says how to load it for this task.
+- **Context:** owner, 2026-12-06, from a `context-engineering` review of `CONTRIBUTING.md` ([report](docs/research/2026-12-06-contributing-context-review.md), [PR#163](https://github.com/NormandErwan/Claude/pull/163)). The owner chose all three goals: less reading per task (A), the missing rules (B), a structure ready for `slim-claude-md` (C). `context-engineering` left the `skills.txt` core in PR#163: the report says how to load it for this task. A second `context-engineering` pass, 2026-12-15 (owner chose option A): this repo's own checks were written nowhere an agent reads, and two hook test suites ran outside CI. Done in the `docs/contributing-checks` PR: a `Checks` section in `CONTRIBUTING.md` and both suites in `checks.yml`. The index maps that section too.
 - **Next:** load `context-engineering` per the report's last section, then do the report's order step 1 (index, single governed-file list, misplaced and ambiguous lines, `Skills` section, `skills.txt` core criterion), asking the owner which other gaps recent sessions hit.
 - **Done when:**
   - [ ] `CONTRIBUTING.md` opens with an index mapping each task to its sections.
@@ -258,3 +258,11 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `handoff` carries the rule, `version` bumped and `SKILLS.md` updated per its header
   - [ ] a `test-run` row in `RETROSPECTIVE.md` names the observation and its horizon
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
+### uniform-pr-merges: Merge every PR the same way so release notes can be generated from it
+- **Status:** ready
+- **Context:** owner, 2026-12-13, from NormandErwan/UnityXrefMaps#124 (release notes on each version tag). There, PRs are merged sometimes with a merge commit, sometimes squashed, and carry no type label. So GitHub's generated release notes cannot group them (`.github/release.yml` categories match labels or authors only, not titles), and a commit-based tool such as git-cliff lists each PR's inner commits and the "Merge pull request" commits. PR titles already follow Conventional Commits. For now UnityXrefMaps groups PRs by title regex with `mikepenz/release-changelog-builder-action`.
+- **Next:** list the options (squash every PR with its title as the commit subject; label each PR by its Conventional Commit type; both) with what each unlocks (GitHub's native notes, git-cliff), then propose one rule for `git-workflow-and-versioning` to the owner.
+- **Done when:**
+  - [ ] the rule the owner chose is in `git-workflow-and-versioning` (or `CLAUDE.md`), tested per `CONTRIBUTING.md`
+  - [ ] a consumer repository following it can generate grouped release notes with GitHub's native notes or git-cliff, without a title-regex action
+- **Out of scope:** changing UnityXrefMaps' release workflow (a task there, once the rule exists).
