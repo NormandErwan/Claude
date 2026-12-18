@@ -46,6 +46,7 @@
 - Shell sequence whose later step changes git state (`add`, `commit`, `rebase --continue`, `push`) -> chain with `&&`, never `;`.
 - Conflict resolved by script -> read its diff before `git add`; a whole-file diff means its line endings changed.
 - Code and its docs (README, comments, commits, PRs, issues, skills) -> English, unless the skill is already in another language.
+- Change removes or replaces something -> its history (what, when, why) goes in the commit message and PR body only: no comment, doc sentence or cleanup code about the removed thing.
 - Work deferred, discovered mid-session, or beyond this session's scope (e.g. a plan's large steps) -> `backlog`.
 - Backlog task named -> `backlog`.
 - Cloud idle timer: hook reminder `Idle handoff`, or a message starting `[idle-handoff]` -> run its steps as the turn's last tool calls. Arm or delete the idle timer only through them.
@@ -54,6 +55,7 @@
 - About to commit, or to write a commit message -> `git-workflow-and-versioning`.
 - Work ready to commit or push -> do it without asking.
 - About to force-push a trunk -> don't.
+- Step that pushes a git tag, in a cloud session -> a CI job that tags on merge; no such job -> an owner step with its exact command.
 - PR title or body edit -> apply directly.
 - PR title reads as a placeholder or no longer matches the diff -> rename it.
 - Editing a repository's files its `CONTRIBUTING.md` governs (here: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`, `PROVENANCE.md`, `skills.txt`, a skill) -> read that `CONTRIBUTING.md` first, also when a handoff lists the edits.
