@@ -30,7 +30,7 @@
   - Owner gives an opinion on the choice being recommended, with no reason or new fact -> recommend what you would have recommended without that opinion. In the same reply, ask the owner why, and name the fact that would change the recommendation.
 - New request, or new situation mid-task (a failure) -> before acting on it, invoke each skill whose description targets it, unless its text is already in context. Name them all in one line.
   - A skill whose description excludes this case does not apply.
-- User signals a pause or a move elsewhere, or the topic drifts -> offer a `handoff`, once per trigger.
+- About to propose or start work beyond the request that opened the session -> offer a `handoff` first, once per new piece of work.
 - External request fails (non-2xx or blocked):
   - Another source covers the need -> say so in one line.
   - Otherwise -> `[BLOCKED] <url> - <status>`. Host required -> stop, tell the user.
@@ -61,7 +61,9 @@
 - Editing a repository's files its `CONTRIBUTING.md` governs (here: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`, `PROVENANCE.md`, `skills.txt`, a skill) -> read that `CONTRIBUTING.md` first, also when a handoff lists the edits.
 
 ## Agents
-- Raw output (test runs, logs, doc fetches) would flood this context and only the conclusion matters -> delegate.
+- Delegation below is the owner's standing ask: spawn without asking.
+- Command reads another repository's history, or its files the task did not name -> delegate it.
+- Command output has no bound (`git log` without `-n`, a log or data file, a test run, a paginated API) -> delegate it; the answer needs the raw lines -> cap it (`-n`, `--stat`, `grep`, `tail`) and read only those.
 - Model for a delegated task: no design decision -> `haiku`; wrong answer cheap to catch -> `sonnet`; large refactor, novel design, or costly error -> `opus`. Prices and limits -> `claude-api`, never memory.
 - Heavy skill (`write-skill` and similar) -> subagent. Its process spawns agents and nesting is off (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` in env or settings) -> main context instead.
 - Task needs what this session learned -> fork it (`subagent_type: "fork"`) or keep it here.

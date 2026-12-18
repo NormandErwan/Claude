@@ -39,6 +39,8 @@ The checks that block a merge are the jobs of `.github/workflows/checks.yml`. Th
   reader can follow. Cut a word only if the reader loses nothing; one idea per sentence.
 - Before any review or test of a `CLAUDE.md` or skill wording -> its pass: `write-prompt` for
   `CLAUDE.md`, `write-skill` (which runs `write-prompt`) for a skill.
+- Rule draft shown to the owner -> with its critical analysis: is the trigger observable when it
+  must fire, escape hatches, cases where it overfires, overlap with a skill or the harness.
 - A rule or example about phrasing is read against itself: does it break the rule it states?
 - A rewrite of existing rules -> check each rule survives with its meaning, re-verify every
   factual claim in the rewritten text, and get an independent review before merging.
