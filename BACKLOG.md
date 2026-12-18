@@ -277,7 +277,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Out of scope:** `Bootstrap` and the other candidates of task `slim-claude-md`.
 
 ### delegate-raw-reads: Make the delegation rule fire on raw reads, and offer a handoff at a long-context break
-- **Status:** ready
+- **Status:** in progress (docs/delegate-raw-reads)
 - **Cost:** high
 - **Gain:** high
 - **Context:** `RETROSPECTIVE.md` row 2026-12-18 "Delegation rule did not fire on raw reads". Session 01RGXu8bCYukm1uUPzwuGCc8 read git logs and files of five repositories in its own context; the automatic summary then reprocessed it all, a jump the owner saw in the 5-hour usage window. The `Agents` line "Raw output ... would flood this context -> delegate" names no trigger a session meets when it types the command. Distinct from `test-agents-delegation-rule`, which tests fork versus fresh agent.
