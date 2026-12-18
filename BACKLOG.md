@@ -25,8 +25,10 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] consumer-core-exclusion
   - [ ] uniform-pr-merges
   - [ ] judge-due-observations
+  - [ ] settings-drift-report
   - [ ] port-retrospective-rules-casebook
   - [ ] adopt-log-rule-incident
+  - [ ] delegate-raw-reads
   - [ ] study-agent-skills-evals
   - [ ] slim-claude-md
   - [ ] test-agents-delegation-rule
@@ -181,6 +183,18 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] for each skill already uploaded to claude.ai that does not meet the threshold (today `guide-decision`, `guide-purchase`, `verify-sources`, `write-french`), the owner decided: kept while its evals are written, or withdrawn
 - **Out of scope:** writing a skill's evals (its own task).
 
+### settings-drift-report: Report the template settings a consumer's settings.json lacks
+- **Status:** ready
+- **Cost:** low
+- **Gain:** medium
+- **Context:** `RETROSPECTIVE.md` row 2026-12-18 "A change to `templates/settings.json` reaches no consumer". The SessionStart hook syncs `CLAUDE.md` and skills but not `settings.json`, so each template addition needs a hand PR per consumer: the Artifacts `deny` (2026-12-06), then `worktree.baseRef` (2026-12-18, UnityXrefMaps#162, Blogpaper#70, Intelligence#96; DocFxForUnity#51 copied the template). A full sync is ruled out by design: consumers keep their own `deny`, `allow` and hook entries.
+- **Next:** in `templates/hooks/install-skills.sh` (or the step `session-start.sh` runs from the fresh clone), compare the keys of `templates/settings.json` with the consumer's `.claude/settings.json` and print each missing key path with its template value.
+- **Done when:**
+  - [ ] a consumer missing `worktree.baseRef` or the Artifacts `deny` entry gets one line per missing item in the hook output
+  - [ ] a consumer with extra keys or extra list entries gets no line
+  - [ ] a test in `.claude/hooks/` covers both cases
+- **Out of scope:** writing to the consumer's `settings.json`.
+
 ### wd-side-document-trigger: Find why write-documents does not load for a document written as a side step
 - **Status:** ready
 - **Cost:** medium
@@ -261,6 +275,17 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `CLAUDE.md` `Retrospective` is reduced to its trigger and a pointer to the skill, A/B result in its `PROVENANCE.md` row
   - [ ] `CONTRIBUTING.md` `RETROSPECTIVE.md` keeps only what the skill does not cover
 - **Out of scope:** `Bootstrap` and the other candidates of task `slim-claude-md`.
+
+### delegate-raw-reads: Make the delegation rule fire on raw reads, and offer a handoff at a long-context break
+- **Status:** ready
+- **Cost:** high
+- **Gain:** high
+- **Context:** `RETROSPECTIVE.md` row 2026-12-18 "Delegation rule did not fire on raw reads". Session 01RGXu8bCYukm1uUPzwuGCc8 read git logs and files of five repositories in its own context; the automatic summary then reprocessed it all, a jump the owner saw in the 5-hour usage window. The `Agents` line "Raw output ... would flood this context -> delegate" names no trigger a session meets when it types the command. Distinct from `test-agents-delegation-rule`, which tests fork versus fresh agent.
+- **Next:** draft the `Agents` line (a command that reads another repository's history or files, or outputs over ~100 lines -> delegate, or cap it with `--stat`, `head`, `grep`) and the handoff trigger (natural break with a long context -> offer a `handoff`); ask the owner for an A/B test or a waiver, per `CONTRIBUTING.md`.
+- **Done when:**
+  - [ ] `CLAUDE.md` carries the reworded line, with its `PROVENANCE.md` row
+  - [ ] the ledger row reads `applied - PR#<n>`
+- **Out of scope:** the fork-or-fresh-agent rule (`test-agents-delegation-rule`).
 
 ### verify-sources-not-firing: Find why verify-sources does not fire on unverified claims
 - **Status:** blocked: budget. Owner, 2026-12-17: merge PR#147 without rule A, run the A/B later (plan 1: S2 + control, about $7; plan 2: also repair S5, about $14)
