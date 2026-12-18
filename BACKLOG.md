@@ -20,7 +20,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] every task below is done or dropped with the owner's reason
 - **Tasks:**
   - [ ] local-ledger-pull-hook
-  - [ ] reassess-agents-rules
+  - [x] reassess-agents-rules
   - [ ] process-retrospective-ledger
   - [ ] consumer-core-exclusion
   - [ ] uniform-pr-merges
@@ -29,6 +29,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] adopt-log-rule-incident
   - [ ] study-agent-skills-evals
   - [ ] slim-claude-md
+  - [ ] test-agents-delegation-rule
   - [x] restructure-contributing
 
 ### skill-content: Make guides and handoffs carry what their next reader needs
@@ -103,17 +104,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `handoff` carries the rule, `version` bumped and `SKILLS.md` updated per its header
   - [ ] a `test-run` row in `RETROSPECTIVE.md` names the observation and its horizon
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
-
-### reassess-agents-rules: Re-evaluate the CLAUDE.md Agents section, and delete what no longer earns its place
-- **Status:** ready
-- **Cost:** low
-- **Gain:** high
-- **Context:** owner, 2026-12-17: the `Agents` section may be obsolete; re-evaluate it, delete it if so. Its six rules date from 2026-08-23 to 2026-09-22 (`PROVENANCE.md` `Agents` rows); two have no logged origin. Since then the Claude Code harness's own Agent tool guidance says not to spawn agents unless the user asks, which conflicts with "Raw output ... would flood this context -> delegate". `CONTRIBUTING.md` `Rule maintenance`: a rule that costs more than it returns is deleted. The review and the proposal need no test run; an A/B on a deletion waits on task `plugin-eval-fidelity-gap` unless the owner waives it.
-- **Next:** for each `Agents` rule, compare it with the current harness guidance (Agent tool description, subagent and worktree docs, checked this session) and its `PROVENANCE.md` row; classify it as covered by the harness, contradicted by it, or still needed, then propose the deletions and any rule kept to the owner.
-- **Done when:**
-  - [ ] each `Agents` rule is kept, reworded or deleted by the owner's choice, with the reason in its `PROVENANCE.md` row (`retired (<commit>, <date>)` for a deletion)
-  - [ ] a deleted rule's test is decided per `CONTRIBUTING.md` `Testing a rule change` (A/B or the owner's waiver, recorded)
-  - [ ] `CONTRIBUTING.md` `Rule maintenance` no longer lists `Agents` if the section is gone
 
 ### process-retrospective-ledger: Process the pending RETROSPECTIVE.md entries that are not observations
 - **Status:** ready
@@ -355,13 +345,24 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Status:** ready
 - **Cost:** medium
 - **Gain:** medium
-- **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidate: `Bootstrap` (fires at session start or on an install failure), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules. `Retrospective` goes to casebook's `log-rule-incident` (owner, 2026-12-17: tasks `port-retrospective-rules-casebook` and `adopt-log-rule-incident`); `Agents` is re-evaluated in task `reassess-agents-rules`.
+- **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidate: `Bootstrap` (fires at session start or on an install failure), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules. `Retrospective` goes to casebook's `log-rule-incident` (owner, 2026-12-17: tasks `port-retrospective-rules-casebook` and `adopt-log-rule-incident`); `Agents` was re-evaluated in PR #193 (2026-12-18).
 - **Next:** list each `CLAUDE.md` rule with its trigger; mark those whose trigger is rare or tied to one file, and propose to the owner which move out and where.
 - **Done when:**
   - [ ] The owner chose where moved rules go: one document per trigger (e.g. a session-start document for `Bootstrap`) or `CONTRIBUTING.md` widened in scope (`docs/research/2026-12-06-contributing-context-review.md`, C2; owner, 2026-12-17: decided in this task).
   - [ ] The owner chose which rules move.
   - [ ] Each moved rule has a cited pointer left in `CLAUDE.md`, and its A/B result or the owner's waiver is in its `PROVENANCE.md` row.
   - [ ] `CLAUDE.web.md` stays in step per `CONTRIBUTING.md`.
+
+### test-agents-delegation-rule: A/B test the fork-or-fresh-agent delegation rule
+- **Status:** ready
+- **Blocked by:** plugin-eval-fidelity-gap
+- **Cost:** high
+- **Gain:** medium
+- **Context:** `CLAUDE.md` `Agents` (da59e17, PR #193) replaced "work needs context this session holds -> don't delegate" with two cases: the task needs what the session learned -> fork or keep it here; it must not inherit the session's view (independent review, self-contained task) -> fresh agent carrying its context. Owner, 2026-12-18: test it, later; merged untested, `PROVENANCE.md` row says so. The cloud harness tells the agent not to spawn agents unless the user asks, so an unprompted delegation may never show: plan a 1-2 run pilot per `CONTRIBUTING.md` `Testing a rule change` before any full arm.
+- **Next:** write 2-3 cases (a context-dependent follow-up the user asks to delegate; a review the user asks to delegate) and pilot them on the runner `plugin-eval-fidelity-gap` names.
+- **Done when:**
+  - [ ] the A/B (or pilot) result and its cost are in the rule's `PROVENANCE.md` row and the commit
+  - [ ] the rule is kept, reworded or reverted per the result, by the owner's choice
 
 ### wd-heading-anchor-action: Make a new README section say how to change each text the reader can override
 - **Status:** ready
