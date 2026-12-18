@@ -105,11 +105,18 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
 
 ### reassess-agents-rules: Re-evaluate the CLAUDE.md Agents section, and delete what no longer earns its place
-- **Status:** ready
+- **Status:** needs owner: keep, reword or delete each `Agents` rule (proposal of 2026-12-18 below)
 - **Cost:** low
 - **Gain:** high
 - **Context:** owner, 2026-12-17: the `Agents` section may be obsolete; re-evaluate it, delete it if so. Its six rules date from 2026-08-23 to 2026-09-22 (`PROVENANCE.md` `Agents` rows); two have no logged origin. Since then the Claude Code harness's own Agent tool guidance says not to spawn agents unless the user asks, which conflicts with "Raw output ... would flood this context -> delegate". `CONTRIBUTING.md` `Rule maintenance`: a rule that costs more than it returns is deleted. The review and the proposal need no test run; an A/B on a deletion waits on task `plugin-eval-fidelity-gap` unless the owner waives it.
-- **Next:** for each `Agents` rule, compare it with the current harness guidance (Agent tool description, subagent and worktree docs, checked this session) and its `PROVENANCE.md` row; classify it as covered by the harness, contradicted by it, or still needed, then propose the deletions and any rule kept to the owner.
+  Review 2026-12-18 (session_01RGXu8YinkdQZcbzNiepNjW; sources: this cloud session's Agent tool guidance, code.claude.com/docs/en/sub-agents and /worktrees, live `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`, CLI 2.1.352):
+  - "Raw output would flood -> delegate": endorsed by the docs ("a side task would flood your main conversation"), contradicted by the cloud harness ("do not spawn agents unless the user asks", plan-dependent). Proposal: keep, reworded to prefer a fork (shares the parent's prompt cache, docs).
+  - "Model for a delegated task": not covered; docs give no haiku/sonnet/opus guidance, default inherits the parent model. Proposal: keep.
+  - "Heavy skill -> subagent; nesting off -> main context": nesting default 3 in the docs, 1 live here; still accurate. Proposal: keep.
+  - "Work needs context this session holds -> don't delegate": covered by the harness ("each spawn starts cold") and the docs (a non-fork "starts fresh"); a fork removes the case. Proposal: delete.
+  - "Another model mid-task -> subagent; never recommend a switch": not covered by the harness or the docs. Proposal: keep.
+  - "isolation: worktree -> check `git log -1` against the base": confirmed by the docs, a subagent worktree "branches from your default branch rather than the parent session's HEAD" unless `worktree.baseRef` is `head`. Proposal: keep, or replace by `worktree.baseRef: "head"` in `.claude/settings.json` (owner's choice).
+- **Next:** apply the owner's choices to `CLAUDE.md` `Agents` with their `PROVENANCE.md` rows, after the `write-prompt` pass; decide the test per `CONTRIBUTING.md` `Testing a rule change`.
 - **Done when:**
   - [ ] each `Agents` rule is kept, reworded or deleted by the owner's choice, with the reason in its `PROVENANCE.md` row (`retired (<commit>, <date>)` for a deletion)
   - [ ] a deleted rule's test is decided per `CONTRIBUTING.md` `Testing a rule change` (A/B or the owner's waiver, recorded)
