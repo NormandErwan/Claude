@@ -43,6 +43,8 @@ In the consumer repo:
    `permissions.deny` drops the Artifacts connector's tools from the session context (about
    6,400 tokens, measured with `/context` on 2026-12-06): code sessions publish no pages. A repo
    set up before 2026-12-06 adds that `deny` line by hand: `settings.json` is not synced.
+   Its `worktree.baseRef: "head"` starts a subagent's worktree from the session's `HEAD`, not
+   the default branch; a repo set up before 2026-12-18 adds it by hand.
    Then add these `allow` and `ask` lists to its `permissions` block: the `CLAUDE.md` git rules cannot remove the
    CLI's prompt, only a permission rule can. Force pushes still prompt (`ask` beats `allow`).
    ```json

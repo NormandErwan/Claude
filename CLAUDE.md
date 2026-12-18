@@ -62,9 +62,9 @@
 - Raw output (test runs, logs, doc fetches) would flood this context and only the conclusion matters -> delegate.
 - Model for a delegated task: no design decision -> `haiku`; wrong answer cheap to catch -> `sonnet`; large refactor, novel design, or costly error -> `opus`. Prices and limits -> `claude-api`, never memory.
 - Heavy skill (`write-skill` and similar) -> subagent. Its process spawns agents and nesting is off (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` in env or settings) -> main context instead.
-- Work needs context this session holds -> don't delegate it.
+- Task needs what this session learned -> fork it (`subagent_type: "fork"`) or keep it here.
+- Task must not inherit this session's view (independent review, self-contained task) -> fresh agent, its prompt carrying the context it needs.
 - Another model needed mid-task -> subagent. Never recommend switching the session's model or effort mid-session.
-- Delegating with `isolation: worktree` -> tell the agent to compare `git log -1` with the intended base before reading anything, and reposition if it drifted. Verify its diff with `git show <ref>:file | diff - file`.
 
 ## Retrospective
 - A user correction, a rule or skill that failed to fire or to cover the case, a tool block that forced another approach, or a new user preference -> append one row to `RETROSPECTIVE.md` with `>>`, without reading the ledger:
