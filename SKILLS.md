@@ -11,7 +11,9 @@ Columns:
   uploaded, for the upstream check).
 - `Web`: `yes` if uploaded to claude.ai. A skill `CLAUDE.web.md` cites must be `yes`.
 - `Sent version`, `Sent tree`: for an uploaded `skills/` skill, its `version:` and tree hash
-  (`git rev-parse HEAD:skills/<name>`, 10 chars) at the last zip. For an uploaded `skills.txt`
+  at the last zip. The tree hash leaves out `evals/` and `evidence.md`, which the zip does not
+  ship, so a change to them alone needs no bump: `git ls-tree HEAD:skills/<name> | grep -vE
+  $'\t(evals|evidence\.md)$' | git mktree | cut -c1-10`. For an uploaded `skills.txt`
   skill, `upstream` / `-`: its zip is built from `Upstream commit`. `-` / `-` when `Web` is `no`.
 - `Upstream commit`: last commit checked against the upstream path. `-` when nothing is tracked.
 
@@ -46,8 +48,8 @@ slip through.
 | token-codebase-exploration | native | no | - | - | - |
 | token-file-ops | native | no | - | - | - |
 | verify-sources | native | yes | 1.5.2 | `b0f58f410a` | - |
-| write-documents | native | yes | 1.2.1 | `79f6be9687` | - |
-| write-french | native | yes | 1.8.1 | `a52b9e1ef5` | - |
+| write-documents | native | yes | 1.2.1 | `b5806bd09e` | - |
+| write-french | native | yes | 1.8.1 | `c9f17915a6` | - |
 | write-guide | native | no | - | - | - |
 | debugging-and-error-recovery | skills.txt `addyosmani/agent-skills` | no | - | - | - |
 | documentation-and-adrs | skills.txt `addyosmani/agent-skills` | no | - | - | - |

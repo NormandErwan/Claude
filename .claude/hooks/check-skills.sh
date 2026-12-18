@@ -13,7 +13,8 @@
 #   0. table header is the one both parsers expect
 #   1. one row per skills/ skill and skills.txt skill, no extra row
 #   2. Web is yes or no; a skill CLAUDE.web.md cites is yes
-#   3. uploaded skills/ skill: row version + tree match HEAD
+#   3. uploaded skills/ skill: row version + tree match HEAD (tree without
+#      evals/ and evidence.md: they are not shipped, so they need no bump)
 #   4. uploaded skills/ skill: re-sent zip (tree moved since last push) has a new version
 #   5. uploaded skills.txt skill: row has `repo@path` + upstream pin
 #   6. no SKILL.md under skills/ ignored by .gitignore (would never be committed)
@@ -75,6 +76,11 @@ dirs=$(git ls-tree --name-only HEAD skills/ | while read -r d; do
   git cat-file -e "HEAD:$d/SKILL.md" 2>/dev/null && echo "${d#skills/}"; done)
 
 in_list() { grep -qx "$1" <<<"$2"; }
+# Shipped tree of skill $1 at rev $2 (default HEAD): its tree minus evals/ and
+# evidence.md, 10 chars.
+skill_tree() {
+  git ls-tree "${2:-HEAD}:skills/$1" 2>/dev/null | grep -vE $'\t(evals|evidence\\.md)$' | git mktree | cut -c1-10
+}
 
 # 0. header guard: a moved column must fail loudly, not misread every row.
 # Stops here: with no parsable row every other check would cascade.
@@ -128,7 +134,7 @@ while IFS='|' read -r name source web version tree upstream; do
     continue
   fi
   # 3. row matches the skill as committed
-  head_tree=$(git rev-parse -q --verify "HEAD:skills/$name" | cut -c1-10)
+  head_tree=$(skill_tree "$name")
   head_version=$(git show "HEAD:skills/$name/SKILL.md" 2>/dev/null | sed -n 's/^version: *//p' | head -1)
   head_version=${head_version:-none}
   if [[ "$head_tree" != "$tree" ]]; then
@@ -142,7 +148,9 @@ while IFS='|' read -r name source web version tree upstream; do
   fi
   # 4. tree moved since last push with same version = same version shipped twice
   prev=$(grep "^$name|" <<<"$previous")
-  if [[ -n "$prev" && "$(cut -d'|' -f5 <<<"$prev")" != "$tree" && "$(cut -d'|' -f4 <<<"$prev")" == "$version" ]]; then
+  # (a row rewritten for an unchanged shipped tree is not a re-send)
+  if [[ -n "$prev" && "$(cut -d'|' -f5 <<<"$prev")" != "$tree" && "$(cut -d'|' -f4 <<<"$prev")" == "$version" &&
+        "$(skill_tree "$name" "$base")" != "$head_tree" ]]; then
     errors+=("$name: tree changed since $base with version still $version - bump before re-sending")
   fi
 done <<<"$current"
