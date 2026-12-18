@@ -21,7 +21,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Tasks:**
   - [ ] local-ledger-pull-hook
   - [x] reassess-agents-rules
-  - [ ] process-retrospective-ledger
+  - [x] process-retrospective-ledger
   - [ ] consumer-core-exclusion
   - [ ] uniform-pr-merges
   - [ ] judge-due-observations
@@ -105,17 +105,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] a `test-run` row in `RETROSPECTIVE.md` names the observation and its horizon
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
 
-### process-retrospective-ledger: Process the pending RETROSPECTIVE.md entries that are not observations
-- **Status:** in progress (docs/process-retrospective-ledger)
-- **Cost:** low
-- **Gain:** high
-- **Context:** found 2026-12-17: `RETROSPECTIVE.md` holds 24 `proposed` rows, 13 of them `skill-gap`, `fact-corrected`, `tool-blocked` or `new-preference` (2026-11-23 x4, 2026-12-07, 2026-12-13 x2, 2026-12-14 x5, 2026-12-15), with no task carrying them. The 2026-12-07 row (an evals-only change forces a version bump and a claude.ai zip) bears on plan `publish-skills`.
-- **Next:** follow `CONTRIBUTING.md` `RETROSPECTIVE.md`: read the whole ledger, then decide each non-`test-run` `proposed` row; rows that need an A/B or an owner decision become tasks here.
-- **Done when:**
-  - [ ] no row other than `test-run` reads `proposed`
-  - [ ] each accepted change is applied in the PR or filed as a task, cited in its row's `Landed in`
-- **Out of scope:** `test-run` rows, task `judge-due-observations`.
-
 ### blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
 - **Status:** ready
 - **Cost:** low
@@ -182,7 +171,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Status:** ready
 - **Cost:** low
 - **Gain:** medium
-- **Context:** owner, 2026-12-17: publish on both channels (the plugin marketplace of this repo and claude.ai), once a skill's evals are complete. `README.md` says "a skill whose evals pass is also published as a plugin" but sets no threshold; only `write-documents` is listed. `SKILLS.md` tracks claude.ai (`Web`) only. Evals today: `write-documents` (14 cases + trigger), `write-guide` (pressure + trigger set), `write-french` (`evidence.md` only); none for `guide-decision`, `guide-purchase`, `verify-sources`, `token-codebase-exploration`, `token-file-ops`. `handoff` and `search-first` are forks of outside repositories (`SKILLS.md`); only `search-first` ships a `LICENSE`. `RETROSPECTIVE.md` 2026-12-07 row: an evals-only change moves the tree hash and forces a bump and a zip (task `process-retrospective-ledger`).
+- **Context:** owner, 2026-12-17: publish on both channels (the plugin marketplace of this repo and claude.ai), once a skill's evals are complete. `README.md` says "a skill whose evals pass is also published as a plugin" but sets no threshold; only `write-documents` is listed. `SKILLS.md` tracks claude.ai (`Web`) only. Evals today: `write-documents` (14 cases + trigger), `write-guide` (pressure + trigger set), `write-french` (`evidence.md` only); none for `guide-decision`, `guide-purchase`, `verify-sources`, `token-codebase-exploration`, `token-file-ops`. `handoff` and `search-first` are forks of outside repositories (`SKILLS.md`); only `search-first` ships a `LICENSE`. `RETROSPECTIVE.md` 2026-12-07 row: an evals-only change moves the tree hash and forces a bump and a zip (applied in PR #194).
 - **Next:** draft "complete evals" (trigger cases with should-not-fire controls, one behaviour case per rule of the skill, baseline arm, runs per arm, pass rate, results in `evidence.md`) from `write-documents`' set and casebook's `EVALS.md`; propose it to the owner with the cost per skill from `write-documents`' runs.
 - **Done when:**
   - [ ] the owner's threshold is in `README.md` `Installing a skill as a plugin` (or `CONTRIBUTING.md` `Skills`, the owner choosing)
