@@ -106,7 +106,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
 
 ### process-retrospective-ledger: Process the pending RETROSPECTIVE.md entries that are not observations
-- **Status:** ready
+- **Status:** in progress (docs/process-retrospective-ledger)
 - **Cost:** low
 - **Gain:** high
 - **Context:** found 2026-12-17: `RETROSPECTIVE.md` holds 24 `proposed` rows, 13 of them `skill-gap`, `fact-corrected`, `tool-blocked` or `new-preference` (2026-11-23 x4, 2026-12-07, 2026-12-13 x2, 2026-12-14 x5, 2026-12-15), with no task carrying them. The 2026-12-07 row (an evals-only change forces a version bump and a claude.ai zip) bears on plan `publish-skills`.
@@ -289,6 +289,10 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   Added 2026-12-11: `RETROSPECTIVE.md` 2026-12-10 fact-corrected (claude.ai UI steps given from docs
   that describe objects created in the UI, for one created by API; the skill's "source must support
   the exact claim" covers it).
+  Added 2026-12-18: `RETROSPECTIVE.md` 2026-12-14 fact-corrected (a failure cause stated from one
+  404 on a guessed image tag; "A blocked route is not a blocked source" covers it) and 2026-12-18
+  fact-corrected (a doc summary restated as a tool's default against the tool's description in
+  context; "A source includes any document already in context" covers it).
 - **Next:** once the owner funds the A/B, with plan 1 or 2: tighten the S2 grader and check it on the two pilot
   replies quoted in the note; then the scored run with `test-rule-change.py run` (`--scaffold
   --allow-tools Bash Edit Write WebSearch WebFetch`, arms rebuilt under the gitignored `arms/`).
