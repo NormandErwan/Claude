@@ -21,12 +21,14 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Tasks:**
   - [ ] local-ledger-pull-hook
   - [x] reassess-agents-rules
-  - [ ] process-retrospective-ledger
+  - [x] process-retrospective-ledger
   - [ ] consumer-core-exclusion
   - [ ] uniform-pr-merges
   - [ ] judge-due-observations
+  - [ ] settings-drift-report
   - [ ] port-retrospective-rules-casebook
   - [ ] adopt-log-rule-incident
+  - [ ] delegate-raw-reads
   - [ ] study-agent-skills-evals
   - [ ] slim-claude-md
   - [ ] test-agents-delegation-rule
@@ -105,17 +107,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] a `test-run` row in `RETROSPECTIVE.md` names the observation and its horizon
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
 
-### process-retrospective-ledger: Process the pending RETROSPECTIVE.md entries that are not observations
-- **Status:** ready
-- **Cost:** low
-- **Gain:** high
-- **Context:** found 2026-12-17: `RETROSPECTIVE.md` holds 24 `proposed` rows, 13 of them `skill-gap`, `fact-corrected`, `tool-blocked` or `new-preference` (2026-11-23 x4, 2026-12-07, 2026-12-13 x2, 2026-12-14 x5, 2026-12-15), with no task carrying them. The 2026-12-07 row (an evals-only change forces a version bump and a claude.ai zip) bears on plan `publish-skills`.
-- **Next:** follow `CONTRIBUTING.md` `RETROSPECTIVE.md`: read the whole ledger, then decide each non-`test-run` `proposed` row; rows that need an A/B or an owner decision become tasks here.
-- **Done when:**
-  - [ ] no row other than `test-run` reads `proposed`
-  - [ ] each accepted change is applied in the PR or filed as a task, cited in its row's `Landed in`
-- **Out of scope:** `test-run` rows, task `judge-due-observations`.
-
 ### blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
 - **Status:** ready
 - **Cost:** low
@@ -182,7 +173,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
 - **Status:** ready
 - **Cost:** low
 - **Gain:** medium
-- **Context:** owner, 2026-12-17: publish on both channels (the plugin marketplace of this repo and claude.ai), once a skill's evals are complete. `README.md` says "a skill whose evals pass is also published as a plugin" but sets no threshold; only `write-documents` is listed. `SKILLS.md` tracks claude.ai (`Web`) only. Evals today: `write-documents` (14 cases + trigger), `write-guide` (pressure + trigger set), `write-french` (`evidence.md` only); none for `guide-decision`, `guide-purchase`, `verify-sources`, `token-codebase-exploration`, `token-file-ops`. `handoff` and `search-first` are forks of outside repositories (`SKILLS.md`); only `search-first` ships a `LICENSE`. `RETROSPECTIVE.md` 2026-12-07 row: an evals-only change moves the tree hash and forces a bump and a zip (task `process-retrospective-ledger`).
+- **Context:** owner, 2026-12-17: publish on both channels (the plugin marketplace of this repo and claude.ai), once a skill's evals are complete. `README.md` says "a skill whose evals pass is also published as a plugin" but sets no threshold; only `write-documents` is listed. `SKILLS.md` tracks claude.ai (`Web`) only. Evals today: `write-documents` (14 cases + trigger), `write-guide` (pressure + trigger set), `write-french` (`evidence.md` only); none for `guide-decision`, `guide-purchase`, `verify-sources`, `token-codebase-exploration`, `token-file-ops`. `handoff` and `search-first` are forks of outside repositories (`SKILLS.md`); only `search-first` ships a `LICENSE`. `RETROSPECTIVE.md` 2026-12-07 row: an evals-only change moves the tree hash and forces a bump and a zip (applied in PR #194).
 - **Next:** draft "complete evals" (trigger cases with should-not-fire controls, one behaviour case per rule of the skill, baseline arm, runs per arm, pass rate, results in `evidence.md`) from `write-documents`' set and casebook's `EVALS.md`; propose it to the owner with the cost per skill from `write-documents`' runs.
 - **Done when:**
   - [ ] the owner's threshold is in `README.md` `Installing a skill as a plugin` (or `CONTRIBUTING.md` `Skills`, the owner choosing)
@@ -191,6 +182,18 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] the owner decided whether forks are published, with the reason
   - [ ] for each skill already uploaded to claude.ai that does not meet the threshold (today `guide-decision`, `guide-purchase`, `verify-sources`, `write-french`), the owner decided: kept while its evals are written, or withdrawn
 - **Out of scope:** writing a skill's evals (its own task).
+
+### settings-drift-report: Report the template settings a consumer's settings.json lacks
+- **Status:** ready
+- **Cost:** low
+- **Gain:** medium
+- **Context:** `RETROSPECTIVE.md` row 2026-12-18 "A change to `templates/settings.json` reaches no consumer". The SessionStart hook syncs `CLAUDE.md` and skills but not `settings.json`, so each template addition needs a hand PR per consumer: the Artifacts `deny` (2026-12-06), then `worktree.baseRef` (2026-12-18, UnityXrefMaps#162, Blogpaper#70, Intelligence#96; DocFxForUnity#51 copied the template). A full sync is ruled out by design: consumers keep their own `deny`, `allow` and hook entries.
+- **Next:** in `templates/hooks/install-skills.sh` (or the step `session-start.sh` runs from the fresh clone), compare the keys of `templates/settings.json` with the consumer's `.claude/settings.json` and print each missing key path with its template value.
+- **Done when:**
+  - [ ] a consumer missing `worktree.baseRef` or the Artifacts `deny` entry gets one line per missing item in the hook output
+  - [ ] a consumer with extra keys or extra list entries gets no line
+  - [ ] a test in `.claude/hooks/` covers both cases
+- **Out of scope:** writing to the consumer's `settings.json`.
 
 ### wd-side-document-trigger: Find why write-documents does not load for a document written as a side step
 - **Status:** ready
@@ -273,6 +276,17 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `CONTRIBUTING.md` `RETROSPECTIVE.md` keeps only what the skill does not cover
 - **Out of scope:** `Bootstrap` and the other candidates of task `slim-claude-md`.
 
+### delegate-raw-reads: Make the delegation rule fire on raw reads, and offer a handoff at a long-context break
+- **Status:** ready
+- **Cost:** high
+- **Gain:** high
+- **Context:** `RETROSPECTIVE.md` row 2026-12-18 "Delegation rule did not fire on raw reads". Session 01RGXu8bCYukm1uUPzwuGCc8 read git logs and files of five repositories in its own context; the automatic summary then reprocessed it all, a jump the owner saw in the 5-hour usage window. The `Agents` line "Raw output ... would flood this context -> delegate" names no trigger a session meets when it types the command. Distinct from `test-agents-delegation-rule`, which tests fork versus fresh agent.
+- **Next:** draft the `Agents` line (a command that reads another repository's history or files, or outputs over ~100 lines -> delegate, or cap it with `--stat`, `head`, `grep`) and the handoff trigger (natural break with a long context -> offer a `handoff`); ask the owner for an A/B test or a waiver, per `CONTRIBUTING.md`.
+- **Done when:**
+  - [ ] `CLAUDE.md` carries the reworded line, with its `PROVENANCE.md` row
+  - [ ] the ledger row reads `applied - PR#<n>`
+- **Out of scope:** the fork-or-fresh-agent rule (`test-agents-delegation-rule`).
+
 ### verify-sources-not-firing: Find why verify-sources does not fire on unverified claims
 - **Status:** blocked: budget. Owner, 2026-12-17: merge PR#147 without rule A, run the A/B later (plan 1: S2 + control, about $7; plan 2: also repair S5, about $14)
 - **Blocked by:** plugin-eval-fidelity-gap
@@ -289,6 +303,10 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   Added 2026-12-11: `RETROSPECTIVE.md` 2026-12-10 fact-corrected (claude.ai UI steps given from docs
   that describe objects created in the UI, for one created by API; the skill's "source must support
   the exact claim" covers it).
+  Added 2026-12-18: `RETROSPECTIVE.md` 2026-12-14 fact-corrected (a failure cause stated from one
+  404 on a guessed image tag; "A blocked route is not a blocked source" covers it) and 2026-12-18
+  fact-corrected (a doc summary restated as a tool's default against the tool's description in
+  context; "A source includes any document already in context" covers it).
 - **Next:** once the owner funds the A/B, with plan 1 or 2: tighten the S2 grader and check it on the two pilot
   replies quoted in the note; then the scored run with `test-rule-change.py run` (`--scaffold
   --allow-tools Bash Edit Write WebSearch WebFetch`, arms rebuilt under the gitignored `arms/`).
