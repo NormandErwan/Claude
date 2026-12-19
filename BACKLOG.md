@@ -118,7 +118,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
 
 ### rule-test-research: Find when a staged test of a rule change is worth its cost
-- **Status:** ready
+- **Status:** in progress (docs/rule-test-practice)
 - **Cost:** low
 - **Gain:** high
 - **Context:** owner, 2026-12-19, closing `delegate-raw-reads` without rerunning its pilots: staged A/B tests of `CLAUDE.md` rules rarely reproduce the situation, their fixtures fail repeatedly, and they cost a lot for little gain; skill tests do give results despite the same problems. `RETROSPECTIVE.md` row 2026-12-19 new-preference. Evidence both ways: the 2026-11-06 claims-beyond-evidence pilot (base arm 0/18 defects, $9.44; its hypothesis: the defects arise in long sessions, as an aside) and the 2026-12-18 `delegate-raw-reads` pilot (8/8 pass, `docs/evidence/delegate-raw-reads/pilot-2026-12-18/grades.md`) reproduced nothing; the 2026-11-23 opinion-probe A/B did (asks the reason 0/5 -> 5/5, $5.22). Candidate criterion: the defect reproduces in a single turn. The existing research covers runner choice only (`docs/research/2026-11-16-ab-test-harness.md`, `docs/research/2026-11-27-test-runner-fidelity.md`). Owner scope, 2026-12-19: `CONTRIBUTING.md` rule tests only.
