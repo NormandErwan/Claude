@@ -28,7 +28,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] settings-drift-report
   - [ ] port-retrospective-rules-casebook
   - [ ] adopt-log-rule-incident
-  - [ ] delegate-raw-reads
+  - [x] delegate-raw-reads
   - [ ] study-agent-skills-evals
   - [ ] slim-claude-md
   - [ ] test-agents-delegation-rule
@@ -275,19 +275,6 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `CLAUDE.md` `Retrospective` is reduced to its trigger and a pointer to the skill, A/B result in its `PROVENANCE.md` row
   - [ ] `CONTRIBUTING.md` `RETROSPECTIVE.md` keeps only what the skill does not cover
 - **Out of scope:** `Bootstrap` and the other candidates of task `slim-claude-md`.
-
-### delegate-raw-reads: Make the delegation rule fire on raw reads, and offer a handoff at a long-context break
-- **Status:** in progress (docs/delegate-raw-reads)
-- **Cost:** high
-- **Gain:** high
-- **Context:** `RETROSPECTIVE.md` row 2026-12-18 "Delegation rule did not fire on raw reads". Session 01RGXu8bCYukm1uUPzwuGCc8 read git logs and files of five repositories in its own context; the automatic summary then reprocessed it all, a jump the owner saw in the 5-hour usage window. The `Agents` line "Raw output ... would flood this context -> delegate" names no trigger a session meets when it types the command. Distinct from `test-agents-delegation-rule`, which tests fork versus fresh agent. Owner decisions, 2026-12-18 session 01RGXu8Yufr5eWZCSphub64t: "user signals a pause" removed (owner asks for a handoff directly; no test for the removal); handoff line to be tested; delegation without asking; no `token-file-ops` pointer (181 lines, untested); `CONTRIBUTING.md` rule-draft analysis line accepted; Behavior "Before sending, check": owner asked whether to remove it, agent recommended keeping it (it fired in part), no answer yet.
-- **Next:** owner to choose the test for the new `Agents` and `handoff` lines (PR#195, already in `CLAUDE.md`): A, a baseline pilot in real cloud sessions (`create_session`), P1 and H1 only, about 6 sessions on the owner's usage window (recommended); B, a waiver with a `test-run` row; C, `claude -p` with heavier fixtures (not recommended). Then add the `PROVENANCE.md` rows and set the three 2026-12-18 ledger rows to `applied - PR#195`.
-- **Ruled out:**
-  - baseline pilot under headless `claude -p`, Opus, 1 run per case -> main's wording passed 8/8, no failure shown: `claude -p` lacks the cloud "do not spawn unless the user asks" text, P fixtures too small, H1 turn 1 proposed no next task (`docs/evidence/delegate-raw-reads/pilot-2026-12-18/grades.md`)
-- **Done when:**
-  - [ ] `CLAUDE.md` carries the reworded line, with its `PROVENANCE.md` row
-  - [ ] the ledger row reads `applied - PR#<n>`
-- **Out of scope:** the fork-or-fresh-agent rule (`test-agents-delegation-rule`).
 
 ### verify-sources-not-firing: Find why verify-sources does not fire on unverified claims
 - **Status:** blocked: budget. Owner, 2026-12-17: merge PR#147 without rule A, run the A/B later (plan 1: S2 + control, about $7; plan 2: also repair S5, about $14)
