@@ -48,7 +48,7 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `CONTRIBUTING.md` "Testing a rule change" says when a rule change gets an A/B test, an observation or a replay of a real incident, chosen by the owner
   - [ ] every task below is done or dropped with the owner's reason
 - **Tasks:**
-  - [ ] rule-test-research
+  - [x] rule-test-research
   - [ ] contributing-test-rewrite
   - [ ] judge-due-observations
 
@@ -117,24 +117,12 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] a `test-run` row in `RETROSPECTIVE.md` names the observation and its horizon
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
 
-### rule-test-research: Find when a staged test of a rule change is worth its cost
-- **Status:** in progress (docs/rule-test-practice)
-- **Cost:** low
-- **Gain:** high
-- **Context:** owner, 2026-12-19, closing `delegate-raw-reads` without rerunning its pilots: staged A/B tests of `CLAUDE.md` rules rarely reproduce the situation, their fixtures fail repeatedly, and they cost a lot for little gain; skill tests do give results despite the same problems. `RETROSPECTIVE.md` row 2026-12-19 new-preference. Evidence both ways: the 2026-11-06 claims-beyond-evidence pilot (base arm 0/18 defects, $9.44; its hypothesis: the defects arise in long sessions, as an aside) and the 2026-12-18 `delegate-raw-reads` pilot (8/8 pass, `docs/evidence/delegate-raw-reads/pilot-2026-12-18/grades.md`) reproduced nothing; the 2026-11-23 opinion-probe A/B did (asks the reason 0/5 -> 5/5, $5.22). Candidate criterion: the defect reproduces in a single turn. The existing research covers runner choice only (`docs/research/2026-11-16-ab-test-harness.md`, `docs/research/2026-11-27-test-runner-fidelity.md`). Owner scope, 2026-12-19: `CONTRIBUTING.md` rule tests only.
-- **Next:** list every rule pilot and A/B from the `test-run` rows of `RETROSPECTIVE.md` and the rows of `PROVENANCE.md`: date, rule, runner, cost, whether the base arm showed the defect, outcome. Then, with `research`, find from primary sources how Anthropic and other projects test and adjust agent instructions (system prompts, tool descriptions, `CLAUDE.md` or `AGENTS.md` files).
-- **Done when:**
-  - [ ] a dated file in `docs/research/` holds the inventory table and the external findings, each with its source
-  - [ ] it proposes when a rule change gets an A/B test, an observation, or a replay of the real session where the rule failed, with the evidence for each case
-- **Out of scope:** skill tests (`write-skill`, task `study-agent-skills-evals`); running new pilots.
-
 ### contributing-test-rewrite: Rewrite the rule-testing procedure from the research
 - **Status:** ready
-- **Blocked by:** rule-test-research
 - **Cost:** low
 - **Gain:** high
 - **Context:** `CONTRIBUTING.md` "Testing a rule change" requires an A/B test for always-on behavior and for rules gating push, PR or deletion; 7 of the 8 `PROVENANCE.md` rows since 2026-12-11 record that the owner waived it. `RETROSPECTIVE.md` row 2026-12-19 new-preference proposes an observation by default. An observation only counts once judged: 13 `test-run` rows still read `proposed` (task `judge-due-observations`).
-- **Next:** draft the new section from the research's proposal, with its critical analysis (`CONTRIBUTING.md` Rule maintenance), for the owner.
+- **Next:** draft the new section from the proposal of `docs/research/2026-12-19-rule-test-practice.md`, with its critical analysis (`CONTRIBUTING.md` Rule maintenance), for the owner.
 - **Done when:**
   - [ ] `CONTRIBUTING.md` carries the wording the owner chose, and the 2026-12-19 new-preference row reads `applied - PR#<n>`
   - [ ] tasks `plugin-eval-fidelity-gap`, `runner-rules-real-sessions` and `test-agents-delegation-rule` are each kept, re-scoped or dropped by the owner
