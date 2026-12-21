@@ -1,2 +1,6 @@
 # Count Markdown in GitHub language stats: rules and skills are the code here.
 *.md linguist-detectable
+# Ledgers agents only append rows to: on a merge conflict keep both sides' lines
+# instead of stopping at markers. A row edited in place on both sides is kept twice.
+RETROSPECTIVE.md merge=union
+PROVENANCE.md merge=union
