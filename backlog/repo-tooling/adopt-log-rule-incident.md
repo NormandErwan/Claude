@@ -1,0 +1,11 @@
+# adopt-log-rule-incident: Replace the CLAUDE.md Retrospective section with casebook's log-rule-incident
+- **Status:** ready
+- **Blocked by:** port-retrospective-rules-casebook, plugin-eval-fidelity-gap
+- **Cost:** high
+- **Gain:** high
+- **Context:** owner, 2026-12-17: extract `Retrospective` from `CLAUDE.md` into casebook's `log-rule-incident`, ported first by task `port-retrospective-rules-casebook`. The filing trigger is always-on: an A/B is required (`CONTRIBUTING.md` `Testing a rule change`).
+- **Next:** draft the reduced `Retrospective` section (its trigger and a pointer to the skill) with `write-prompt`, then the A/B plan.
+- **Done when:**
+  - [ ] `CLAUDE.md` `Retrospective` is reduced to its trigger and a pointer to the skill, A/B result in its `PROVENANCE.md` row
+  - [ ] `CONTRIBUTING.md` `RETROSPECTIVE.md` keeps only what the skill does not cover
+- **Out of scope:** `Bootstrap` and the other candidates of task `slim-claude-md`.

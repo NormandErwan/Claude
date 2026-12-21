@@ -12,6 +12,8 @@
 !docs/
 !docs/**
 !skills.txt
+!/backlog/
+!/backlog/**
 # This repo's own hook (dogfooding). Re-ignore .md files
 # directly under .claude/ - the global !*.md above would otherwise unignore
 # any stray one (e.g. a reverted dogfooding skip regenerating CLAUDE.md).

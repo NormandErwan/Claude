@@ -1,0 +1,19 @@
+# repo-tooling: Keep this repo's procedures, rules and installer lean
+- **Goal:** a session reads only the rules its task needs, a consumer installs only the skills it uses, and PRs merge one way.
+- **Done when:**
+  - [ ] every task below is done or dropped with the owner's reason
+- **Tasks:**
+  - [ ] local-ledger-pull-hook
+  - [x] reassess-agents-rules
+  - [x] process-retrospective-ledger
+  - [ ] consumer-core-exclusion
+  - [ ] uniform-pr-merges
+  - [ ] judge-due-observations
+  - [ ] settings-drift-report
+  - [ ] port-retrospective-rules-casebook
+  - [ ] adopt-log-rule-incident
+  - [x] delegate-raw-reads
+  - [ ] study-agent-skills-evals
+  - [ ] slim-claude-md
+  - [ ] test-agents-delegation-rule
+  - [x] restructure-contributing

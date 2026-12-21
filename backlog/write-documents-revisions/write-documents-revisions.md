@@ -1,0 +1,12 @@
+# write-documents-revisions: Make write-documents load and hold on every document task, revisions included
+- **Goal:** `write-documents` loads whenever a document is written, extended, revised, condensed or audited, and a revision keeps every step and every reader action the document had.
+- **Done when:**
+  - [ ] the new trigger and behaviour cases pass with the skill and the baseline failures are recorded in `skills/write-documents/evidence.md`
+  - [ ] Blogpaper's README and docs rules carry the fixes the owner approved on 2026-12-07
+- **Tasks:**
+  - [ ] blogpaper-readme-repair
+  - [ ] wd-repo-rule-priority
+  - [ ] wd-heading-anchor-action
+  - [x] wd-revision-evals
+  - [x] wd-revision-rules
+  - [x] wd-audit-sentence-ideas

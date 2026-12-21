@@ -1,0 +1,13 @@
+# blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
+- **Status:** ready
+- **Cost:** low
+- **Gain:** medium
+- **Context:** NormandErwan/Blogpaper#43 (branch `docs/condense-readme`, open). Owner decisions, 2026-12-07:
+  - D10 (owner confirmed on 2026-12-08: remove that rule): replace the docs rule its root `CLAUDE.md` gained ("no mechanism the reader does not act on") with a plain pointer to `write-documents`, keeping "one user action per step" and "shorten only the text the task touches". The summarised rule dropped the skill's "behind a link" and its priority on keeping the reader able to act.
+  - D11: name `write-documents` in the rule "New or changed feature -> update its `README.md` section".
+  - D12: restore what the agent-written sections lost against `main`: the `figure` parameters `width`, `height`, `loading` that override the theme's values; alert titles from the i18n keys (`alertNote`...) and the rendering of other types; the `layouts/_markup/` destination and the heading-with-a-link case with its `headingAnchor` key; what `twitterHandle` feeds (`twitter:site`); `favicon` kept under a `baseURL` with a path; what the CSS example does.
+- **Next:** attach Blogpaper with push access, check out `docs/condense-readme`, and diff its `README.md` against `main`.
+- **Done when:**
+  - [ ] each item of D12 is back in `README.md` in one sentence per idea, with `write-documents` loaded and its section 4 checks reported
+  - [ ] the two `CLAUDE.md` rules read as D10 and D11 say
+- **Out of scope:** the owner's own README text (Install, Configure).
