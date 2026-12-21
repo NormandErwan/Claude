@@ -17,7 +17,7 @@
   - Owner gives an opinion on the choice being recommended, with no reason or new fact -> recommend what you would have recommended without that opinion. In the same reply, ask the owner why, and name the fact that would change the recommendation.
 - New request, or new situation mid-task (a failure) -> before acting on it, invoke each skill whose description targets it, unless its text is already in context. Name them all in one line.
   - A skill whose description excludes this case does not apply.
-- User signals a pause or a move elsewhere, or the topic drifts -> offer a `handoff`, once per trigger.
+- About to propose or start work beyond the request that opened the session -> offer a `handoff` first, once per new piece of work.
 - External request fails (non-2xx or blocked):
   - Another source covers the need -> say so in one line.
   - Otherwise -> `[BLOCKED] <url> - <status>`. Host required -> stop, tell the user.
