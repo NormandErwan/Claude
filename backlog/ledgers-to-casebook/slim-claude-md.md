@@ -1,5 +1,6 @@
 # slim-claude-md: Move situational rules out of CLAUDE.md into documents it cites
 - **Status:** ready
+- **Blocked by:** audit-claude-md
 - **Cost:** medium
 - **Gain:** medium
 - **Context:** owner, 2026-12-06, from the context-reduction session ([PR#163](https://github.com/NormandErwan/Claude/pull/163)). `CLAUDE.md` is about 1,160 words (about 1,500 tokens): the goal is clarity more than size. A rule moved to a cited document loads only when that document is read, so it stops firing by itself: `CONTRIBUTING.md` requires an A/B test for always-on behavior. Candidate: `Bootstrap` (fires at session start or on an install failure), next to `CONTRIBUTING.md`, which already holds the rule-maintenance rules. `Retrospective` goes to casebook's `log-rule-incident` (owner, 2026-12-17: tasks `port-retrospective-rules-casebook` and `adopt-log-rule-incident`); `Agents` was re-evaluated in PR #193 (2026-12-18).

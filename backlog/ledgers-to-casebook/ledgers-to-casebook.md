@@ -1,0 +1,17 @@
+# ledgers-to-casebook: File and process this repo's ledgers with casebook's log-rule-incident
+- **Objective:** 3-rules-in-casebook
+- **Goal:** sessions in this repository file and process ledger rows with casebook's `log-rule-incident`, every row under observation gets its verdict, and `CLAUDE.md` keeps only the rules every session needs.
+- **Done when:**
+  - [ ] `CLAUDE.md` `Retrospective` is reduced to its trigger and a pointer to `log-rule-incident`
+  - [ ] no `test-run` row past its horizon reads `proposed`
+  - [ ] ledger rows filed in `~/.claude` reach `main` without manual steps
+  - [ ] the rules `slim-claude-md` moves out of `CLAUDE.md` are moved
+- **Tasks:**
+  - [ ] local-ledger-pull-hook
+  - [ ] judge-due-observations
+  - [ ] audit-claude-md
+  - [ ] port-retrospective-rules-casebook
+  - [ ] adopt-log-rule-incident
+  - [ ] slim-claude-md
+- **Decisions:** from plan `repo-tooling`, dissolved on 2026-12-21 (owner). Owner, 2026-12-17: the `Retrospective` rules go to casebook's `log-rule-incident`.
+- **Out of scope:** `judge-due-observations` also serves `rule-test-practice`, which cites it.
