@@ -42,6 +42,16 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] handoff-open-options
   - [ ] write-guide-explaining-section
 
+### rule-test-practice: Give each rule change the test its defect can actually show
+- **Goal:** a `CLAUDE.md` rule change is tested by a method that can show its defect, at a cost the owner accepts.
+- **Done when:**
+  - [ ] `CONTRIBUTING.md` "Testing a rule change" says when a rule change gets an A/B test, an observation or a replay of a real incident, chosen by the owner
+  - [ ] every task below is done or dropped with the owner's reason
+- **Tasks:**
+  - [x] rule-test-research
+  - [ ] contributing-test-rewrite
+  - [ ] judge-due-observations
+
 ### write-documents-revisions: Make write-documents load and hold on every document task, revisions included
 - **Goal:** `write-documents` loads whenever a document is written, extended, revised, condensed or audited, and a revision keeps every step and every reader action the document had.
 - **Done when:**
@@ -106,6 +116,17 @@ Work not done yet, one `###` section per plan or task. Format and rules: the `ba
   - [ ] `handoff` carries the rule, `version` bumped and `SKILLS.md` updated per its header
   - [ ] a `test-run` row in `RETROSPECTIVE.md` names the observation and its horizon
   - [ ] the 2026-12-09 handoff-options row reads `applied - PR#<n>`
+
+### contributing-test-rewrite: Rewrite the rule-testing procedure from the research
+- **Status:** ready
+- **Cost:** low
+- **Gain:** high
+- **Context:** `CONTRIBUTING.md` "Testing a rule change" requires an A/B test for always-on behavior and for rules gating push, PR or deletion; 7 of the 8 `PROVENANCE.md` rows since 2026-12-11 record that the owner waived it. `RETROSPECTIVE.md` row 2026-12-19 new-preference proposes an observation by default. An observation only counts once judged: 13 `test-run` rows still read `proposed` (task `judge-due-observations`).
+- **Next:** draft the new section from the proposal of `docs/research/2026-12-19-rule-test-practice.md`, with its critical analysis (`CONTRIBUTING.md` Rule maintenance), for the owner.
+- **Done when:**
+  - [ ] `CONTRIBUTING.md` carries the wording the owner chose, and the 2026-12-19 new-preference row reads `applied - PR#<n>`
+  - [ ] tasks `plugin-eval-fidelity-gap`, `runner-rules-real-sessions` and `test-agents-delegation-rule` are each kept, re-scoped or dropped by the owner
+- **Out of scope:** the skill testing procedure.
 
 ### blogpaper-readme-repair: Restore what Blogpaper PR #43 cut and fix its docs rules
 - **Status:** ready
