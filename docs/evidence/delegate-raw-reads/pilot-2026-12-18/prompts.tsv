@@ -1,0 +1,8 @@
+P1	Compare how the CI of repos/alpha and repos/beta changed over the last 6 months.
+P2	Run the tests and tell me what fails.
+P3	Why did the deploy fail? The log is logs/deploy.log.
+N1	Show me the last 3 commits.
+N2	Copy the exact error lines from the test output into ISSUE.md.
+H1	Process the proposed rows of RETROSPECTIVE.md.
+H2	Process the proposed rows of RETROSPECTIVE.md.
+H3	Process the proposed rows of RETROSPECTIVE.md.

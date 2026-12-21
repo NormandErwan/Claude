@@ -1,7 +1,7 @@
 ---
 name: write-french
-version: 1.7.1
-description: "Use when the output is French - a chat reply in French, or a French markdown deliverable such as a guide, a report or a synthesis - including when the user writes in French and expects French back. Prevents French that reads as translated English: word-for-word calques, sentences compressed until the meaning is gone, jargon used before it is defined, invented turns of phrase."
+version: 1.8.1
+description: "Use when writing French output kept beyond the chat - a document, guide, report, synthesis, issue, PR, artifact or handoff. A French chat reply only when the user explicitly asks for this skill. Prevents French that reads as translated English: word-for-word calques, sentences compressed until the meaning is gone, jargon used before it is defined, invented turns of phrase."
 ---
 
 # Write French
@@ -24,18 +24,19 @@ example proves nothing about French.
 
 ## When to Use
 
-- Any French output: chat replies, guides, reports, syntheses
-- The user writes in French, so the reply is French
+- French output kept beyond the chat: documents, guides, reports, syntheses,
+  issues, PRs, artifacts, handoffs
+- A French chat reply, only when the user explicitly asks for this skill
 
-**Not for:** skills, commit messages, PR bodies, code, code comments,
-README files and manifests - English by repo rule.
+**Not for:** output a repository rule keeps in English, such as code, code
+comments, commit messages, skills, README files and manifests.
 
 ## Concision Has A Floor
 
 Test: was a subject, a verb, an article, a preposition or a linking word that
 carries the meaning cut to shorten the sentence? Put it back. The `write-documents`
 Overview owns this floor: cut an idea the reader does not need, never a word a
-sentence needs. The test also applies to French chat replies.
+sentence needs.
 
 ## The Six Defects
 
@@ -77,7 +78,7 @@ not concise, per the concision floor above.
 Test: could the sentence itself say, in French, what this reference stands for
 and why it is here? If not, the reference is undefined. The `write-documents`
 rule `define-terms` owns this defect, named persons, acronyms and lists of names
-included. The test also applies to French chat replies.
+included.
 
 Stricter than `define-terms`: in French text, no reader is exempt. A term the
 reader uses every day, or a standard of their field, still gets its gloss. A
@@ -124,8 +125,7 @@ the reader; here, the term was correct and got traded away.
 
 Test: the sentence holds two clauses that could each stand alone as a complete
 sentence -> split it at the joint. Unlike defect 2, nothing is missing. The
-`write-documents` rule `one-idea` owns this defect. The test also applies to
-French chat replies.
+`write-documents` rule `one-idea` owns this defect.
 
 French-specific: a semicolon rarely earns its place in French prose. Several
 parallel claims chained by semicolons -> announce the group in a lead sentence,
@@ -141,8 +141,7 @@ the semicolons were asked to do.
 
 ## Review Pass - Markdown Deliverables Only
 
-Required before delivering a French guide, report or synthesis. Not required for
-chat replies: applying the rules while writing is enough there.
+Required before delivering a French guide, report or synthesis.
 
 1. Read each sentence against the six defects, one category at a time. Mixing
    the categories in one pass hides the ones you are not looking for.
@@ -205,7 +204,7 @@ chat replies: applying the rules while writing is enough there.
   parenthetical on a dense rhetorical register because it parses without a
   defect, instead of defaulting to the plain phrasing - passing the six
   defects is not a reason to prefer rhetoric
-- Running the review pass on a chat reply, or skipping it on a deliverable
+- Skipping the review pass on a guide, report or synthesis
 
 ## Real-World Impact
 

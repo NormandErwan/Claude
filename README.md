@@ -43,6 +43,8 @@ In the consumer repo:
    `permissions.deny` drops the Artifacts connector's tools from the session context (about
    6,400 tokens, measured with `/context` on 2026-12-06): code sessions publish no pages. A repo
    set up before 2026-12-06 adds that `deny` line by hand: `settings.json` is not synced.
+   Its `worktree.baseRef: "head"` starts a subagent's worktree from the session's `HEAD`, not
+   the default branch; a repo set up before 2026-12-18 adds it by hand.
    Then add these `allow` and `ask` lists to its `permissions` block: the `CLAUDE.md` git rules cannot remove the
    CLI's prompt, only a permission rule can. Force pushes still prompt (`ask` beats `allow`).
    ```json
@@ -152,13 +154,7 @@ In the consumer repo:
    | Parallel/sub-agent orchestration | `obra/superpowers dispatching-parallel-agents subagent-driven-development` |
    | Home Assistant config editing | `homeassistant-ai/skills home-assistant-best-practices` |
 
-6. Optionally copy `.github/workflows/label-merge-conflict.yml` to the same path: it labels and
-   comments on a PR that conflicts with its base. GitHub runs no `pull_request` workflow on a
-   conflicted PR, so its checks stay at zero; the comment says why and wakes a cloud session
-   subscribed to the PR. Not self-updating: re-copy it when it changes.
-
-`.claude/settings.json`, `.claude/hooks/session-start.sh`, `.claude/hooks/idle-handoff.sh` and
-`.github/workflows/label-merge-conflict.yml` are the whole consumer-side infra - nothing else from this repo belongs there. This
+`.claude/settings.json`, `.claude/hooks/session-start.sh` and `.claude/hooks/idle-handoff.sh` are the whole consumer-side infra - nothing else from this repo belongs there. This
 repo's own `README.md`, `CLAUDE.web.md`, and `SKILLS.md` stay here only
 (`CLAUDE.web.md` and the skills `SKILLS.md` marks `Web` are uploaded by hand to claude.ai).
 

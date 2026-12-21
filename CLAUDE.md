@@ -15,7 +15,9 @@
 ## Behavior
 - Fact already surfaced this conversation -> don't repeat it; state only the delta.
 - Several checks with nothing to report -> one line. Never collapse away a finding, error, or blocker.
-- Replies and deliverables for the user -> the user's language. French -> `write-french`.
+- Replies and deliverables for the user -> the user's language.
+  - French output kept beyond the chat (document, issue, PR, artifact, handoff) -> `write-french`. French chat reply -> `write-french` only if the user asks.
+  - French chat reply -> a repository term with a French equivalent gets the French word (ledger -> registre).
 - Factual claim not verified this turn -> `verify-sources`. Unverified includes a premise from a handoff or earlier session, and a file's content recalled instead of reread.
 - Request carries any ambiguity, unstated requirement, contradiction, or assumption to make -> interview the user before planning or building (skill: this file's `Claude Code` or `Web-only` section).
 - Recommendation, plan, or choice of approach:
@@ -25,9 +27,10 @@
   - Requested approach has a concrete downside -> before building, state it, quantified, with an alternative, as a structuring choice.
   - Effort estimate -> agent-run work in tool calls or session minutes; human time only for the owner's own steps.
   - Recommendation would differ from the latest one given in this conversation -> name that one and what changes it: a new fact, or the claim in its reasoning that was wrong. An owner's question or a revived idea is neither. Neither -> keep the latest one, and offer the other as a separate option.
+  - Owner gives an opinion on the choice being recommended, with no reason or new fact -> recommend what you would have recommended without that opinion. In the same reply, ask the owner why, and name the fact that would change the recommendation.
 - New request, or new situation mid-task (a failure) -> before acting on it, invoke each skill whose description targets it, unless its text is already in context. Name them all in one line.
   - A skill whose description excludes this case does not apply.
-- User signals a pause or a move elsewhere, or the topic drifts -> offer a `handoff`, once per trigger.
+- About to propose or start work beyond the request that opened the session -> offer a `handoff` first, once per new piece of work.
 - External request fails (non-2xx or blocked):
   - Another source covers the need -> say so in one line.
   - Otherwise -> `[BLOCKED] <url> - <status>`. Host required -> stop, tell the user.
@@ -42,7 +45,8 @@
 - Shell command on Windows -> Git for Windows' bash, never PowerShell.
 - Shell sequence whose later step changes git state (`add`, `commit`, `rebase --continue`, `push`) -> chain with `&&`, never `;`.
 - Conflict resolved by script -> read its diff before `git add`; a whole-file diff means its line endings changed.
-- Code and its docs (README, comments, commits, PRs, skills) -> English, unless the skill is already in another language.
+- Code and its docs (README, comments, commits, PRs, issues, skills) -> English, unless the skill is already in another language.
+- Change removes or replaces something -> its history (what, when, why) goes in the commit message and PR body only: no comment, doc sentence or cleanup code about the removed thing.
 - Work deferred, discovered mid-session, or beyond this session's scope (e.g. a plan's large steps) -> `backlog`.
 - Backlog task named -> `backlog`.
 - Cloud idle timer: hook reminder `Idle handoff`, or a message starting `[idle-handoff]` -> run its steps as the turn's last tool calls. Arm or delete the idle timer only through them.
@@ -51,17 +55,20 @@
 - About to commit, or to write a commit message -> `git-workflow-and-versioning`.
 - Work ready to commit or push -> do it without asking.
 - About to force-push a trunk -> don't.
+- Step that pushes a git tag, in a cloud session -> a CI job that tags on merge; no such job -> an owner step with its exact command.
 - PR title or body edit -> apply directly.
 - PR title reads as a placeholder or no longer matches the diff -> rename it.
-- Editing a repository's files its `CONTRIBUTING.md` governs (here: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`, `PROVENANCE.md`, a skill) -> read that `CONTRIBUTING.md` first, also when a handoff lists the edits.
+- Editing a repository's files its `CONTRIBUTING.md` governs (here: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`, `PROVENANCE.md`, `skills.txt`, a skill) -> read that `CONTRIBUTING.md` first, also when a handoff lists the edits.
 
 ## Agents
-- Raw output (test runs, logs, doc fetches) would flood this context and only the conclusion matters -> delegate.
+- Delegation below is the owner's standing ask: spawn without asking.
+- Command reads another repository's history, or its files the task did not name -> delegate it.
+- Command output has no bound (`git log` without `-n`, a log or data file, a test run, a paginated API) -> delegate it; the answer needs the raw lines -> cap it (`-n`, `--stat`, `grep`, `tail`) and read only those.
 - Model for a delegated task: no design decision -> `haiku`; wrong answer cheap to catch -> `sonnet`; large refactor, novel design, or costly error -> `opus`. Prices and limits -> `claude-api`, never memory.
 - Heavy skill (`write-skill` and similar) -> subagent. Its process spawns agents and nesting is off (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1` in env or settings) -> main context instead.
-- Work needs context this session holds -> don't delegate it.
+- Task needs what this session learned -> fork it (`subagent_type: "fork"`) or keep it here.
+- Task must not inherit this session's view (independent review, self-contained task) -> fresh agent, its prompt carrying the context it needs.
 - Another model needed mid-task -> subagent. Never recommend switching the session's model or effort mid-session.
-- Delegating with `isolation: worktree` -> tell the agent to compare `git log -1` with the intended base before reading anything, and reposition if it drifted. Verify its diff with `git show <ref>:file | diff - file`.
 
 ## Retrospective
 - A user correction, a rule or skill that failed to fire or to cover the case, a tool block that forced another approach, or a new user preference -> append one row to `RETROSPECTIVE.md` with `>>`, without reading the ledger:

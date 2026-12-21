@@ -37,7 +37,7 @@ run "non-push command" 0 "echo git push"
 
 # --- uploaded skills/ skill: version, tree, re-send (checks 3, 4)
 case_on version
-row_tree() { git rev-parse --short=10 HEAD:skills/write-french; }
+row_tree() { git ls-tree HEAD:skills/write-french | grep -vE $'\t(evals|evidence\\.md)$' | git mktree | cut -c1-10; }
 echo x >>skills/write-french/SKILL.md && commit edit
 run "edit without bump" 2
 sed -i 's/^version: .*/version: 9.9.9/' skills/write-french/SKILL.md && commit bump
@@ -48,6 +48,9 @@ git update-ref refs/remotes/origin/version HEAD
 echo y >>skills/write-french/SKILL.md && commit edit2
 sed -i "s/| 9.9.9 | \`[0-9a-f]*\`/| 9.9.9 | \`$(row_tree)\`/" SKILLS.md && commit row2
 run "re-sent zip, same version" 2
+case_on unshipped
+echo z >>skills/write-french/evidence.md && mkdir -p skills/write-french/evals && echo '{}' >skills/write-french/evals/x.json && commit unshipped
+run "evals/ and evidence.md only, no bump (allowed)" 0
 
 # --- rows (checks 0, 1)
 case_on drop
@@ -79,7 +82,7 @@ case_on web-no
 sed -i 's/^| verify-sources | native | yes |/| verify-sources | native | no |/' SKILLS.md && commit web-no
 run "cited skill set Web no" 2
 case_on web-typo
-sed -i 's/^| teach | \(.*\) | yes |/| teach | \1 | Yes |/' SKILLS.md && commit web-typo
+sed -i 's/^| guide-purchase | \(.*\) | yes |/| guide-purchase | \1 | Yes |/' SKILLS.md && commit web-typo
 run "Web typo on uncited upload" 2
 case_on uncite
 sed -i 's/`write-french`/write-french/g' CLAUDE.web.md && commit uncite
