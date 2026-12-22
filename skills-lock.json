@@ -1,0 +1,157 @@
+{
+  "skills": {
+    "backlog": {
+      "commit": "2da389d43f6c45d59c5ed9e8c63a787c9d146911",
+      "computedHash": "db80c64366d16f81d8ccf4fe144505a6ff83aa2095334136bbcfc6286b9ace3c",
+      "ref": "backlog--v0.6.0",
+      "skillPath": "plugins/backlog/skills/backlog/SKILL.md",
+      "source": "NormandErwan/claude-casebook",
+      "sourceType": "github"
+    },
+    "code-review-and-quality": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "ccb3124b9ab127198bc486f9eee698633dd5edd3e0e02237f64c69e1766c173b",
+      "ref": "0.6.20",
+      "skillPath": "skills/code-review-and-quality/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "code-simplification": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "48e59225ea45232623e47d35d4ac6028fb2f37a9fbbc0563313d67bab448f664",
+      "ref": "0.6.20",
+      "skillPath": "skills/code-simplification/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "debugging-and-error-recovery": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "d01444d8e77e23ad4b9a390d77f24c039f5441e1f3d18baedbda8fce54994269",
+      "ref": "0.6.20",
+      "skillPath": "skills/debugging-and-error-recovery/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "documentation-and-adrs": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "893023c3ae9f2092950fdf39344a43bfb245f86018af312c86b0db0d8878762d",
+      "ref": "0.6.20",
+      "skillPath": "skills/documentation-and-adrs/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "doubt-driven-development": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "3369c97f3c95f4bec25a956d54b86b19241e2dcf93b8f1c83bdc5bd2c07351b6",
+      "ref": "0.6.20",
+      "skillPath": "skills/doubt-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "find-cause": {
+      "commit": "450b8fc7b33e6a8a68e9a7851c015da07f1b6f1f",
+      "computedHash": "654d94357e837dc0173e20e4bbfe25958646b3cd73506371dae4fc4af4ca796d",
+      "ref": "450b8fc7b33e6a8a68e9a7851c015da07f1b6f1f",
+      "skillPath": "plugins/find-cause/skills/find-cause/SKILL.md",
+      "source": "NormandErwan/claude-casebook",
+      "sourceType": "github"
+    },
+    "git-workflow-and-versioning": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "a00e8bdb4e12994975be3b36574a079d9ed5dafba96131cc9100526b79b874a5",
+      "ref": "0.6.20",
+      "skillPath": "skills/git-workflow-and-versioning/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "idea-refine": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "f93acea3b4a197e2fda976bc9b7aa1aafedfd819fe190c7b33e70eaf745820fb",
+      "ref": "0.6.20",
+      "skillPath": "skills/idea-refine/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "incremental-implementation": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "0d61dbaaa3a1222ea1cd7b497f65694c793b256b7f82d227b856cde25057ebfa",
+      "ref": "0.6.20",
+      "skillPath": "skills/incremental-implementation/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "interview-me": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "68615337944c1d56cd9db6b934e247ff1d67600dd9db3d41cc9bf7236b9d986c",
+      "ref": "0.6.20",
+      "skillPath": "skills/interview-me/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "planning-and-task-breakdown": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "fcce61a29cf1364e78761639c0eaddd97c033e64531749f62b000c9d0a257f21",
+      "ref": "0.6.20",
+      "skillPath": "skills/planning-and-task-breakdown/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "prevent-drift": {
+      "commit": "450b8fc7b33e6a8a68e9a7851c015da07f1b6f1f",
+      "computedHash": "2ba131f7b6f08c76509d8ba0815305e80d55d5dba69cdb1f2c20da6a1c372a7a",
+      "ref": "450b8fc7b33e6a8a68e9a7851c015da07f1b6f1f",
+      "skillPath": "plugins/prevent-drift/skills/prevent-drift/SKILL.md",
+      "source": "NormandErwan/claude-casebook",
+      "sourceType": "github"
+    },
+    "security-and-hardening": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "30f4b2984e65686deceaad03db83eb928a2b1ba254609d3a89832bdddf8f4b7c",
+      "ref": "0.6.20",
+      "skillPath": "skills/security-and-hardening/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "source-driven-development": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "7ea94f5b906ddc3d02ee198fe73aa255b1b15cc2c5af3cc85147d4f2e86a0781",
+      "ref": "0.6.20",
+      "skillPath": "skills/source-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "spec-driven-development": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "e560111a2823150a1be6d5a264cd3449dbdb9c67de011eea29204b4dee438e58",
+      "ref": "0.6.20",
+      "skillPath": "skills/spec-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+      "computedHash": "521e792df0e2def3e38141e5336fe642e1f3bda1991a4b8e7b7be131d9e4a113",
+      "ref": "0.6.20",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "write-prompt": {
+      "commit": "d558e19a88278feb787c64c93f72be24ab73280b",
+      "computedHash": "651d0b479be9532f56a43669c02bc62efc8841c14d2882f385d7bcc261c90cb7",
+      "ref": "write-prompt--v2.2.0",
+      "skillPath": "plugins/write-prompt/skills/write-prompt/SKILL.md",
+      "source": "NormandErwan/claude-casebook",
+      "sourceType": "github"
+    },
+    "write-skill": {
+      "commit": "450b8fc7b33e6a8a68e9a7851c015da07f1b6f1f",
+      "computedHash": "5d94f008fee07d507fbfeb0e2ce7ef86b823a1b0110e9b21e2fde8dd72cb84e3",
+      "ref": "450b8fc7b33e6a8a68e9a7851c015da07f1b6f1f",
+      "skillPath": "plugins/write-skill/skills/write-skill/SKILL.md",
+      "source": "NormandErwan/claude-casebook",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -2,11 +2,12 @@
 - **Objective:** 1-ship-skills
 - **Goal:** a repository that installs this repo's skills gets each skill at its released version, can leave out the core skills it never uses, and is told which template settings it lacks.
 - **Done when:**
-  - [ ] the installer installs a casebook skill at its latest released tag, never a registry's older copy
-  - [ ] a consumer's `skills.txt` can leave out core skills
+  - [x] the installer installs a casebook skill at a released tag, never a registry's older copy
+  - [ ] a consumer can leave out core skills
   - [ ] the SessionStart hook prints the template settings a consumer lacks
+  - [x] a third-party skill installs at a commit the owner merged after review
 - **Tasks:**
-  - [ ] install-pinned-release
+  - [x] install-pinned-release
   - [ ] consumer-core-exclusion
   - [ ] settings-drift-report
 - **Decisions:** from plan `repo-tooling`, dissolved on 2026-12-21 (owner): its tasks went to the plan of the objective they serve.

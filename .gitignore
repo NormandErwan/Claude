@@ -11,7 +11,7 @@
 !templates/**
 !docs/
 !docs/**
-!skills.txt
+!skills-lock.json
 !/backlog/
 !/backlog/**
 # This repo's own hook (dogfooding). Re-ignore .md files

@@ -32,7 +32,7 @@ A plugin's `version` in `plugin.json` matches its `SKILL.md` (CI checks).
 
 Consumer repos pull this repo's `CLAUDE.md` and `skills/` fresh at every
 session start via a `SessionStart` hook - no subtree, no submodule, no
-manual sync. The same hook installs the skills in `skills.txt` (among them a core of
+manual sync. The same hook installs the skills in `skills-lock.json` (among them a core of
 [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills)) before
 the first turn: a skill installed mid-session is never invocable, because the
 roster froze at session start.
@@ -85,7 +85,7 @@ In the consumer repo:
 2. Copy `templates/hooks/session-start.sh` to `.claude/hooks/session-start.sh`
    (keep it executable) - clones this repo fresh each session, refreshes the
    generated files, then runs `templates/hooks/install-skills.sh` from
-   that fresh clone, which installs the skills in `skills.txt`. Only the thin bootstrap is copied, so the installer
+   that fresh clone, which installs the skills in `skills-lock.json`. Only the thin bootstrap is copied, so the installer
    updates itself afterwards without consumers re-copying anything. A repo set
    up before it existed needs this one re-copy to get the skills at all.
    The idle handoff is optional: see [Idle handoff](#idle-handoff). Without it, delete the
@@ -121,24 +121,16 @@ In the consumer repo:
    and user-facing facts the README states: name the README section instead of copying it.
    Example: [Blogpaper's `CLAUDE.md`](https://github.com/NormandErwan/blogpaper/blob/main/CLAUDE.md).
 
-5. List the skills the project's type needs in a root `skills.txt` in the consumer repo, same format
-   as this repo's (`<repo> <skill>...`, or `<repo> *` for every skill under its `skills/`; one upstream repo per line), gated on the consumer
-   project's own stack. The hook installs them with this repo's, before the Skill roster
-   freezes. They used to auto-trigger from this repo's `CLAUDE.md`, but most consumer projects
-   never need any given one, so keeping them in the always-loaded file cost every session
-   regardless of relevance (see `PROVENANCE.md`'s 2026-09-08 rows). Start the file with a
-   comment saying the hook also installs this repo's own `skills.txt`, linked, so readers list
-   only what the consumer adds:
-   ```
-   # Installed every session by the SessionStart hook: <upstream repo> <skill>...
-   # The hook also installs every skill listed in NormandErwan/Claude's own skills.txt:
-   # https://github.com/NormandErwan/Claude/blob/main/skills.txt - list here only what this repo adds.
-   ```
+5. Optional: add the skills the project's type needs, in a root `skills-lock.json` in the consumer
+   repo. The hook installs them with this repo's, before the Skill roster freezes. Write the file
+   with the commands of [`SKILLS.md`, `Locked skills`](SKILLS.md#locked-skills), review included,
+   and commit it. It holds only what the consumer adds: this repo's `skills-lock.json` already
+   gives every consumer the core. A skill in both files -> the consumer's version wins. Updates of a
+   consumer's own file are not checked at session start.
 
-   This repo's `skills.txt` holds only the core every consumer needs. Pick the rest from this
-   table:
+   Pick from this table:
 
-   | Need | `skills.txt` line |
+   | Need | Repository and skills |
    |---|---|
    | Web UI, accessibility | `addyosmani/agent-skills frontend-ui-engineering accessibility-engineering browser-testing-with-devtools` (the last one needs the chrome-devtools MCP server) |
    | Speed, Core Web Vitals | `addyosmani/agent-skills performance-optimization` |
@@ -148,7 +140,7 @@ In the consumer repo:
    | A written quality bar (`CONSTRAINTS.md`) | `addyosmani/agent-skills constraint-driven-development` |
    | Claude Code hooks | `NormandErwan/claude-casebook write-hook` |
    | Research notes in the repo, plan grilling | `mattpocock/skills research grilling` |
-   | .NET/C#/Blazor work | `aaronontheweb/dotnet-skills <skill>...` - name the skills you need (e.g. `modern-csharp-coding-standards efcore-patterns`; the name is the one in its `SKILL.md`, not its folder), a line with no skill name is skipped |
+   | .NET/C#/Blazor work | `aaronontheweb/dotnet-skills <skill>...` - name the skills you need (e.g. `modern-csharp-coding-standards efcore-patterns`; the name is the one in its `SKILL.md`, not its folder) |
    | Web/frontend design work | `anthropics/skills frontend-design`, `arvindrk/extract-design-system extract-design-system` and `vercel-labs/agent-skills web-design-guidelines` |
    | Test design with 3+ combinable parameters | `omkamal/pypict-claude-skill pict-test-designer` |
    | Parallel/sub-agent orchestration | `obra/superpowers dispatching-parallel-agents subagent-driven-development` |

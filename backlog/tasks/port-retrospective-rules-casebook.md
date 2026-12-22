@@ -6,5 +6,5 @@
 - **Next:** attach casebook with push access, list what `CONTRIBUTING.md` `RETROSPECTIVE.md` and the `CLAUDE.md` row format hold that `log-rule-incident` lacks, and propose to the owner: port each to the skill or keep it here; keep root ledger paths (a skill setting) or move the ledgers.
 - **Done when:**
   - [ ] the owner's choices are applied in a casebook PR, `log-rule-incident` version bumped and its evals scored
-  - [ ] `log-rule-incident` is in this repo's `skills.txt` and `SKILLS.md`
+  - [ ] `log-rule-incident` is in this repo's `skills-lock.json`
 - **Out of scope:** changing `CLAUDE.md` (task `adopt-log-rule-incident`).

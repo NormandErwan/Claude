@@ -11,12 +11,12 @@
 #
 # Checks, numbered as in the code below:
 #   0. table header is the one both parsers expect
-#   1. one row per skills/ skill and skills.txt skill, no extra row
+#   1. one row per skills/ skill, no row for a skill neither there nor in skills-lock.json
 #   2. Web is yes or no; a skill CLAUDE.web.md cites is yes
 #   3. uploaded skills/ skill: row version + tree match HEAD (tree without
 #      evals/ and evidence.md: they are not shipped, so they need no bump)
 #   4. uploaded skills/ skill: re-sent zip (tree moved since last push) has a new version
-#   5. uploaded skills.txt skill: row has `repo@path` + upstream pin
+#   5. uploaded locked skill: row has `repo@path` + upstream pin
 #   6. no SKILL.md under skills/ ignored by .gitignore (would never be committed)
 #   7. no merge conflict markers in any committed file
 # Not checked: upstream moves (needs network) - templates/hooks/check-skill-forks.sh
@@ -66,11 +66,7 @@ rows() {
 table=$(git show "HEAD:$manifest" 2>/dev/null)
 current=$(rows <<<"$table")
 cited=$(git show HEAD:CLAUDE.web.md | grep -o '`[a-z][a-z-]*`' | tr -d '`' | sort -u)
-# skills.txt line: <upstream repo> <skill>... | <upstream repo> *
-manifest_lines=$(git show HEAD:skills.txt 2>/dev/null | grep -v '^#')
-listed=$(grep -v ' \*$' <<<"$manifest_lines" | cut -s -d' ' -f2- | tr ' ' '\n')
-# `*` repos: skill names need the network, so any row sourced from them counts.
-wild=$(grep ' \*$' <<<"$manifest_lines" | cut -d' ' -f1)
+locked=$(git show HEAD:skills-lock.json 2>/dev/null | jq -r '.skills | keys[]' | tr -d '\r')
 # skills/ entries holding a SKILL.md
 dirs=$(git ls-tree --name-only HEAD skills/ | while read -r d; do
   git cat-file -e "HEAD:$d/SKILL.md" 2>/dev/null && echo "${d#skills/}"; done)
@@ -91,14 +87,12 @@ if ! grep -qxF "$header" <<<"$table"; then
 fi
 
 # 1. one row per skill, none extra
-for name in $dirs $listed; do
+for name in $dirs; do
   grep -q "^$name|" <<<"$current" || errors+=("$name: no row - add it, decide Web")
 done
-while IFS='|' read -r name source _; do
-  [[ -z "$name" ]] && continue
-  for w in $wild; do [[ "$source" == "skills.txt\`$w"[\`@]* ]] && continue 2; done
-  in_list "$name" "$dirs
-$listed" || errors+=("$name: row for a skill neither in skills/ nor in skills.txt")
+while IFS='|' read -r name _; do
+  [[ -z "$name" ]] || in_list "$name" "$dirs
+$locked" || errors+=("$name: row for a skill neither in skills/ nor in skills-lock.json")
 done <<<"$current"
 
 # 2. Web value, then cited => uploaded
@@ -107,7 +101,7 @@ while IFS='|' read -r name _ web _; do
 done <<<"$current"
 for name in $cited; do
   in_list "$name" "$dirs
-$listed" || continue
+$locked" || continue
   grep -q "^$name|[^|]*|yes|" <<<"$current" || errors+=("$name: cited in CLAUDE.web.md, Web not yes")
 done
 
@@ -128,9 +122,9 @@ previous=$(git show "$base:$manifest" 2>/dev/null | rows)
 while IFS='|' read -r name source web version tree upstream; do
   [[ "$web" == yes ]] || continue
   if ! in_list "$name" "$dirs"; then
-    # 5. skills.txt skill: zipped from upstream, check-skill-forks.sh needs repo@path + pin
+    # 5. locked skill: zipped from upstream, check-skill-forks.sh needs repo@path + pin
     [[ "$source" == *@* && "$upstream" =~ ^[0-9a-f]+$ ]] ||
-      errors+=("$name: uploaded skills.txt skill needs \`repo@path\` in Source and an Upstream commit")
+      errors+=("$name: uploaded locked skill needs \`repo@path\` in Source and an Upstream commit")
     continue
   fi
   # 3. row matches the skill as committed

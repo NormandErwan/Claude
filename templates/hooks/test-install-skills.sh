@@ -1,6 +1,6 @@
 #!/bin/bash
-# Offline tests for install-skills.sh pruning. Network calls stubbed: fake npx
-# and git fail, skills.sh API points at a closed port.
+# Offline tests for install-skills.sh. A fake npx stands in for the skills CLI:
+# it restores each entry of the lock in its cwd, and fails on those named bad*.
 set -uo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)/install-skills.sh"
@@ -8,79 +8,72 @@ pass=0 fail=0
 check() { # <name> <condition...>
   local name=$1
   shift
-  if "$@"; then
-    echo "ok   $name"
-    pass=$((pass + 1))
-  else
-    echo "FAIL $name"
-    fail=$((fail + 1))
-  fi
+  if "$@"; then echo "ok   $name"; pass=$((pass + 1)); else echo "FAIL $name"; fail=$((fail + 1)); fi
 }
 
 T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
-mkdir -p "$T/repo/templates/hooks" "$T/repo/skills/myfork" "$T/bin" "$T/claude/skills"
+mkdir -p "$T/repo/templates/hooks" "$T/repo/skills/fork" "$T/bin" "$T/proj"
 cp "$SRC" "$T/repo/templates/hooks/"
-echo "---" >"$T/repo/skills/myfork/SKILL.md"
-printf '#!/bin/sh\nexit 1\n' >"$T/bin/npx"
-# git: network URLs fail, local ones reach real git (`*` listing below).
-printf '#!/bin/sh\ncase "$*" in *://github.com*) exit 1 ;; esac\nexec %s "$@"\n' "$(command -v git)" >"$T/bin/git"
-chmod +x "$T/bin/npx" "$T/bin/git"
-echo "example/repo listed" >"$T/repo/skills.txt"
-# State left by a previous session.
-for s in dropped listed myfork; do
-  mkdir -p "$T/claude/skills/$s" && echo "---" >"$T/claude/skills/$s/SKILL.md"
+echo native >"$T/repo/skills/fork/SKILL.md"
+cat >"$T/bin/npx" <<'SH'
+#!/bin/bash
+echo "$*" >"$NPX_ARGS"
+names=$(jq -er '.skills | to_entries[] | "\(.key) \(.value.commit)"' skills-lock.json) || { echo "Error: invalid lock"; exit 1; }
+rc=0
+while read -r name commit; do
+  case "$name" in bad*) printf '\033[31mx  Failed to restore %s: hash differs\033[0m\n' "$name"; rc=1; continue ;; esac
+  mkdir -p ".claude/skills/$name" && echo "$commit" >".claude/skills/$name/SKILL.md"
+done <<<"$names"
+exit $rc
+SH
+chmod +x "$T/bin/npx"
+
+lock() { # <dir> <name>=<commit>...
+  local dir=$1
+  shift
+  printf '%s\n' "$@" | jq -Rn '{version: 2, skills: ([inputs | split("=") | {(.[0]): {commit: .[1]}}] | add)}' >"$dir/skills-lock.json"
+}
+run() { # [consumer dir]
+  PATH="$T/bin:$PATH" NPX_ARGS="$T/args" CLAUDE_PROJECT_DIR="${1:-}" \
+    bash "$T/repo/templates/hooks/install-skills.sh" "$T/claude" >"$T/out" 2>&1
+}
+has() { [ "$(cat "$T/claude/skills/$1/SKILL.md" 2>/dev/null)" = "$2" ]; }
+
+lock "$T/repo" core=c1 fork=c1
+run
+check "locked skill installed" has core c1
+check "this repo's fork wins over a locked skill" has fork native
+check "count reported, a shared name counted once" grep -q "^Skills: 2 installed" "$T/out"
+check "CLI at an exact version, lock never rewritten" \
+  grep -qE '^-y skills@[0-9]+\.[0-9]+\.[0-9]+ install .*--frozen-lockfile' "$T/args"
+
+lock "$T/proj" extra=p1 core=p1
+run "$T/proj"
+check "consumer's lock adds a skill" has extra p1
+check "consumer's lock wins over the core" has core p1
+run "$T/repo"
+check "skill no longer locked is removed" test ! -e "$T/claude/skills/extra"
+
+# A failure keeps the copies of the last session.
+touch "$T/claude/skills/core/removed-upstream"
+mkdir -p "$T/claude/skills/bad" "$T/outside" && echo old >"$T/claude/skills/bad/SKILL.md"
+ln -s "$T/outside" "$T/claude/skills/good"
+lock "$T/repo" core=c2 bad=c2 good=c2
+run
+check "partial failure: the others are updated" has core c2
+check "partial failure: failed skill keeps its last copy" has bad old
+check "partial failure: cause reported, without escapes" grep -q "^x  Failed to restore bad: hash differs" "$T/out"
+check "partial failure: agent told to read the locked commit" grep -q "check out its commit in skills-lock.json" "$T/out"
+check "file removed upstream is removed" test ! -e "$T/claude/skills/core/removed-upstream"
+check "symlinked skill replaced, its target untouched" test ! -e "$T/outside/SKILL.md" -a ! -L "$T/claude/skills/good"
+
+for state in invalid missing; do
+  if [ $state = invalid ]; then echo '{' >"$T/repo/skills-lock.json"; else rm "$T/repo/skills-lock.json"; fi
+  run
+  check "$state lock: reported" grep -q "failed to install" "$T/out"
+  check "$state lock: last copies kept" has core c2
 done
-touch "$T/claude/skills/stray-file"
-# Dropped skill linked to a dir outside target: unlink only, never empty it.
-mkdir -p "$T/outside/linked" && echo "---" >"$T/outside/linked/SKILL.md"
-ln -s "$T/outside/linked" "$T/claude/skills/linked"
-
-PATH="$T/bin:$PATH" SKILLS_DOWNLOAD_URL=http://127.0.0.1:9 CLAUDE_PROJECT_DIR= \
-  bash "$T/repo/templates/hooks/install-skills.sh" "$T/claude" >"$T/out" 2>&1
-
-check "skill dropped from skills.txt is removed" test ! -e "$T/claude/skills/dropped"
-check "listed skill that failed to install keeps last session's copy" test -f "$T/claude/skills/listed/SKILL.md"
-check "local fork is kept" test -f "$T/claude/skills/myfork/SKILL.md"
-check "non-directory entry left alone" test -e "$T/claude/skills/stray-file"
-check "dropped symlinked skill is unlinked" test ! -L "$T/claude/skills/linked"
-check "symlink target outside skills/ is untouched" test -f "$T/outside/linked/SKILL.md"
-check "prune reported in status output" grep -q "removed 2 skill(s) no longer listed: dropped linked" "$T/out"
-
-# `*` line: names come from the repo's skills/ tree.
-U="$T/up/example/whole"
-mkdir -p "$U/skills/alpha" "$U/skills/beta"
-echo "---" >"$U/skills/alpha/SKILL.md"
-echo "---" >"$U/skills/beta/SKILL.md"
-git -C "$U" init -q && git -C "$U" add . &&
-  git -C "$U" -c user.name=t -c user.email=t@t commit -qm init &&
-  git -C "$U" config uploadpack.allowFilter true
-echo "example/whole *" >"$T/repo/skills.txt"
-mkdir -p "$T/claude/skills/stale" && echo "---" >"$T/claude/skills/stale/SKILL.md"
-PATH="$T/bin:$PATH" SKILLS_DOWNLOAD_URL=http://127.0.0.1:9 SKILLS_GIT_BASE="file://$T/up" CLAUDE_PROJECT_DIR= \
-  bash "$T/repo/templates/hooks/install-skills.sh" "$T/claude" >"$T/out2" 2>&1
-check "\`*\` expands to the repo's skills" grep -q "2 of 2 skills failed to install: alpha beta" "$T/out2"
-check "\`*\` listed: unlisted skill pruned" test ! -e "$T/claude/skills/stale"
-
-# `*` repo unreachable: report it, prune nothing.
-mkdir -p "$T/claude/skills/stale" && echo "---" >"$T/claude/skills/stale/SKILL.md"
-echo "example/missing *" >"$T/repo/skills.txt"
-PATH="$T/bin:$PATH" SKILLS_DOWNLOAD_URL=http://127.0.0.1:9 SKILLS_GIT_BASE="file://$T/up" CLAUDE_PROJECT_DIR= \
-  bash "$T/repo/templates/hooks/install-skills.sh" "$T/claude" >"$T/out3" 2>&1
-check "\`*\` unlisted: reported" grep -q "could not list example/missing" "$T/out3"
-check "\`*\` unlisted: nothing pruned" test -f "$T/claude/skills/stale/SKILL.md"
-
-# Both manifests with CRLF (Windows checkout): names lose the \r.
-for s in crlf crlfrepo; do
-  mkdir -p "$T/proj" "$T/claude/skills/$s" && echo "---" >"$T/claude/skills/$s/SKILL.md"
-done
-printf 'example/repo crlfrepo\r\n' >"$T/repo/skills.txt"
-printf '# comment\r\nexample/other crlf\r\n' >"$T/proj/skills.txt"
-PATH="$T/bin:$PATH" SKILLS_DOWNLOAD_URL=http://127.0.0.1:9 CLAUDE_PROJECT_DIR="$T/proj" \
-  bash "$T/repo/templates/hooks/install-skills.sh" "$T/claude" >"$T/out4" 2>&1
-check "CRLF consumer manifest: failed skill keeps last session's copy" test -f "$T/claude/skills/crlf/SKILL.md"
-check "CRLF repo manifest: failed skill keeps last session's copy" test -f "$T/claude/skills/crlfrepo/SKILL.md"
-check "CRLF manifests: names reported without CR" grep -q "failed to install: crlfrepo crlf\. See" "$T/out4"
 
 echo "pass=$pass fail=$fail"
 [ "$fail" -eq 0 ]

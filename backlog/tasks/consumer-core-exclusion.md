@@ -2,10 +2,10 @@
 - **Status:** ready
 - **Cost:** low
 - **Gain:** medium
-- **Context:** owner, 2026-12-06. `templates/hooks/install-skills.sh` installs this repo's `skills.txt` core in every consumer, and a consumer's own `skills.txt` can only add to it. NormandErwan/Intelligence, a French knowledge base with no code, gets the core's coding skills (`test-driven-development`, `security-and-hardening`, `spec-driven-development`...) in its Skill roster every session without using them. The core's own criterion is in `CONTRIBUTING.md` `Skills`.
-- **Next:** list, per consumer, the core skills it never uses, then propose to the owner a syntax for its `skills.txt` (for example a `-<repo> <skill>...` line) before changing the installer.
+- **Context:** owner, 2026-12-06. `templates/hooks/install-skills.sh` installs this repo's `skills-lock.json` core in every consumer, and a consumer's own `skills-lock.json` can only add to it. NormandErwan/Intelligence, a French knowledge base with no code, gets the core's coding skills (`test-driven-development`, `security-and-hardening`, `spec-driven-development`...) in its Skill roster every session without using them. The core's own criterion is in `CONTRIBUTING.md` `Skills`.
+- **Next:** list, per consumer, the core skills it never uses, then propose to the owner how it names them, before changing the installer.
 - **Done when:**
-  - [ ] A consumer's `skills.txt` can name core skills not to install; `templates/hooks/test-install-skills.sh` covers it.
+  - [ ] A consumer can name core skills not to install; `templates/hooks/test-install-skills.sh` covers it.
   - [ ] README step 5 documents the syntax.
-  - [ ] NormandErwan/Intelligence's `skills.txt` uses it, in a PR on that repo.
+  - [ ] NormandErwan/Intelligence uses it, in a PR on that repo.
 - **Out of scope:** which skills belong in the core (`CONTRIBUTING.md` `Skills`).

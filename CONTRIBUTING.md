@@ -1,7 +1,7 @@
 # Contributing
 
 Governs changes to this repo's own files: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`,
-`PROVENANCE.md`, `RETROSPECTIVE.md`, `skills.txt`, and skills. A consumer repo never edits
+`PROVENANCE.md`, `RETROSPECTIVE.md`, `skills-lock.json`, and skills. A consumer repo never edits
 these: its `.claude/CLAUDE.md` is regenerated from this repo's at every session (see
 `README.md`).
 
@@ -12,7 +12,7 @@ Read only the sections your task needs:
 - Editing `CLAUDE.md` or `CLAUDE.web.md` -> `Rule maintenance`, `Testing a rule change`,
   `PROVENANCE.md`, `CLAUDE.web.md`, `Skills`.
 - Editing a skill -> `Skills`, `Rule maintenance`, `Testing a rule change`, `PROVENANCE.md`.
-- Editing `skills.txt` or `SKILLS.md` -> `Skills`.
+- Editing `skills-lock.json` or `SKILLS.md` -> `Skills`.
 - Editing `PROVENANCE.md` -> `PROVENANCE.md`.
 - Processing `RETROSPECTIVE.md` entries -> `RETROSPECTIVE.md`, then the rows above for each file
   the change touches.
@@ -104,12 +104,13 @@ project preferences.
 
 - Where each skill rule lives:
   - Inventory, claude.ai uploads and fork pins -> the `SKILLS.md` header.
+  - Skills installed from other repositories: review, lock, refusal -> `SKILLS.md` `Locked skills`.
   - Writing, editing or testing a skill's wording -> `write-skill`.
   - Skills a consumer repo adds -> `README.md` step 5.
 - Editing `CLAUDE.web.md` or an uploaded skill -> refresh `SKILLS.md` per its header. Its hook
   checks it on push.
-- `skills.txt` holds the core every consumer installs (owner, 2026-12-06, PR#163): the skills
+- `skills-lock.json` holds the core every consumer installs (owner, 2026-12-06, PR#163): the skills
   `CLAUDE.md` and `CONTRIBUTING.md` cite, plus general coding skills. A project-type skill goes
-  in each consumer's own `skills.txt` instead.
+  in each consumer's own `skills-lock.json` instead.
 - This repo is its own consumer: a skill left out of the core is not installed in this repo's
   sessions either. To use one, read it from its repo as `CLAUDE.md` `Bootstrap` 3 does.

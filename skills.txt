@@ -1,8 +1,0 @@
-# Installed every session by templates/hooks/install-skills.sh: <upstream repo> <skill>...
-# A skill carrying `disable-model-invocation: true` is forked into skills/ instead
-# (see CLAUDE.md Bootstrap 2).
-# `*` installs every skill under the repo's skills/ (listed by a tree-only clone).
-# Core shared by every consumer. What belongs here: section Skills of
-# https://github.com/NormandErwan/Claude/blob/main/CONTRIBUTING.md
-addyosmani/agent-skills interview-me code-review-and-quality git-workflow-and-versioning debugging-and-error-recovery test-driven-development incremental-implementation planning-and-task-breakdown source-driven-development documentation-and-adrs security-and-hardening spec-driven-development doubt-driven-development idea-refine code-simplification
-NormandErwan/claude-casebook backlog find-cause prevent-drift write-prompt write-skill

@@ -64,15 +64,9 @@ case_on new-dir
 mkdir -p skills/new-skill && printf -- '---\nname: new-skill\n---\n' >skills/new-skill/SKILL.md
 printf '!skills/new-skill/\n!skills/new-skill/**\n' >>.gitignore && commit new
 run "new skills/ skill without row" 2
-case_on new-npx
-sed -i 's/^NormandErwan\/claude-casebook .*/& pdf/' skills.txt && commit npx-add
-run "new skills.txt skill without row" 2
-case_on rm-npx
-sed -i 's/ prevent-drift//' skills.txt && commit npx-rm
-run "row left for removed skills.txt skill" 2
-case_on rm-wild
-sed -i '/^addyosmani\/agent-skills /d' skills.txt && commit wild-rm
-run "rows left for a removed wildcard repo" 2
+case_on rm-locked
+jq 'del(.skills["find-cause"])' skills-lock.json >x && mv x skills-lock.json && commit locked-rm
+run "row left for a skill removed from the lock" 2
 case_on header
 sed -i 's/| Sent tree |/| Tree |/' SKILLS.md && commit header
 run "table header changed" 2
@@ -90,9 +84,9 @@ run "uploaded skill no longer cited (allowed)" 0
 case_on web-yes-unsent
 sed -i 's/^| write-guide | native | no |/| write-guide | native | yes |/' SKILLS.md && commit web-yes
 run "Web yes, never sent" 2
-case_on npx-no-path
-sed -i 's/^| backlog | skills.txt `NormandErwan\/claude-casebook` | no |/| backlog | skills.txt `NormandErwan\/claude-casebook` | yes |/' SKILLS.md && commit npx-yes
-run "uploaded skills.txt skill without repo@path" 2
+case_on locked-no-path
+sed -i 's/^| find-cause | locked `\([^@]*\)@[^`]*`/| find-cause | locked `\1`/' SKILLS.md && commit no-path
+run "uploaded locked skill without repo@path" 2
 case_on not-uploaded
 echo x >>skills/write-guide/SKILL.md && commit not-uploaded
 run "edit to a Web no skill" 0
