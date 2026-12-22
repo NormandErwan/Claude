@@ -19,6 +19,7 @@
 #   5. uploaded skills.txt skill: row has `repo@path` + upstream pin
 #   6. no SKILL.md under skills/ ignored by .gitignore (would never be committed)
 #   7. no merge conflict markers in any committed file
+#   8. third-party skills.txt skill: locked in skills-lock.json, one full commit per repo
 # Not checked: upstream moves (needs network) - templates/hooks/check-skill-forks.sh
 # reports them at session start.
 #
@@ -118,6 +119,22 @@ for name in $ignored; do errors+=("skills/$name: ignored by git - add its two .g
 # 7. merge conflict markers committed (a merge chained with later edits pushed them once)
 for f in $(git grep -lE '^(<<<<<<<|>>>>>>>)( |$)' HEAD -- . 2>/dev/null | cut -d: -f2-); do
   errors+=("$f: merge conflict markers - resolve the merge, commit, push again")
+done
+
+# 8. third-party skill without a lock entry: the installer would take its latest version
+lock=$(git show HEAD:skills-lock.json 2>/dev/null)
+while read -r repo names; do
+  [[ -z "$repo" || "$repo" == NormandErwan/* ]] && continue
+  locked=$(jq -r --arg r "$repo" '.skills | to_entries[] | select(.value.source == $r) | .key' <<<"$lock" 2>/dev/null)
+  [[ -n "$locked" ]] || { errors+=("$repo: in skills.txt, not in skills-lock.json - lock it"); continue; }
+  [[ "$names" == '*' ]] && continue
+  for name in $names; do
+    in_list "$name" "$locked" || errors+=("$name: in skills.txt, not in skills-lock.json - lock it")
+  done
+done <<<"$(tr -d '\r' <<<"$manifest_lines")"
+for repo in $(jq -r '[.skills[] | {source, commit}] | unique | group_by(.source)[]
+    | select(length > 1 or (.[0].commit // "" | test("^[0-9a-f]{40}$") | not)) | .[0].source' <<<"$lock" 2>/dev/null); do
+  errors+=("$repo: skills-lock.json needs one 40-character commit for all its skills")
 done
 
 # baseline for check 4: last pushed state of this branch, else main

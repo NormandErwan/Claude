@@ -8,10 +8,14 @@
 # pin, so a move means re-zip. .claude/hooks/check-skills.sh makes sure every
 # uploaded skills.txt row carries `repo@path` and a pin.
 #
-# $1 - repo root holding SKILLS.md
+# Pinned repos (skills-lock.json): the latest release tag vs the locked commit. A
+# release is reported when it changes a locked skill, unless SKILLS.md `Refused
+# releases` names it.
 #
-# Prints one line per row that moved or could not be checked, or one line if
-# all are current. No `set -e`: a blocked clone must not abort startup.
+# $1 - repo root holding SKILLS.md and skills-lock.json
+#
+# Prints, for forks then for pinned repos, one line per entry that moved or could
+# not be checked, or one line if all are current. No `set -e`: a blocked clone must not abort startup.
 set -uo pipefail
 
 ROOT="${1:?usage: check-skill-forks.sh <repo-root>}"
@@ -25,11 +29,23 @@ awk -F'|' '$3 ~ /fork of `/ || ($3 ~ /skills\.txt `[^`]*@/ && $4 ~ /yes/) {
     gsub(/ /, "", $2); split($3, src, "`"); split(src[2], rp, "@"); gsub(/[ `]/, "", $7)
     print $2, rp[1], rp[2], $7 }' "$ROOT/SKILLS.md" >"$WORK/forks"
 
+# Out: repo commit version path,path... (tab-separated; commits that differ are
+# joined, and reported below as not found)
+lock_error=
+if [ -f "$ROOT/skills-lock.json" ]; then
+  jq -r '.skills | to_entries | group_by(.value.source)[] | [.[0].value.source,
+    (map(.value.commit) | unique | join(",")), (.[0].value.ref // "no version"),
+    (map(.value.skillPath | rtrimstr("/SKILL.md")) | join(","))] | @tsv' \
+    "$ROOT/skills-lock.json" >"$WORK/pins" 2>/dev/null || lock_error=1
+fi
+touch "$WORK/pins"
+
 CAP=()
 command -v timeout >/dev/null 2>&1 && CAP=(timeout 20)
 # Commits and trees only: enough for `git log -- path`, a fraction of a full clone.
-for repo in $(cut -d' ' -f2 "$WORK/forks" | sort -u); do
-  ${CAP[@]+"${CAP[@]}"} git clone -q --bare --filter=blob:none "https://github.com/$repo.git" "$WORK/${repo//\//_}" 2>/dev/null &
+# SKILLS_GIT_BASE overrides the host (tests).
+for repo in $({ cut -d' ' -f2 "$WORK/forks"; cut -f1 "$WORK/pins"; } | sort -u); do
+  ${CAP[@]+"${CAP[@]}"} git clone -q --bare --filter=blob:none "${SKILLS_GIT_BASE:-https://github.com}/$repo.git" "$WORK/${repo//\//_}" 2>/dev/null &
 done
 wait
 
@@ -61,3 +77,50 @@ else
   echo "Skill forks: ${#report[@]} of $total need attention."
   printf '%s\n' "${report[@]}"
 fi
+
+current=()
+report=()
+[ -z "$lock_error" ] || report+=("skills-lock.json unreadable, pinned repos not checked.")
+while IFS=$'\t' read -r repo pin version paths; do
+  dir="$WORK/${repo//\//_}"
+  if ! git -C "$dir" rev-parse -q --verify HEAD >/dev/null 2>&1; then
+    report+=("$repo: clone failed, not checked.")
+    continue
+  fi
+  if ! git -C "$dir" cat-file -e "$pin^{commit}" 2>/dev/null; then
+    report+=("$repo: locked commit $pin not found.")
+    continue
+  fi
+  latest=$(git -C "$dir" tag --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+$')
+  if [ -z "$latest" ]; then
+    report+=("$repo: no release tag, not checked.")
+    continue
+  fi
+  changed=
+  if ! git -C "$dir" merge-base --is-ancestor "$latest" "$pin" &&
+    ! grep -qF "| \`$repo\` | $latest |" "$ROOT/SKILLS.md"; then
+    IFS=, read -ra dirs <<<"$paths"
+    # --no-renames: rename detection would download blobs.
+    if ! files=$(git -C "$dir" diff --name-only --no-renames "$pin" "$latest" -- "${dirs[@]}" 2>/dev/null); then
+      report+=("$repo: diff $version..$latest failed, not checked.")
+      continue
+    fi
+    for d in "${dirs[@]}"; do
+      grep -qF "$d/" <<<"$files" && changed+=" ${d##*/}"
+    done
+  fi
+  if [ -z "$changed" ]; then
+    current+=("$repo $version")
+    continue
+  fi
+  branch="chore/update-${repo##*/}-$latest"
+  line="$repo $latest (pinned: $version) changes:$changed."
+  if ${CAP[@]+"${CAP[@]}"} git -C "$ROOT" ls-remote --exit-code --heads origin "refs/heads/$branch" >/dev/null 2>&1; then
+    report+=("$line Its review is already on branch $branch: remind the owner to merge or refuse its PR, do not review it again.")
+  else
+    report+=("$line Sessions keep $version until the owner merges an update: review it now, per SKILLS.md \`Pinned releases\`.")
+  fi
+done <"$WORK/pins"
+
+[ ${#current[@]} -eq 0 ] || printf 'Pinned skills: %s, no newer release to review.\n' "${current[@]}"
+[ ${#report[@]} -eq 0 ] || printf 'Pinned skills: %s\n' "${report[@]}"

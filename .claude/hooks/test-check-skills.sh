@@ -115,6 +115,21 @@ printf 'see `<<<<<<<` in a sentence\n' >>README.md && commit quoted
 run "marker quoted mid-line (allowed)" 0
 
 # --- scope
+# --- third-party skills locked (check 8)
+case_on unlocked-skill
+sed -i 's/^addyosmani\/agent-skills .*/& pdf/' skills.txt
+sed -i 's/^| backlog |.*/&\n| pdf | skills.txt `addyosmani\/agent-skills` | no | - | - | - |/' SKILLS.md && commit unlocked
+run "third-party skill not in skills-lock.json" 2
+case_on unlocked-repo
+echo "example/pack *" >>skills.txt && commit unlocked-repo
+run "third-party repo not in skills-lock.json" 2
+case_on short-commit
+sed -i 's/"commit": "\(.\{10\}\)[0-9a-f]*"/"commit": "\1"/' skills-lock.json && commit short
+run "short commit in skills-lock.json" 2
+case_on mixed-commits
+sed -i '0,/"commit": "[0-9a-f]*"/s//"commit": "0123456789012345678901234567890123456789"/' skills-lock.json && commit mixed
+run "two commits for one repo in skills-lock.json" 2
+
 case_on other-repo
 sed -i '/^| guide-purchase/d' SKILLS.md && commit drop
 git init -q "$T/other"
