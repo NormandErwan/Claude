@@ -12,7 +12,7 @@ Read only the sections your task needs:
 - Editing `CLAUDE.md` or `CLAUDE.web.md` -> `Rule maintenance`, `Testing a rule change`,
   `PROVENANCE.md`, `CLAUDE.web.md`, `Skills`.
 - Editing a skill -> `Skills`, `Rule maintenance`, `Testing a rule change`, `PROVENANCE.md`.
-- Editing `skills.txt` or `SKILLS.md` -> `Skills`.
+- Editing `skills.txt`, `skills-lock.json` or `SKILLS.md` -> `Skills`.
 - Editing `PROVENANCE.md` -> `PROVENANCE.md`.
 - Processing `RETROSPECTIVE.md` entries -> `RETROSPECTIVE.md`, then the rows above for each file
   the change touches.
@@ -104,6 +104,7 @@ project preferences.
 
 - Where each skill rule lives:
   - Inventory, claude.ai uploads and fork pins -> the `SKILLS.md` header.
+  - Third-party releases: review, pin, refusal -> `SKILLS.md` `Pinned releases`.
   - Writing, editing or testing a skill's wording -> `write-skill`.
   - Skills a consumer repo adds -> `README.md` step 5.
 - Editing `CLAUDE.web.md` or an uploaded skill -> refresh `SKILLS.md` per its header. Its hook

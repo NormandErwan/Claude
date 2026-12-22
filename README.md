@@ -135,6 +135,10 @@ In the consumer repo:
    # https://github.com/NormandErwan/Claude/blob/main/skills.txt - list here only what this repo adds.
    ```
 
+   A repository named in this repo's `skills-lock.json` (today `addyosmani/agent-skills`) installs
+   at the release reviewed there, in every consumer. The other third-party repositories of the
+   table below install at their latest version, unreviewed.
+
    This repo's `skills.txt` holds only the core every consumer needs. Pick the rest from this
    table:
 

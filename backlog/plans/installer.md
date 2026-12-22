@@ -5,8 +5,10 @@
   - [ ] the installer installs a casebook skill at its latest released tag, never a registry's older copy
   - [ ] a consumer's `skills.txt` can leave out core skills
   - [ ] the SessionStart hook prints the template settings a consumer lacks
+  - [x] a third-party skill of the core installs at a release the owner merged after review
 - **Tasks:**
   - [ ] install-pinned-release
   - [ ] consumer-core-exclusion
   - [ ] settings-drift-report
+  - [ ] pin-consumer-third-party
 - **Decisions:** from plan `repo-tooling`, dissolved on 2026-12-21 (owner): its tasks went to the plan of the objective they serve.
