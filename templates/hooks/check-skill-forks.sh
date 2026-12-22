@@ -21,7 +21,7 @@ report=()
 # Tracked skills, one per line: name repo path commit ref. CR: jq.exe writes CRLF.
 jq -r '.skills | to_entries[] | "\(.key) \(.value.source) \(.value.skillPath | rtrimstr("/SKILL.md")) \(.value.commit) \(.value.ref)"' \
   "$ROOT/skills-lock.json" 2>/dev/null | tr -d '\r' >"$WORK/tracked"
-[ "${PIPESTATUS[0]}" = 0 ] && [ -s "$WORK/tracked" ] || report+=("skills-lock.json missing or unreadable, its skills not checked.")
+[ -s "$WORK/tracked" ] || report+=("skills-lock.json missing or unreadable, its skills not checked.")
 # Positional columns: | Skill | Source | Web | Sent version | Sent tree | Upstream commit |
 # ($2..$7). Layout guarded by check-skills.sh check 0: change both scripts together.
 awk -F'|' '$3 ~ /`[^`]*@/ {

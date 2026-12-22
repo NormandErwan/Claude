@@ -58,8 +58,8 @@ Add a skill, or update one the session-start check reports (`<repo> <version> is
 2. Copy `skills-lock.json` to an empty directory. Run there, with the `SKILLS_CLI` version set in
    `templates/hooks/install-skills.sh`:
    `npx -y <SKILLS_CLI> add "<owner>/<repo>#<tag>" -s <skill> -s <skill> -a claude-code -y`.
-   No release tag -> the full 40-character commit instead of the tag: a shorter one is ignored
-   without an error, and the latest version is locked.
+   No release tag -> the full 40-character commit instead of the tag. Prefer a tag when there is
+   one: the check recognizes a pending review (step 5) and a refusal (step 7) by their tag only.
 3. Check that each entry's `commit` is the one reviewed, then copy the file back.
 4. New `disable-model-invocation: true` line in a skill -> fork it (`CLAUDE.md` `Bootstrap` 2).
 5. Push on branch `chore/update-<repo>-<version>`: the check looks for that name, so that no other

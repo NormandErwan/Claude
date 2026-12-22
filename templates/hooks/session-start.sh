@@ -9,8 +9,6 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 git clone --depth 1 --quiet "$REPO_URL" "$TMP_DIR"
 
 cp "$TMP_DIR/CLAUDE.md" "$TARGET_DIR/CLAUDE.md.new"
-rm -rf "$TARGET_DIR/skills"
-cp -r "$TMP_DIR/skills" "$TARGET_DIR/skills"
 mv "$TARGET_DIR/CLAUDE.md.new" "$TARGET_DIR/CLAUDE.md"
 
 # Run the installer from the fresh clone, not from a copy in this repo: it stays

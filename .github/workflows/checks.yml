@@ -33,6 +33,7 @@ jobs:
         run: |
           bash templates/hooks/install-skills.sh "$RUNNER_TEMP/claude" | tee install.log
           ! grep -q 'failed to install' install.log
+          for d in "$RUNNER_TEMP"/claude/skills/*; do [ -f "$d/SKILL.md" ] || exit 1; done
       - name: check-skill-forks.sh tests
         run: bash templates/hooks/test-check-skill-forks.sh
       - name: idle-handoff.sh tests

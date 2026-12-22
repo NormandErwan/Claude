@@ -32,12 +32,11 @@ restore() { # <lock file> <staging name>
     ${CAP[@]+"${CAP[@]}"} npx -y "$SKILLS_CLI" install --frozen-lockfile --copy -a claude-code) \
     </dev/null >"$log" 2>&1
   local rc=$?
-  # A lock without skills exits 0.
-  [ $rc = 0 ] && [ -d "$dir/.claude/skills" ] && return
+  [ $rc = 0 ] && return
   failed=1
   echo "$1: some or all skills failed to install (exit $rc)."
   # Strip the spinner's escapes and redraws, keep the lines that name a cause.
-  sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g; s/\r/\n/g' "$log" | grep -aiE 'fail|error|cannot|not ' | cut -c1-500 | head -5
+  tr '\r' '\n' <"$log" | sed $'s/\x1b\\[[0-9;?]*[a-zA-Z]//g' | grep -aiE 'fail|error|cannot|not ' | cut -c1-500 | head -5
 }
 
 restore "$REPO_DIR/skills-lock.json" 1-core
@@ -54,4 +53,4 @@ for skill in "$STAGING"/*/.claude/skills/*/ "$REPO_DIR"/skills/*/; do
   rm -rf "${TARGET:?}/$name" && cp -r "${skill%/}" "$TARGET/$name" && echo "$name"
 done | sort -u >"$STAGING/installed"
 echo "Skills: $(wc -l <"$STAGING/installed" | tr -d ' ') installed."
-[ -z "$failed" ] || echo "To read a skill that failed (CLAUDE.md Bootstrap 3): in the clone, check out its commit in skills-lock.json, never a newer one."
+[ -z "$failed" ] || echo "To read a skill that failed (CLAUDE.md Bootstrap 3): in the clone, check out its commit in skills-lock.json (this project's, else NormandErwan/Claude's), never a newer one."
