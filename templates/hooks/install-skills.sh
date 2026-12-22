@@ -47,12 +47,11 @@ CONSUMER="${CLAUDE_PROJECT_DIR:-$REPO_DIR}/skills-lock.json"
 # After a failure, last session's copies stay: an older skill beats a missing one.
 [ -n "$failed" ] || rm -rf "$TARGET"
 mkdir -p "$TARGET"
-installed=0
 for skill in "$STAGING"/*/.claude/skills/*/ "$REPO_DIR"/skills/*/; do
   [ -d "$skill" ] || continue
   name=$(basename "$skill")
   # Removed first: cp would merge into an old copy, or write through a symlink.
-  rm -rf "${TARGET:?}/$name" && cp -r "${skill%/}" "$TARGET/$name" && installed=$((installed + 1))
-done
-echo "Skills: $installed installed."
+  rm -rf "${TARGET:?}/$name" && cp -r "${skill%/}" "$TARGET/$name" && echo "$name"
+done | sort -u >"$STAGING/installed"
+echo "Skills: $(wc -l <"$STAGING/installed" | tr -d ' ') installed."
 [ -z "$failed" ] || echo "To read a skill that failed (CLAUDE.md Bootstrap 3): in the clone, check out its commit in skills-lock.json, never a newer one."

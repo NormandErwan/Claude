@@ -64,15 +64,9 @@ case_on new-dir
 mkdir -p skills/new-skill && printf -- '---\nname: new-skill\n---\n' >skills/new-skill/SKILL.md
 printf '!skills/new-skill/\n!skills/new-skill/**\n' >>.gitignore && commit new
 run "new skills/ skill without row" 2
-case_on new-npx
-sed -i 's/^NormandErwan\/claude-casebook .*/& pdf/' skills.txt && commit npx-add
-run "new skills.txt skill without row" 2
-case_on rm-npx
-sed -i 's/ prevent-drift//' skills.txt && commit npx-rm
-run "row left for removed skills.txt skill" 2
-case_on rm-wild
-sed -i '/^addyosmani\/agent-skills /d' skills.txt && commit wild-rm
-run "rows left for a removed wildcard repo" 2
+case_on rm-locked
+jq 'del(.skills["find-cause"])' skills-lock.json >x && mv x skills-lock.json && commit locked-rm
+run "row left for a skill removed from the lock" 2
 case_on header
 sed -i 's/| Sent tree |/| Tree |/' SKILLS.md && commit header
 run "table header changed" 2
@@ -90,9 +84,9 @@ run "uploaded skill no longer cited (allowed)" 0
 case_on web-yes-unsent
 sed -i 's/^| write-guide | native | no |/| write-guide | native | yes |/' SKILLS.md && commit web-yes
 run "Web yes, never sent" 2
-case_on npx-no-path
-sed -i 's/^| backlog | skills.txt `NormandErwan\/claude-casebook` | no |/| backlog | skills.txt `NormandErwan\/claude-casebook` | yes |/' SKILLS.md && commit npx-yes
-run "uploaded skills.txt skill without repo@path" 2
+case_on locked-no-path
+sed -i 's/^| find-cause | locked `\([^@]*\)@[^`]*`/| find-cause | locked `\1`/' SKILLS.md && commit no-path
+run "uploaded locked skill without repo@path" 2
 case_on not-uploaded
 echo x >>skills/write-guide/SKILL.md && commit not-uploaded
 run "edit to a Web no skill" 0
@@ -115,21 +109,6 @@ printf 'see `<<<<<<<` in a sentence\n' >>README.md && commit quoted
 run "marker quoted mid-line (allowed)" 0
 
 # --- scope
-# --- third-party skills locked (check 8)
-case_on unlocked-skill
-sed -i 's/^addyosmani\/agent-skills .*/& pdf/' skills.txt
-sed -i 's/^| backlog |.*/&\n| pdf | skills.txt `addyosmani\/agent-skills` | no | - | - | - |/' SKILLS.md && commit unlocked
-run "third-party skill not in skills-lock.json" 2
-case_on unlocked-repo
-echo "example/pack *" >>skills.txt && commit unlocked-repo
-run "third-party repo not in skills-lock.json" 2
-case_on short-commit
-sed -i 's/"commit": "\(.\{10\}\)[0-9a-f]*"/"commit": "\1"/' skills-lock.json && commit short
-run "short commit in skills-lock.json" 2
-case_on mixed-commits
-sed -i '0,/"commit": "[0-9a-f]*"/s//"commit": "0123456789012345678901234567890123456789"/' skills-lock.json && commit mixed
-run "two commits for one repo in skills-lock.json" 2
-
 case_on other-repo
 sed -i '/^| guide-purchase/d' SKILLS.md && commit drop
 git init -q "$T/other"
