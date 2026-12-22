@@ -2,14 +2,14 @@
 
 ## Bootstrap - once per session
 1. `SessionStart` hook:
-   - It syncs `.claude` from this repo and installs the skills in `skills.txt` into the Skill roster; in this repo, it runs the installer directly.
+   - It syncs `.claude` from this repo and installs the skills in `skills-lock.json` into the Skill roster; in this repo, it runs the installer directly.
    - It reports a skill tracked in `SKILLS.md` changed upstream (this repo only) -> update it this session per that file's procedure, without asking.
    - A consumer's root `CLAUDE.md` conflicts with `.claude/CLAUDE.md` -> the root one wins.
    - Session started outside a repository (several attached) -> no hook ran. Say so in the first reply, then from each repository's root run `CLAUDE_PROJECT_DIR=<repo> bash -c '<command>'` for each `SessionStart` command in its `.claude/settings.json`.
-2. A skill in `skills.txt` carries `disable-model-invocation: true` -> fork it into `skills/` without that line: the line hides the skill from the agent, and the user does not trigger skills by hand.
+2. A skill in `skills-lock.json` carries `disable-model-invocation: true` -> fork it into `skills/` without that line: the line hides the skill from the agent, and the user does not trigger skills by hand.
 3. Skill not in the Skill roster:
    - Installed mid-session -> read `.claude/skills/<name>/SKILL.md`.
-   - Hook reported its install failed -> `git clone` the skill's repo, read its `SKILL.md` there.
+   - Hook reported its install failed -> `git clone` the skill's repo, read its `SKILL.md` there at its commit in `skills-lock.json`.
    - Still unreachable -> say so.
 
 ## Behavior
@@ -58,7 +58,7 @@
 - Step that pushes a git tag, in a cloud session -> a CI job that tags on merge; no such job -> an owner step with its exact command.
 - PR title or body edit -> apply directly.
 - PR title reads as a placeholder or no longer matches the diff -> rename it.
-- Editing a repository's files its `CONTRIBUTING.md` governs (here: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`, `PROVENANCE.md`, `skills.txt`, a skill) -> read that `CONTRIBUTING.md` first, also when a handoff lists the edits.
+- Editing a repository's files its `CONTRIBUTING.md` governs (here: `CLAUDE.md`, `CLAUDE.web.md`, `SKILLS.md`, `PROVENANCE.md`, `skills-lock.json`, a skill) -> read that `CONTRIBUTING.md` first, also when a handoff lists the edits.
 
 ## Agents
 - Delegation below is the owner's standing ask: spawn without asking.
