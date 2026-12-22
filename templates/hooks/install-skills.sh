@@ -38,13 +38,13 @@ SKILLS_CLI=skills@1.12.2
 LOCK=$(cd "$REPO_DIR" && pwd)/skills-lock.json
 # "<repo> <commit>" per pinned repo, repo in lowercase.
 PINS=$(node -e 'const { skills } = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
-for (const l of new Set(Object.values(skills).map((e) => e.source.toLowerCase() + " " + e.commit))) console.log(l)' \
+for (const l of new Set(Object.values(skills).map((e) => e.source.toLowerCase() + " " + (e.commit || "(none)")))) console.log(l)' \
   "$LOCK" 2>/dev/null)
-# owner/repo in lowercase from any spelling the CLI takes: URL, git@host:, .git, #ref, @ref.
-slug() { # <repo>
-  tr '[:upper:]' '[:lower:]' <<<"$1" |
-    sed -E 's|^[a-z+]+://[^/]*/||; s|^[^/]*@[^/:]*:||; s|^[a-z]+:||; s|^github\.com/||; s|[#@].*||; s|/+$||' |
-    cut -d/ -f1,2 | sed 's/\.git$//'
+# owner/repo, an optional .git and #ref or @ref. The CLI takes many more spellings
+# (URL, ./, %xx): refused, each could name a pinned repo without matching its pin.
+REPO_FORM='^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+([#@].*)?$'
+slug() { # <repo> - bare owner/repo, in lowercase
+  tr '[:upper:]' '[:lower:]' <<<"$1" | sed -E 's|[#@].*||; s|\.git$||'
 }
 locked_commit() { # <owner/repo>
   awk -v r="$1" '$1 == r { print $2; exit }' <<<"$PINS"
@@ -127,12 +127,18 @@ list_skills() { # <repo>
 
 expected=()
 unlisted=()
+malformed=()
 pinned_names=" "
 i=0
 while read -r repo skills; do
   case "$repo" in '' | '#'*) continue ;; esac
   # No skill names would install the whole repo, over the forks.
   [ -n "$skills" ] || continue
+  if ! [[ "$repo" =~ $REPO_FORM ]]; then
+    malformed+=("$repo")
+    if [ "$skills" = "*" ]; then unlisted+=("$repo"); else for s in $skills; do expected+=("$s"); done; fi
+    continue
+  fi
   if [ "$skills" = "*" ]; then
     skills=$(list_skills "$repo" | tr '\n' ' ')
     [ -n "${skills// /}" ] || { unlisted+=("$repo"); continue; }
@@ -215,6 +221,7 @@ else
   echo "skills.txt: ${#missing[@]} of ${#expected[@]} skills failed to install: ${missing[*]}. See CLAUDE.md Bootstrap 3."
   # Per failed call: exit code + first error-looking line, else its last line.
   for c in "$STAGING"/*.call; do
+    [ -f "$c" ] || continue
     n=${c%.call}
     read -r crepo cskills <"$c"
     for s in $cskills; do
@@ -238,6 +245,7 @@ else
 fi
 [ ${#unlisted[@]} -eq 0 ] || echo "skills.txt: could not list ${unlisted[*]} (\`*\`): last session's copies kept, none pruned. See CLAUDE.md Bootstrap 3."
 for u in ${unlisted[@]+"${unlisted[@]}"}; do pinned "$u" && pin_warning "$u"; done
+[ ${#malformed[@]} -eq 0 ] || printf 'skills.txt: not installed, write it as owner/repo: %s\n' "${malformed[@]}"
 [ ${#clashes[@]} -eq 0 ] || printf 'skills.txt: %s\n' "${clashes[@]}"
 [ ${#pruned[@]} -eq 0 ] || echo "skills.txt: removed ${#pruned[@]} skill(s) no longer listed: ${pruned[*]}."
 [ ${#hidden[@]} -eq 0 ] || echo "skills.txt: hidden by disable-model-invocation: ${hidden[*]} - fork per CLAUDE.md Bootstrap 2."

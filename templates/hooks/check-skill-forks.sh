@@ -32,11 +32,12 @@ awk -F'|' '$3 ~ /fork of `/ || ($3 ~ /skills\.txt `[^`]*@/ && $4 ~ /yes/) {
 # Out: repo commit version path,path... (tab-separated; commits that differ are
 # joined, and reported below as not found)
 # CR stripped: jq.exe writes CRLF.
+lock_error=
 jq -r '.skills | to_entries | group_by(.value.source)[] | [.[0].value.source,
   (map(.value.commit // "" | if . == "" then "(none)" else . end) | unique | join(",")),
   (.[0].value.ref // "no version"),
   (map(.value.skillPath | rtrimstr("/SKILL.md")) | join(","))] | @tsv' \
-  "$ROOT/skills-lock.json" 2>/dev/null | tr -d '\r' >"$WORK/pins"
+  "$ROOT/skills-lock.json" 2>/dev/null | tr -d '\r' >"$WORK/pins" || lock_error=1
 
 CAP=()
 command -v timeout >/dev/null 2>&1 && CAP=(timeout 20)
@@ -78,7 +79,7 @@ fi
 
 current=()
 report=()
-[ -s "$WORK/pins" ] || report+=("skills-lock.json missing or unreadable, pinned repos not checked.")
+[ -z "$lock_error" ] && [ -s "$WORK/pins" ] || report+=("skills-lock.json missing or unreadable, some or all pinned repos not checked.")
 while IFS=$'\t' read -r repo pin version paths; do
   dir="$WORK/${repo//\//_}"
   if ! git -C "$dir" rev-parse -q --verify HEAD >/dev/null 2>&1; then
@@ -90,10 +91,10 @@ while IFS=$'\t' read -r repo pin version paths; do
     continue
   fi
   # Sorted without the v: git would rank every v1.0.0 above 2.0.0.
-  latest=$(git -C "$dir" tag | sed -nE 's/^v?([0-9]+\.[0-9]+\.[0-9]+)$/\1 &/p' |
+  latest=$(git -C "$dir" tag | sed -nE 's/^v?([0-9]+\.[0-9]+)$/\1.0 &/p; s/^v?([0-9]+\.[0-9]+\.[0-9]+)$/\1 &/p' |
     sort -t. -k1,1n -k2,2n -k3,3n | tail -1 | cut -d' ' -f2)
   if [ -z "$latest" ]; then
-    report+=("$repo: no x.y.z release tag, not checked.")
+    report+=("$repo: no x.y or x.y.z release tag, not checked.")
     continue
   fi
   changed=

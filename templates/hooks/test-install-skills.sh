@@ -148,13 +148,22 @@ check "pinned: the other skills of the line still install" test "$(installed one
 check "pinned: failure gives the locked commit to read" grep -q "Example/Pinned is pinned: .* at commit $PIN, never at HEAD" "$T/out8"
 check "unpinned: failure does not mention a pin" sh -c '! grep -q "is pinned" "$1"' - "$T/out4"
 
-for spelling in example/pinned.git example/pinned/ "example/pinned#main" example/pinned@main \
-  https://github.com/example/pinned https://github.com/example/pinned/tree/main/skills \
-  git@github.com:example/pinned.git github:example/pinned; do
+for spelling in example/pinned.git "example/pinned#main" example/pinned@main; do
   rm -rf "$T/claude/skills/one"
   echo "$spelling one" >"$T/repo/skills.txt"
   run "$T/out10"
   check "pinned: $spelling installs the reviewed commit" test "$(installed one)" = reviewed
+done
+
+for spelling in example/pinned/ https://github.com/example/pinned "https://github.com//example/pinned?x=y" \
+  git@github.com:example/pinned.git github:example/pinned www.github.com/example/pinned \
+  ./example/pinned example/%70inned; do
+  rm -rf "$T/claude/skills/one"
+  : >"$T/npx.log"
+  echo "$spelling one" >"$T/repo/skills.txt"
+  run "$T/out10"
+  check "$spelling: nothing installed" test ! -e "$T/claude/skills/one" -a ! -s "$T/npx.log"
+  check "$spelling: reported" grep -qF "write it as owner/repo: $spelling" "$T/out10"
 done
 
 mkdir -p "$T/api/api/download/example/other" && cp "$T/api/api/download/example/pinned/one" "$T/api/api/download/example/other/"
@@ -168,7 +177,7 @@ echo "example/pinned one" >"$T/repo/skills.txt"
 run "$T/out12"
 check "file removed upstream is removed on reinstall" test ! -e "$T/claude/skills/one/removed-upstream"
 
-for bad in 0123456789012345678901234567890123456789 0123456789 not-json empty missing; do
+for bad in 0123456789012345678901234567890123456789 0123456789 "" not-json empty missing; do
   rm -rf "$T/claude/skills/one"
   case "$bad" in
     not-json) echo '{"example/pinned"' >"$T/repo/skills-lock.json" ;;

@@ -73,9 +73,12 @@ git -C "$U" tag v1.0.2 1.0.0
 release skills/one/SKILL.md 1.0.13
 expect "older v tag does not hide a newer release" "example/pack 1.0.13 (pinned"
 
+release skills/one/SKILL.md 1.1
+expect "two-part tag: reported" "example/pack 1.1 (pinned"
+
 # jq.exe writes CRLF.
 mkdir "$T/crlf" && printf '#!/bin/bash\n"%s" "$@" | sed "s/\$/\\r/"\n' "$(command -v jq)" >"$T/crlf/jq" && chmod +x "$T/crlf/jq"
-PATH="$T/crlf:$PATH" expect "jq with CRLF output: reported" "example/pack 1.0.13 (pinned: 1.0.0) changes: one\."
+PATH="$T/crlf:$PATH" expect "jq with CRLF output: reported" "example/pack 1.1 (pinned: 1.0.0) changes: one\."
 
 lock 0123456789012345678901234567890123456789
 expect "locked commit unknown upstream: not reported as current" "locked commit 0123.* not found" "no newer release"
@@ -84,6 +87,8 @@ expect "empty commit: not reported as current" "not found" "no newer release"
 lock "$FIRST"
 BASE="file://$T/nowhere" expect "network failure: not reported as current" \
   "example/pack: clone failed, not checked" "no newer release"
+jq '.skills.two = {source: "example/two", skillPath: []}' "$R/skills-lock.json" >"$T/half" && cp "$T/half" "$R/skills-lock.json"
+expect "lock with one malformed entry: reported" "skills-lock.json missing or unreadable"
 echo '{' >"$R/skills-lock.json"
 expect "unreadable lock: not reported as current" "skills-lock.json missing or unreadable" "no newer release"
 rm "$R/skills-lock.json"
