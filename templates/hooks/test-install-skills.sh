@@ -1,5 +1,5 @@
 #!/bin/bash
-# Offline tests for install-skills.sh pruning. Network calls stubbed: fake npx
+# Offline tests for install-skills.sh: pruning, pins. Network calls stubbed: fake npx
 # and git fail, skills.sh API points at a closed port.
 set -uo pipefail
 
@@ -81,6 +81,78 @@ PATH="$T/bin:$PATH" SKILLS_DOWNLOAD_URL=http://127.0.0.1:9 CLAUDE_PROJECT_DIR="$
 check "CRLF consumer manifest: failed skill keeps last session's copy" test -f "$T/claude/skills/crlf/SKILL.md"
 check "CRLF repo manifest: failed skill keeps last session's copy" test -f "$T/claude/skills/crlfrepo/SKILL.md"
 check "CRLF manifests: names reported without CR" grep -q "failed to install: crlfrepo crlf\. See" "$T/out4"
+
+# Pinned repo (skills-lock.json): the locked commit is installed, though upstream moved on.
+# Fake CLI `install`: restores each lock entry from the local upstream, at its commit.
+P="$T/up/example/pinned"
+mkdir -p "$P/skills/one" "$P/skills/two"
+echo "reviewed" | tee "$P/skills/one/SKILL.md" >"$P/skills/two/SKILL.md"
+ci() { git -C "$P" add . && git -C "$P" -c user.name=t -c user.email=t@t commit -qm "$1"; }
+git -C "$P" init -q && ci reviewed
+PIN=$(git -C "$P" rev-parse HEAD)
+echo "unreviewed" | tee "$P/skills/one/SKILL.md" >"$P/skills/two/SKILL.md"
+ci moved
+cat >"$T/bin/npx" <<'SH'
+#!/bin/bash
+echo "$*" >>"$NPX_LOG"
+[ "$3" = install ] || { echo "Error: stub only installs from a lock"; exit 1; }
+jq -r '.skills | to_entries[] | "\(.key) \(.value.source) \(.value.commit)"' skills-lock.json |
+  while read -r s src commit; do
+    mkdir -p ".claude/skills/$s"
+    git -C "$UP/$src" show "$commit:skills/$s/SKILL.md" >".claude/skills/$s/SKILL.md" 2>/dev/null ||
+      { rm -r ".claude/skills/$s"; echo "x  Failed to restore $s"; exit 1; }
+  done
+SH
+lock() { # <commit>
+  jq -n --arg c "$1" '{version: 2, skills: (["one", "two"] | map({(.): {source: "example/pinned",
+    sourceType: "github", ref: "1.0.0", commit: $c, computedHash: "x", skillPath: "skills/\(.)/SKILL.md"}}) | add)}' \
+    >"$T/repo/skills-lock.json"
+}
+run() { # <out> [consumer dir]: skills.sh would serve the unreviewed copy, if asked
+  PATH="$T/bin:$PATH" UP="$T/up" NPX_LOG="$T/npx.log" SKILLS_DOWNLOAD_URL="file://$T/api" \
+    SKILLS_GIT_BASE="file://$T/up" CLAUDE_PROJECT_DIR="${2:-}" \
+    bash "$T/repo/templates/hooks/install-skills.sh" "$T/claude" >"$1" 2>&1
+}
+for s in one two three; do
+  mkdir -p "$T/api/api/download/example/pinned"
+  echo '{"files": [{"path": "SKILL.md", "contents": "unreviewed"}]}' >"$T/api/api/download/example/pinned/$s"
+done
+installed() { cat "$T/claude/skills/$1/SKILL.md" 2>/dev/null; }
+
+lock "$PIN"
+echo "example/pinned one" >"$T/repo/skills.txt"
+run "$T/out5"
+check "pinned: reviewed commit installed though upstream moved" test "$(installed one)" = reviewed
+check "pinned: locked skill not listed in skills.txt is not installed" test ! -e "$T/claude/skills/two"
+check "pinned: reported installed" grep -q "^skills.txt: 1 skills installed" "$T/out5"
+check "skills CLI runs at an exact version" grep -qE '^-y skills@[0-9]+\.[0-9]+\.[0-9]+ ' "$T/npx.log"
+
+echo "example/pinned two" >"$T/proj/skills.txt"
+run "$T/out6" "$T/proj"
+check "pinned: a consumer's list gets the central pin" test "$(installed two)" = reviewed
+
+echo "example/pinned *" >"$T/repo/skills.txt"
+rm -r "$T/claude/skills/one" "$T/claude/skills/two"
+run "$T/out7"
+check "pinned: \`*\` installs the locked skills" test "$(installed one)$(installed two)" = reviewedreviewed
+
+rm -r "$T/claude/skills/one"
+echo "Example/Pinned one three" >"$T/repo/skills.txt"
+run "$T/out8"
+check "pinned: skill missing from the lock is never installed" test ! -e "$T/claude/skills/three"
+check "pinned: skill missing from the lock is named" grep -q "not in skills-lock.json: three" "$T/out8"
+check "pinned: the other skills of the line still install" test "$(installed one)" = reviewed
+check "pinned: failure says to read the locked commit, not HEAD" grep -q "Example/Pinned is pinned: .* never at HEAD" "$T/out8"
+check "unpinned: failure does not mention a pin" sh -c '! grep -q "is pinned" "$1"' - "$T/out4"
+
+for bad in 0123456789012345678901234567890123456789 not-json; do
+  rm -rf "$T/claude/skills/one"
+  if [ "$bad" = not-json ]; then echo '{"example/pinned"' >"$T/repo/skills-lock.json"; else lock "$bad"; fi
+  echo "example/pinned one" >"$T/repo/skills.txt"
+  run "$T/out9"
+  check "pinned: bad lock ($bad) installs nothing" test ! -e "$T/claude/skills/one"
+  check "pinned: bad lock ($bad) reported as a failure" grep -q "1 of 1 skills failed to install: one" "$T/out9"
+done
 
 echo "pass=$pass fail=$fail"
 [ "$fail" -eq 0 ]

@@ -29,6 +29,32 @@ if [ -f "$CONSUMER" ] && ! [ "$CONSUMER" -ef "$REPO_DIR/skills.txt" ]; then
   printf '\n' >>"$MANIFEST"
 fi
 
+# Exact version: `npx -y skills` would run whatever was published last.
+SKILLS_CLI=skills@1.12.2
+
+# Pinned repos: a repo named in skills-lock.json (the skills CLI's own format)
+# installs at the locked commit and content hash, whichever manifest lists it. A
+# skill the lock lacks fails: never the latest version. Update: SKILLS.md.
+# Matched as a quoted JSON string, so that an unreadable lock fails the install
+# instead of unpinning the repo.
+LOCK=$(cd "$REPO_DIR" && pwd)/skills-lock.json
+pinned() { # <repo>
+  grep -qsiF "\"$1\"" "$LOCK"
+}
+# No skill: print the repo's locked skills. Skills: print the lock cut down to them.
+CUT_LOCK='const [file, repo, ...want] = process.argv.slice(1);
+const lock = JSON.parse(require("fs").readFileSync(file, "utf8"));
+const own = Object.entries(lock.skills).filter(([, e]) => e.source.toLowerCase() === repo.toLowerCase());
+if (!want.length) { console.log(own.map(([n]) => n).join("\n")); process.exit(); }
+const cut = Object.fromEntries(own.filter(([n]) => want.includes(n)));
+const absent = want.filter((n) => !(n in cut));
+if (absent.length) console.error("Error: not in skills-lock.json: " + absent.join(" "));
+console.log(JSON.stringify({ ...lock, skills: cut }));'
+install_pinned() { # <repo> <skill>... - into the cwd
+  node -e "$CUT_LOCK" "$LOCK" "$@" >skills-lock.json &&
+    ${CAP[@]+"${CAP[@]}"} npx -y "$SKILLS_CLI" install --frozen-lockfile --copy -a claude-code </dev/null
+}
+
 # No `timeout` on stock macOS: run uncapped there.
 CAP=()
 command -v timeout >/dev/null 2>&1 && CAP=(timeout 45)
@@ -69,6 +95,10 @@ api_fetch() { # <repo> <dest skills dir> <skill>...
 # proxy blocks api.github.com (403, 2026-11-19). SKILLS_GIT_BASE overrides the
 # host (tests).
 list_skills() { # <repo>
+  if pinned "$1"; then
+    node -e "$CUT_LOCK" "$LOCK" "$1" 2>/dev/null
+    return
+  fi
   local d="$STAGING/tree-${1//\//_}"
   ${CAP[@]+"${CAP[@]}"} git clone -q --depth 1 --filter=blob:none --no-checkout \
     "${SKILLS_GIT_BASE:-https://github.com}/$1" "$d" </dev/null >/dev/null 2>&1 &&
@@ -91,11 +121,14 @@ while read -r repo skills; do
   mkdir -p "$STAGING/$i"
   echo "$repo $skills" >"$STAGING/$i.call"
   # Output kept: a failure must show its cause (one cache fault once read as many).
-  (if api_fetch "$repo" "$STAGING/$i/.claude/skills" $skills; then
+  (if pinned "$repo"; then
+    cd "$STAGING/$i" && install_pinned "$repo" $skills >"$STAGING/$i.log" 2>&1
+    echo $? >"$STAGING/$i.rc"
+  elif api_fetch "$repo" "$STAGING/$i/.claude/skills" $skills; then
     echo 0 >"$STAGING/$i.rc"
   else
     rm -rf "$STAGING/$i/.claude"
-    cd "$STAGING/$i" && ${CAP[@]+"${CAP[@]}"} npx -y skills add "$repo" "${args[@]}" -a claude-code -y </dev/null >"$STAGING/$i.log" 2>&1
+    cd "$STAGING/$i" && ${CAP[@]+"${CAP[@]}"} npx -y "$SKILLS_CLI" add "$repo" "${args[@]}" -a claude-code -y </dev/null >"$STAGING/$i.log" 2>&1
     echo $? >"$STAGING/$i.rc"
   fi) &
   i=$((i + 1))
@@ -154,8 +187,11 @@ else
       else
         line=$(grep -aiE -m1 'error|fail|ENOTFOUND|EAI_AGAIN|ECONN|no valid skills' <<<"$clean")
         [ -n "$line" ] || line=$(tail -1 <<<"$clean")
+        # The CLI lists every failed skill before the cause: keep the cause.
+        line=$(sed 's/\(Failed to restore\) .* from /\1 from /' <<<"$line")
       fi
       echo "Failed call: $crepo (exit $rc): ${line:-no output}" | cut -c1-300
+      pinned "$crepo" && echo "$crepo is pinned: in a clone, read a skill at its skills-lock.json commit, never at HEAD. Not in the lock -> not reviewed, do not read it."
       break
     done
   done
