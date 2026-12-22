@@ -31,14 +31,12 @@ awk -F'|' '$3 ~ /fork of `/ || ($3 ~ /skills\.txt `[^`]*@/ && $4 ~ /yes/) {
 
 # Out: repo commit version path,path... (tab-separated; commits that differ are
 # joined, and reported below as not found)
-lock_error=
-if [ -f "$ROOT/skills-lock.json" ]; then
-  jq -r '.skills | to_entries | group_by(.value.source)[] | [.[0].value.source,
-    (map(.value.commit) | unique | join(",")), (.[0].value.ref // "no version"),
-    (map(.value.skillPath | rtrimstr("/SKILL.md")) | join(","))] | @tsv' \
-    "$ROOT/skills-lock.json" >"$WORK/pins" 2>/dev/null || lock_error=1
-fi
-touch "$WORK/pins"
+# CR stripped: jq.exe writes CRLF.
+jq -r '.skills | to_entries | group_by(.value.source)[] | [.[0].value.source,
+  (map(.value.commit // "" | if . == "" then "(none)" else . end) | unique | join(",")),
+  (.[0].value.ref // "no version"),
+  (map(.value.skillPath | rtrimstr("/SKILL.md")) | join(","))] | @tsv' \
+  "$ROOT/skills-lock.json" 2>/dev/null | tr -d '\r' >"$WORK/pins"
 
 CAP=()
 command -v timeout >/dev/null 2>&1 && CAP=(timeout 20)
@@ -80,7 +78,7 @@ fi
 
 current=()
 report=()
-[ -z "$lock_error" ] || report+=("skills-lock.json unreadable, pinned repos not checked.")
+[ -s "$WORK/pins" ] || report+=("skills-lock.json missing or unreadable, pinned repos not checked.")
 while IFS=$'\t' read -r repo pin version paths; do
   dir="$WORK/${repo//\//_}"
   if ! git -C "$dir" rev-parse -q --verify HEAD >/dev/null 2>&1; then
@@ -91,9 +89,11 @@ while IFS=$'\t' read -r repo pin version paths; do
     report+=("$repo: locked commit $pin not found.")
     continue
   fi
-  latest=$(git -C "$dir" tag --sort=-v:refname | grep -m1 -E '^v?[0-9]+(\.[0-9]+)+$')
+  # Sorted without the v: git would rank every v1.0.0 above 2.0.0.
+  latest=$(git -C "$dir" tag | sed -nE 's/^v?([0-9]+\.[0-9]+\.[0-9]+)$/\1 &/p' |
+    sort -t. -k1,1n -k2,2n -k3,3n | tail -1 | cut -d' ' -f2)
   if [ -z "$latest" ]; then
-    report+=("$repo: no release tag, not checked.")
+    report+=("$repo: no x.y.z release tag, not checked.")
     continue
   fi
   changed=
@@ -108,6 +108,8 @@ while IFS=$'\t' read -r repo pin version paths; do
     for d in "${dirs[@]}"; do
       grep -qF "$d/" <<<"$files" && changed+=" ${d##*/}"
     done
+    # A SKILL.md at the repository root has no directory to name.
+    [ -z "$files" ] || changed=${changed:- SKILL.md}
   fi
   if [ -z "$changed" ]; then
     current+=("$repo $version")

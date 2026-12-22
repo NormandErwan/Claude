@@ -20,9 +20,11 @@ release skills/one/SKILL.md 1.0.0
 R="$T/root"
 git init -q --bare "$T/origin" && git init -q "$R" && git -C "$R" remote add origin "$T/origin"
 echo "# no fork" >"$R/SKILLS.md"
-jq -n --arg c "$(git -C "$U" rev-parse HEAD)" '{version: 2, skills: {one: {source: "example/pack",
+lock() { jq -n --arg c "$1" '{version: 2, skills: {one: {source: "example/pack",
   sourceType: "github", ref: "1.0.0", commit: $c, computedHash: "x", skillPath: "skills/one/SKILL.md"}}}' \
-  >"$R/skills-lock.json"
+  >"$R/skills-lock.json"; }
+FIRST=$(git -C "$U" rev-parse HEAD)
+lock "$FIRST"
 
 # expect <name> <pattern> [absent pattern] - runs the script, always exit 0
 expect() {
@@ -42,6 +44,9 @@ current="Pinned skills: example/pack 1.0.0, no newer release to review"
 expect "pinned at the latest release: silent" "$current"
 release skills/one/SKILL.md
 expect "commit without a release: silent" "$current"
+lock "$(git -C "$U" rev-parse HEAD)"
+expect "locked past the latest release: silent" "$current"
+lock "$FIRST"
 git -C "$U" tag 1.1.0-rc.1
 expect "prerelease: silent" "$current"
 git -C "$U" reset -q --hard 1.0.0
@@ -62,10 +67,27 @@ expect "refused release: silent" "$current"
 release skills/one/SKILL.md 1.0.11
 expect "release after a refused one: reported" "example/pack 1.0.11 (pinned: 1.0.0) changes: one\."
 
+release skills/one/SKILL.md v1.0.12
+expect "tags change to a v prefix: reported" "example/pack v1.0.12 (pinned: 1.0.0) changes: one\."
+git -C "$U" tag v1.0.2 1.0.0
+release skills/one/SKILL.md 1.0.13
+expect "older v tag does not hide a newer release" "example/pack 1.0.13 (pinned"
+
+# jq.exe writes CRLF.
+mkdir "$T/crlf" && printf '#!/bin/bash\n"%s" "$@" | sed "s/\$/\\r/"\n' "$(command -v jq)" >"$T/crlf/jq" && chmod +x "$T/crlf/jq"
+PATH="$T/crlf:$PATH" expect "jq with CRLF output: reported" "example/pack 1.0.13 (pinned: 1.0.0) changes: one\."
+
+lock 0123456789012345678901234567890123456789
+expect "locked commit unknown upstream: not reported as current" "locked commit 0123.* not found" "no newer release"
+lock ""
+expect "empty commit: not reported as current" "not found" "no newer release"
+lock "$FIRST"
 BASE="file://$T/nowhere" expect "network failure: not reported as current" \
   "example/pack: clone failed, not checked" "no newer release"
 echo '{' >"$R/skills-lock.json"
-expect "unreadable lock: not reported as current" "skills-lock.json unreadable" "no newer release"
+expect "unreadable lock: not reported as current" "skills-lock.json missing or unreadable" "no newer release"
+rm "$R/skills-lock.json"
+expect "missing lock: not reported as current" "skills-lock.json missing or unreadable" "no newer release"
 
 echo "pass=$pass fail=$fail"
 [ "$fail" -eq 0 ]

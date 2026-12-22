@@ -27,6 +27,9 @@ printf '#!/bin/sh\nexit 1\n' >"$T/bin/npx"
 printf '#!/bin/sh\ncase "$*" in *://github.com*) exit 1 ;; esac\nexec %s "$@"\n' "$(command -v git)" >"$T/bin/git"
 chmod +x "$T/bin/npx" "$T/bin/git"
 echo "example/repo listed" >"$T/repo/skills.txt"
+# A valid lock that pins none of the repos below.
+UNRELATED='{"version": 2, "skills": {"z": {"source": "example/unrelated", "commit": "0123456789012345678901234567890123456789"}}}'
+echo "$UNRELATED" >"$T/repo/skills-lock.json"
 # State left by a previous session.
 for s in dropped listed myfork; do
   mkdir -p "$T/claude/skills/$s" && echo "---" >"$T/claude/skills/$s/SKILL.md"
@@ -142,17 +145,45 @@ run "$T/out8"
 check "pinned: skill missing from the lock is never installed" test ! -e "$T/claude/skills/three"
 check "pinned: skill missing from the lock is named" grep -q "not in skills-lock.json: three" "$T/out8"
 check "pinned: the other skills of the line still install" test "$(installed one)" = reviewed
-check "pinned: failure says to read the locked commit, not HEAD" grep -q "Example/Pinned is pinned: .* never at HEAD" "$T/out8"
+check "pinned: failure gives the locked commit to read" grep -q "Example/Pinned is pinned: .* at commit $PIN, never at HEAD" "$T/out8"
 check "unpinned: failure does not mention a pin" sh -c '! grep -q "is pinned" "$1"' - "$T/out4"
 
-for bad in 0123456789012345678901234567890123456789 not-json; do
+for spelling in example/pinned.git example/pinned/ "example/pinned#main" example/pinned@main \
+  https://github.com/example/pinned https://github.com/example/pinned/tree/main/skills \
+  git@github.com:example/pinned.git github:example/pinned; do
   rm -rf "$T/claude/skills/one"
-  if [ "$bad" = not-json ]; then echo '{"example/pinned"' >"$T/repo/skills-lock.json"; else lock "$bad"; fi
+  echo "$spelling one" >"$T/repo/skills.txt"
+  run "$T/out10"
+  check "pinned: $spelling installs the reviewed commit" test "$(installed one)" = reviewed
+done
+
+mkdir -p "$T/api/api/download/example/other" && cp "$T/api/api/download/example/pinned/one" "$T/api/api/download/example/other/"
+printf 'example/pinned one\nexample/other one\n' >"$T/repo/skills.txt"
+run "$T/out11"
+check "pinned: same name from an unpinned repo does not replace it" test "$(installed one)" = reviewed
+check "pinned: name clash reported" grep -q "example/other: not installed, a pinned repository provides the same name: one" "$T/out11"
+
+touch "$T/claude/skills/one/removed-upstream"
+echo "example/pinned one" >"$T/repo/skills.txt"
+run "$T/out12"
+check "file removed upstream is removed on reinstall" test ! -e "$T/claude/skills/one/removed-upstream"
+
+for bad in 0123456789012345678901234567890123456789 0123456789 not-json empty missing; do
+  rm -rf "$T/claude/skills/one"
+  case "$bad" in
+    not-json) echo '{"example/pinned"' >"$T/repo/skills-lock.json" ;;
+    empty) echo '{}' >"$T/repo/skills-lock.json" ;;
+    missing) rm "$T/repo/skills-lock.json" ;;
+    *) lock "$bad" ;;
+  esac
   echo "example/pinned one" >"$T/repo/skills.txt"
   run "$T/out9"
   check "pinned: bad lock ($bad) installs nothing" test ! -e "$T/claude/skills/one"
   check "pinned: bad lock ($bad) reported as a failure" grep -q "1 of 1 skills failed to install: one" "$T/out9"
 done
+echo "example/pinned *" >"$T/repo/skills.txt"
+run "$T/out13"
+check "pinned: \`*\` with no lock warns against HEAD" grep -q "example/pinned is pinned: .*never at HEAD" "$T/out13"
 
 echo "pass=$pass fail=$fail"
 [ "$fail" -eq 0 ]

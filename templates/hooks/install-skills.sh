@@ -32,25 +32,45 @@ fi
 # Exact version: `npx -y skills` would run whatever was published last.
 SKILLS_CLI=skills@1.12.2
 
-# Pinned repos: a repo named in skills-lock.json (the skills CLI's own format)
-# installs at the locked commit and content hash, whichever manifest lists it. A
-# skill the lock lacks fails: never the latest version. Update: SKILLS.md.
-# Matched as a quoted JSON string, so that an unreadable lock fails the install
-# instead of unpinning the repo.
+# Pinned repos: a repo in skills-lock.json (the skills CLI's own format) installs
+# at the locked commit and content hash, whichever manifest lists it. A skill the
+# lock lacks fails: never the latest version. Update: SKILLS.md, Pinned releases.
 LOCK=$(cd "$REPO_DIR" && pwd)/skills-lock.json
+# "<repo> <commit>" per pinned repo, repo in lowercase.
+PINS=$(node -e 'const { skills } = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+for (const l of new Set(Object.values(skills).map((e) => e.source.toLowerCase() + " " + e.commit))) console.log(l)' \
+  "$LOCK" 2>/dev/null)
+# owner/repo in lowercase from any spelling the CLI takes: URL, git@host:, .git, #ref, @ref.
+slug() { # <repo>
+  tr '[:upper:]' '[:lower:]' <<<"$1" |
+    sed -E 's|^[a-z+]+://[^/]*/||; s|^[^/]*@[^/:]*:||; s|^[a-z]+:||; s|^github\.com/||; s|[#@].*||; s|/+$||' |
+    cut -d/ -f1,2 | sed 's/\.git$//'
+}
+locked_commit() { # <owner/repo>
+  awk -v r="$1" '$1 == r { print $2; exit }' <<<"$PINS"
+}
+# No readable lock: which repos it pins is unknown, so every third-party repo counts.
 pinned() { # <repo>
-  grep -qsiF "\"$1\"" "$LOCK"
+  local r
+  r=$(slug "$1")
+  if [ -n "$PINS" ]; then [ -n "$(locked_commit "$r")" ]; else [ "${r%%/*}" != normanderwan ]; fi
+}
+pin_warning() { # <repo> - Bootstrap 3 has the agent read a failed skill in a clone
+  local c
+  c=$(locked_commit "$(slug "$1")")
+  echo "$1 is pinned: in a clone, read a skill at commit ${c:-<none: skills-lock.json missing or unreadable, do not read it>}, never at HEAD. Not in the lock -> not reviewed, do not read it."
 }
 # No skill: print the repo's locked skills. Skills: print the lock cut down to them.
 CUT_LOCK='const [file, repo, ...want] = process.argv.slice(1);
 const lock = JSON.parse(require("fs").readFileSync(file, "utf8"));
-const own = Object.entries(lock.skills).filter(([, e]) => e.source.toLowerCase() === repo.toLowerCase());
+const own = Object.entries(lock.skills).filter(([, e]) => e.source.toLowerCase() === repo);
 if (!want.length) { console.log(own.map(([n]) => n).join("\n")); process.exit(); }
 const cut = Object.fromEntries(own.filter(([n]) => want.includes(n)));
 const absent = want.filter((n) => !(n in cut));
 if (absent.length) console.error("Error: not in skills-lock.json: " + absent.join(" "));
+if (Object.values(cut).some((e) => !/^[0-9a-f]{40}$/.test(e.commit))) throw new Error("skills-lock.json: commit is not a full SHA");
 console.log(JSON.stringify({ ...lock, skills: cut }));'
-install_pinned() { # <repo> <skill>... - into the cwd
+install_pinned() { # <owner/repo> <skill>... - into the cwd
   node -e "$CUT_LOCK" "$LOCK" "$@" >skills-lock.json &&
     ${CAP[@]+"${CAP[@]}"} npx -y "$SKILLS_CLI" install --frozen-lockfile --copy -a claude-code </dev/null
 }
@@ -96,7 +116,7 @@ api_fetch() { # <repo> <dest skills dir> <skill>...
 # host (tests).
 list_skills() { # <repo>
   if pinned "$1"; then
-    node -e "$CUT_LOCK" "$LOCK" "$1" 2>/dev/null
+    node -e "$CUT_LOCK" "$LOCK" "$(slug "$1")" 2>/dev/null
     return
   fi
   local d="$STAGING/tree-${1//\//_}"
@@ -107,6 +127,7 @@ list_skills() { # <repo>
 
 expected=()
 unlisted=()
+pinned_names=" "
 i=0
 while read -r repo skills; do
   case "$repo" in '' | '#'*) continue ;; esac
@@ -119,10 +140,14 @@ while read -r repo skills; do
   args=()
   for s in $skills; do args+=(-s "$s"); expected+=("$s"); done
   mkdir -p "$STAGING/$i"
+  if pinned "$repo"; then
+    pinned_names+="$(tr '\n' ' ' <<<"$skills") "
+    touch "$STAGING/$i.pinned"
+  fi
   echo "$repo $skills" >"$STAGING/$i.call"
   # Output kept: a failure must show its cause (one cache fault once read as many).
-  (if pinned "$repo"; then
-    cd "$STAGING/$i" && install_pinned "$repo" $skills >"$STAGING/$i.log" 2>&1
+  (if [ -f "$STAGING/$i.pinned" ]; then
+    cd "$STAGING/$i" && install_pinned "$(slug "$repo")" $skills >"$STAGING/$i.log" 2>&1
     echo $? >"$STAGING/$i.rc"
   elif api_fetch "$repo" "$STAGING/$i/.claude/skills" $skills; then
     echo 0 >"$STAGING/$i.rc"
@@ -135,9 +160,24 @@ while read -r repo skills; do
 done <"$MANIFEST"
 wait
 
+# An unpinned repo must not replace a pinned skill of the same name, nor stand in
+# for one that failed.
+clashes=()
+for c in "$STAGING"/*.call; do
+  n=${c%.call}
+  { [ -f "$c" ] && ! [ -f "$n.pinned" ]; } || continue
+  read -r crepo cskills <"$c"
+  for s in $cskills; do
+    case "$pinned_names" in *" $s "*) rm -rf "$n/.claude/skills/$s" && clashes+=("$crepo: not installed, a pinned repository provides the same name: $s") ;; esac
+  done
+done
+
 mkdir -p "$TARGET_DIR/skills"
-for d in "$STAGING"/*/.claude/skills; do
-  [ -d "$d" ] && cp -r "$d/." "$TARGET_DIR/skills/"
+for d in "$STAGING"/*/.claude/skills/*/; do
+  [ -d "$d" ] || continue
+  d=${d%/}
+  # Replaced, not merged: a file removed upstream must go.
+  rm -rf "$TARGET_DIR/skills/${d##*/}" && cp -r "$d" "$TARGET_DIR/skills/"
 done
 # Last, so a fork wins over an upstream copy of the same name.
 [ -d "$LOCAL_SKILLS" ] && cp -r "$LOCAL_SKILLS/." "$TARGET_DIR/skills/"
@@ -191,11 +231,13 @@ else
         line=$(sed 's/\(Failed to restore\) .* from /\1 from /' <<<"$line")
       fi
       echo "Failed call: $crepo (exit $rc): ${line:-no output}" | cut -c1-300
-      pinned "$crepo" && echo "$crepo is pinned: in a clone, read a skill at its skills-lock.json commit, never at HEAD. Not in the lock -> not reviewed, do not read it."
+      [ -f "$n.pinned" ] && pin_warning "$crepo"
       break
     done
   done
 fi
 [ ${#unlisted[@]} -eq 0 ] || echo "skills.txt: could not list ${unlisted[*]} (\`*\`): last session's copies kept, none pruned. See CLAUDE.md Bootstrap 3."
+for u in ${unlisted[@]+"${unlisted[@]}"}; do pinned "$u" && pin_warning "$u"; done
+[ ${#clashes[@]} -eq 0 ] || printf 'skills.txt: %s\n' "${clashes[@]}"
 [ ${#pruned[@]} -eq 0 ] || echo "skills.txt: removed ${#pruned[@]} skill(s) no longer listed: ${pruned[*]}."
 [ ${#hidden[@]} -eq 0 ] || echo "skills.txt: hidden by disable-model-invocation: ${hidden[*]} - fork per CLAUDE.md Bootstrap 2."

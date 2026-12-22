@@ -125,7 +125,7 @@ done
 lock=$(git show HEAD:skills-lock.json 2>/dev/null)
 while read -r repo names; do
   [[ -z "$repo" || "$repo" == NormandErwan/* ]] && continue
-  locked=$(jq -r --arg r "$repo" '.skills | to_entries[] | select(.value.source == $r) | .key' <<<"$lock" 2>/dev/null)
+  locked=$(jq -r --arg r "$repo" '.skills | to_entries[] | select(.value.source == $r) | .key' <<<"$lock" 2>/dev/null | tr -d '\r')
   [[ -n "$locked" ]] || { errors+=("$repo: in skills.txt, not in skills-lock.json - lock it"); continue; }
   [[ "$names" == '*' ]] && continue
   for name in $names; do
@@ -133,7 +133,7 @@ while read -r repo names; do
   done
 done <<<"$(tr -d '\r' <<<"$manifest_lines")"
 for repo in $(jq -r '[.skills[] | {source, commit}] | unique | group_by(.source)[]
-    | select(length > 1 or (.[0].commit // "" | test("^[0-9a-f]{40}$") | not)) | .[0].source' <<<"$lock" 2>/dev/null); do
+    | select(length > 1 or (.[0].commit // "" | test("^[0-9a-f]{40}$") | not)) | .[0].source' <<<"$lock" 2>/dev/null | tr -d '\r'); do
   errors+=("$repo: skills-lock.json needs one 40-character commit for all its skills")
 done
 
