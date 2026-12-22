@@ -1,7 +1,7 @@
 ---
 name: search-first
-description: "Use before writing any script, config, workflow or service that automates a task or connects two systems - even when a standard approach seems obvious. Search for an existing tool, package, GitHub Action or service first, then adopt, extend, compose or build."
-version: 1.0.3
+description: "Use before writing any script, config, workflow or service that automates a task or connects two systems, or adding a feature to an existing one - even when a standard approach seems obvious. Not for a bug fix or typo that adds no feature. Search for an existing tool, package, GitHub Action or service first, then adopt, extend, compose or build."
+version: 1.1.0
 metadata:
   origin: ECC
 ---
@@ -13,7 +13,8 @@ Systematizes the "search for existing solutions before implementing" workflow.
 ## Trigger
 
 Use this skill before writing any script, config, workflow or service that automates a
-task or connects two systems - even when a standard approach seems obvious.
+task or connects two systems, or adding a feature to an existing one - even when a
+standard approach seems obvious. Not for a bug fix or typo that adds no feature.
 
 ## Workflow
 
@@ -26,6 +27,8 @@ task or connects two systems - even when a standard approach seems obvious.
 │  1. NEED ANALYSIS                           │
 │     Define what functionality is needed      │
 │     Identify language/framework constraints  │
+│     Existing component: state the need it   │
+│     serves as a whole, not only the change  │
 ├─────────────────────────────────────────────┤
 │  2. PARALLEL SEARCH (researcher agent)      │
 │     ┌──────────┐ ┌──────────┐ ┌──────────┐  │
@@ -57,6 +60,11 @@ task or connects two systems - even when a standard approach seems obvious.
 | Partial match, good foundation | **Extend** — install + write thin wrapper |
 | Multiple weak matches | **Compose** — combine 2-3 small packages |
 | Nothing suitable found | **Build** — write custom, but informed by research |
+
+Adopt, Extend or Compose where code already serves the need:
+
+- List what the tool makes redundant in that code: files, functions, config, CI steps, docs.
+- Offer, as an explicit option, the version that removes those parts.
 
 ## How to Use
 
