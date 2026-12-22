@@ -1,0 +1,11 @@
+# settings-drift-report: Report the template settings a consumer's settings.json lacks
+- **Status:** ready
+- **Cost:** low
+- **Gain:** medium
+- **Context:** `RETROSPECTIVE.md` row 2026-12-18 "A change to `templates/settings.json` reaches no consumer". The SessionStart hook syncs `CLAUDE.md` and skills but not `settings.json`, so each template addition needs a hand PR per consumer: the Artifacts `deny` (2026-12-06), then `worktree.baseRef` (2026-12-18, UnityXrefMaps#162, Blogpaper#70, Intelligence#96; DocFxForUnity#51 copied the template). A full sync is ruled out by design: consumers keep their own `deny`, `allow` and hook entries.
+- **Next:** in `templates/hooks/install-skills.sh` (or the step `session-start.sh` runs from the fresh clone), compare the keys of `templates/settings.json` with the consumer's `.claude/settings.json` and print each missing key path with its template value.
+- **Done when:**
+  - [ ] a consumer missing `worktree.baseRef` or the Artifacts `deny` entry gets one line per missing item in the hook output
+  - [ ] a consumer with extra keys or extra list entries gets no line
+  - [ ] a test in `.claude/hooks/` covers both cases
+- **Out of scope:** writing to the consumer's `settings.json`.

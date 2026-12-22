@@ -1,0 +1,13 @@
+# rule-test-practice: Give each rule change the test its defect can actually show
+- **Objective:** 4-rule-testing
+- **Goal:** a `CLAUDE.md` rule change is tested by a method that can show its defect, at a cost the owner accepts.
+- **Done when:**
+  - [ ] `CONTRIBUTING.md` "Testing a rule change" says when a rule change gets an A/B test, an observation or a replay of a real incident, chosen by the owner
+  - [ ] every task below is done or dropped with the owner's reason
+- **Tasks:**
+  - [x] rule-test-research
+  - [ ] contributing-test-rewrite
+  - [ ] judge-due-observations
+  - [ ] study-agent-skills-evals
+  - [ ] test-agents-delegation-rule
+- **Decisions:** owner, 2026-12-21: `study-agent-skills-evals` and `test-agents-delegation-rule` join this plan from `repo-tooling`; `contributing-test-rewrite` keeps, re-scopes or drops the runner and A/B tasks of `rules-fire-reliably` and `behavior-rules`.

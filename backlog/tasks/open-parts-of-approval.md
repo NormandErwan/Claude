@@ -1,0 +1,11 @@
+# open-parts-of-approval: Keep the open parts of an approved bundle open
+- **Status:** ready
+- **Blocked by:** plugin-eval-fidelity-gap
+- **Cost:** high
+- **Gain:** high
+- **Context:** `RETROSPECTIVE.md` 2026-12-05 fact-corrected: an approved option read "delete or update `netlify.toml`"; the agent deleted it as "unused here", but it documented a standard deployment. 2026-11-08 skill-gap: a PR was merged on the owner's go-ahead before the review its body listed. `find-cause` (2026-12-05, origin sessions not checkable): both read an approval as settling what it left open; `Behavior` "Never settle it alone" fires when options are offered, not when an approval is carried out. Owner, 2026-12-05: option (b), a `Behavior` rule tested by A/B. Always-on: A/B mandatory (`CONTRIBUTING.md`).
+- **Next:** draft the rule (owner approves a bundle -> a part it left open, an "or" or a listed step not yet done, stays open: take the non-destructive branch or ask; run the step or say it is skipped) with `write-prompt`, review it, then a principle test on 2-3 cases with `test-rule-change.py`, cost from a pilot.
+- **Done when:**
+  - [ ] A/B recorded with cost in a `RETROSPECTIVE.md` test-run row and the commit
+  - [ ] if it holds: `CLAUDE.md` and `CLAUDE.web.md` updated together, with the `PROVENANCE.md` row; otherwise the owner's decision recorded
+  - [ ] the 2026-12-05 row reads `applied` or `no change` with its PR

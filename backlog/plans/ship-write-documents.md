@@ -1,0 +1,16 @@
+# ship-write-documents: Publish write-documents at a version whose full eval set passes
+- **Objective:** 1-ship-skills
+- **Goal:** anyone can install `write-documents` from this repo's plugin marketplace or claude.ai, at a version whose full eval set passes, so it loads on every document task and keeps what its reader needs.
+- **Done when:**
+  - [ ] `skills/write-documents/SPEC.md` is written and each of its open requirements is covered by a task listed below
+  - [ ] the tasks below are done or dropped with the owner's reason, then a review and simplification pass is applied
+  - [ ] the full eval set (the threshold of `skills-publication-criterion`) passes, results in `skills/write-documents/evidence.md`
+  - [ ] that version is in `.claude-plugin/marketplace.json` and uploaded to claude.ai, `SKILLS.md` updated
+- **Tasks:**
+  - [ ] write-documents-spec
+  - [ ] wd-side-document-trigger
+  - [ ] wd-repo-rule-priority
+  - [ ] wd-heading-anchor-action
+  - [ ] wd-state-implicit-result
+- **Decisions:** owner, 2026-12-21: one plan per skill, worked in the sequence used for casebook's `backlog` 0.5 and 0.6: spec, planning (which completes this list), the tasks, review and simplification, tests, fixes, release. Replaces plan `write-documents-revisions`; its Blogpaper criterion is met (`blogpaper-readme-repair` done, owner 2026-12-21).
+- **Out of scope:** `wd-side-document-trigger` also serves `rules-fire-reliably`, which cites it.

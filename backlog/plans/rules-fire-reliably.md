@@ -1,0 +1,12 @@
+# rules-fire-reliably: Make the skills CLAUDE.md names fire when their situation arises
+- **Objective:** 4-rule-testing
+- **Goal:** a skill or rule that `CLAUDE.md` names loads in the situation it targets, on every model the owner uses.
+- **Done when:**
+  - [ ] the miss rate of `verify-sources` and `write-documents` (dated names) is measured, and each is fixed or left with the owner's reason in `PROVENANCE.md`
+- **Tasks:**
+  - [ ] plugin-eval-fidelity-gap
+  - [ ] runner-rules-real-sessions
+  - [ ] wd-side-document-trigger
+  - [ ] skill-announced-invoked
+  - [ ] verify-sources-not-firing
+- **Decisions:** owner, 2026-12-21: `backlog-trigger-haiku` dropped (Haiku is out of scope of `backlog` V1 in NormandErwan/claude-casebook `plugins/backlog/SPEC.md`), so the `backlog` miss rate left the `Done when`.

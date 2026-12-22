@@ -1,0 +1,12 @@
+# publish-skills: Publish every native skill on both channels once its evals are complete
+- **Objective:** 1-ship-skills
+- **Goal:** each native skill in `skills/` is installable as a plugin from this repo's marketplace and uploaded to claude.ai, at a version whose full eval set passed.
+- **Done when:**
+  - [ ] the publication threshold is written down and `SKILLS.md` tracks both channels
+  - [ ] each native skill is listed in `.claude-plugin/marketplace.json` and has `Web` `yes`, or carries the owner's reason not to
+- **Tasks:**
+  - [ ] skills-publication-criterion
+  - [ ] skills-md-plugin-column
+  - [ ] publication-owner-decisions
+- **Decisions:** owner, 2026-12-21: each skill is shipped by its own plan, `ship-<skill>` (spec, planning, tasks, review and simplification, tests, fixes, release); `ship-write-documents` is the first. A new `ship-<skill>` plan is opened when the previous one reaches its release.
+- **Open questions:** which skill gets the next `ship-<skill>` plan after `write-documents`.
