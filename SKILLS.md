@@ -2,7 +2,7 @@
 
 Inventory of the skills this repo holds in `skills/` or uploads to claude.ai. The skills it only
 installs are in `skills-lock.json`: see `Locked skills`. It records which skills are
-uploaded to claude.ai and what was last sent, and pins each fork against its upstream.
+uploaded to claude.ai and what was last sent, which are listed on this repo's plugin marketplace, and pins each fork against its upstream.
 `.claude/hooks/check-skills.sh` blocks `git push` when this file drifts (a zip not sent yet blocks only on the way to `main`); run it by hand with
 `--check`. Its header lists what it checks; `.claude/hooks/test-check-skills.sh` tests it. `templates/hooks/check-skill-forks.sh` checks the upstream pins and the lock at session start.
 
@@ -17,20 +17,25 @@ Columns:
   skill, `upstream` / `-`: its zip is built from `Upstream commit`. `-` / `-` when `Web` is `no`.
 - `Upstream commit`: last commit checked against the upstream path. `-` when nothing is tracked. For a locked skill,
   the commit its zip was built from, not the installed one.
+- `Plugin`: `yes` if `.claude-plugin/marketplace.json` lists the skill, `no` otherwise. A locked skill is `no`: its own
+  repository publishes it.
 
 Procedure:
-1. New skill in `skills/`, or locked skill to upload -> add its row and decide `Web`.
+1. New skill in `skills/`, or locked skill to upload -> add its row, decide `Web`, set `Plugin` to `no`.
 2. Uploaded `skills/` skill changed -> bump its version per `write-skill` semver. A zip already
    sent is a release: a later edit bumps again before the next zip. Several edits to an
    uploaded skill -> review them first, then one bump and push.
 3. Version meets `docs/publication-threshold.md` -> send its zip via `SendUserFile`, for re-upload
    to claude.ai. Update `Sent version` and `Sent tree` in the same commit.
+   - Native skill not on the marketplace yet -> list it (`README.md` "Installing a skill as a
+     plugin") and set `Plugin` to `yes` in the same commit.
    - Not yet -> no zip: push it on a branch, where the hook only reminds. It blocks on the way to
      `main` until the zip is sent.
    - Exception (owner, 2026-12-23): `guide-decision`, `guide-purchase`, `handoff`, `verify-sources`
      and `write-french` have no complete eval set -> send the zip without waiting for one. An upload
      reaches the owner's own claude.ai account only. The exception ends for a native skill when its
      `ship-<skill>` plan releases it; for `handoff`, a fork, it has no end date.
+     `Plugin` stays `no` meanwhile.
 4. Session-start check reports an upstream move, or a manual recheck (public GitHub API or
    clone, never `add_repo`; the API returns 403 for `mattpocock/skills` through the proxy, a
    public blobless clone works):
@@ -87,20 +92,20 @@ The hook checks `Procedure` steps 1-3, and that every skill `CLAUDE.web.md` cite
 without a bump is caught against the last push only: two zips of one version between two pushes
 slip through.
 
-| Skill | Source | Web | Sent version | Sent tree | Upstream commit |
-|---|---|---|---|---|---|
-| guide-decision | native | yes | 1.1.0 | `2ee6133ad3` | - |
-| guide-purchase | native | yes | 1.1.0 | `8f10c06aa7` | - |
-| handoff | fork of `mattpocock/skills@skills/productivity/handoff` | yes | 1.5.1 | `06ffb41d78` | `4536c43243` |
-| search-first | fork of `affaan-m/ECC@skills/search-first` | no | - | - | `5b09220ddb` |
-| token-codebase-exploration | native | no | - | - | - |
-| token-file-ops | native | no | - | - | - |
-| verify-sources | native | yes | 1.5.2 | `b0f58f410a` | - |
-| write-documents | native | yes | 1.2.1 | `b5806bd09e` | - |
-| write-french | native | yes | 1.8.1 | `c9f17915a6` | - |
-| write-guide | native | no | - | - | - |
-| find-cause | locked `NormandErwan/claude-casebook@plugins/find-cause/skills/find-cause` | yes | upstream | - | `aa1d7bbaeb` |
-| write-skill | locked `NormandErwan/claude-casebook@plugins/write-skill/skills/write-skill` | yes | upstream | - | `aad740ef1a` |
+| Skill | Source | Web | Sent version | Sent tree | Upstream commit | Plugin |
+|---|---|---|---|---|---|---|
+| guide-decision | native | yes | 1.1.0 | `2ee6133ad3` | - | no |
+| guide-purchase | native | yes | 1.1.0 | `8f10c06aa7` | - | no |
+| handoff | fork of `mattpocock/skills@skills/productivity/handoff` | yes | 1.5.1 | `06ffb41d78` | `4536c43243` | no |
+| search-first | fork of `affaan-m/ECC@skills/search-first` | no | - | - | `5b09220ddb` | no |
+| token-codebase-exploration | native | no | - | - | - | no |
+| token-file-ops | native | no | - | - | - | no |
+| verify-sources | native | yes | 1.5.2 | `b0f58f410a` | - | no |
+| write-documents | native | yes | 1.2.1 | `b5806bd09e` | - | yes |
+| write-french | native | yes | 1.8.1 | `c9f17915a6` | - | no |
+| write-guide | native | no | - | - | - | no |
+| find-cause | locked `NormandErwan/claude-casebook@plugins/find-cause/skills/find-cause` | yes | upstream | - | `aa1d7bbaeb` | no |
+| write-skill | locked `NormandErwan/claude-casebook@plugins/write-skill/skills/write-skill` | yes | upstream | - | `aad740ef1a` | no |
 
 On claude.ai but not provided by this repo: brainstorming, find-skills, grilling, research.
 

@@ -12,8 +12,8 @@ The reusable part - the casebook method, `write-skill`, `write-hook`, `find-caus
 
 A skill of general scope belongs here (`NormandErwan/Claude`), English (see `CLAUDE.md`
 `Claude Code`). A skill specific to one consumer repo belongs in that repo's own
-`skills/` - its `SessionStart` hook never touches it. Every skill, its source, and
-whether it is uploaded to claude.ai: `SKILLS.md`.
+`skills/` - its `SessionStart` hook never touches it. Every skill, its source, whether
+it is uploaded to claude.ai, and whether it is listed as a plugin: `SKILLS.md`.
 
 ## Installing a skill as a plugin
 

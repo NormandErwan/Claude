@@ -19,7 +19,7 @@ shipped() { git ls-tree "HEAD:skills/$1" | grep -vE $'\t(evals|evidence\\.md)$' 
 # case starts from an inventory with no drift.
 for d in skills/*/; do
   n=$(basename "$d") v=$(sed -n 's/^version: *//p' "$d/SKILL.md" | head -1)
-  sed -i "/^| $n | [^|]* | yes |/s/| [^|]* | [^|]* | \([^|]*\) |\$/| $v | \`$(shipped "$n")\` | \1 |/" SKILLS.md
+  sed -i "/^| $n | [^|]* | yes |/s/| [^|]* | [^|]* | \([^|]*\) | \([^|]*\) |\$/| $v | \`$(shipped "$n")\` | \1 | \2 |/" SKILLS.md
 done
 git commit -qam sent
 # baseline for check 4
@@ -133,6 +133,30 @@ run "uploaded locked skill without repo@path" 2
 case_on not-uploaded
 echo x >>skills/write-guide/SKILL.md && commit not-uploaded
 run "edit to a Web no skill" 0
+
+# --- Plugin column (check 8)
+# plugin <skill> <value> - sets the last column of its row
+plugin() { sed -i "/^| $1 |/s/| [^|]* |\$/| $2 |/" SKILLS.md; }
+case_on plugin-no
+plugin write-documents no && commit plugin-no
+run "listed skill set Plugin no" 2
+case_on plugin-yes
+plugin write-guide yes && commit plugin-yes
+run "Plugin yes, not in marketplace.json" 2
+case_on plugin-typo
+plugin write-guide No && commit plugin-typo
+run "Plugin value neither yes nor no" 2
+case_on plugin-unlisted
+jq '.plugins = []' .claude-plugin/marketplace.json >x && mv x .claude-plugin/marketplace.json && commit unlisted
+run "plugin removed from marketplace.json, row still yes" 2
+plugin write-documents no && commit unlisted-row
+run "plugin removed, row updated" 0
+case_on plugin-no-row
+jq '.plugins += [{"name": "ghost", "source": "./skills/ghost"}]' .claude-plugin/marketplace.json >x && mv x .claude-plugin/marketplace.json && commit ghost
+run "marketplace.json lists a skill without a row" 2
+case_on plugin-bad-json
+echo '{' >.claude-plugin/marketplace.json && commit bad-json
+run "marketplace.json unreadable" 2
 
 # --- .gitignore (check 6)
 case_on ignored

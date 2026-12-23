@@ -17,11 +17,11 @@ Work not done yet, one file per plan or task under `backlog/`. Format and rules:
 
 ## Order
 
-1. [publish-skills](backlog/plans/publish-skills.md)
 1. [ship-write-documents](backlog/plans/ship-write-documents.md)
 1. [installer](backlog/plans/installer.md)
 1. [skill-content](backlog/plans/skill-content.md)
 1. [release-notes](backlog/plans/release-notes.md)
+1. [publish-skills](backlog/plans/publish-skills.md)
 1. [ledgers-to-casebook](backlog/plans/ledgers-to-casebook.md)
 1. [rule-test-practice](backlog/plans/rule-test-practice.md)
 1. [rules-fire-reliably](backlog/plans/rules-fire-reliably.md)

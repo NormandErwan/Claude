@@ -2,11 +2,11 @@
 - **Objective:** 1-ship-skills
 - **Goal:** anyone using Claude Code can install, from this repo's plugin marketplace, a native skill of `skills/` whose effect was measured: at a version whose full eval set passed. The same version is uploaded to claude.ai for the owner's own use, since an upload reaches only the account that made it.
 - **Done when:**
-  - [ ] the publication threshold is written down and `SKILLS.md` tracks both channels
+  - [x] the publication threshold is written down and `SKILLS.md` tracks both channels
   - [ ] each native skill is listed in `.claude-plugin/marketplace.json` and has `Web` `yes`, or carries the owner's reason not to
 - **Tasks:**
   - [x] skills-publication-criterion
-  - [ ] skills-md-plugin-column
+  - [x] skills-md-plugin-column
   - [x] publication-owner-decisions
 - **Decisions:** owner, 2026-12-21: each skill is shipped by its own plan, `ship-<skill>` (spec, planning, tasks, review and simplification, tests, fixes, release); `ship-write-documents` is the first. A new `ship-<skill>` plan is opened when the previous one reaches its release. Owner, 2026-12-23: forks are not published on the marketplace; native skills already on claude.ai without a complete eval set stay there, off the marketplace, until their `ship-<skill>` plan (`SKILLS.md` `Procedure` 3); `write-documents` 1.2.1 stays on both channels, with t12 accepted as a known limit of that version only (`skills/write-documents/evidence.md`).
 - **Open questions:** which skill gets the next `ship-<skill>` plan after `write-documents`.
