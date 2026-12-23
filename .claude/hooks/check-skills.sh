@@ -24,6 +24,7 @@
 #   5. uploaded locked skill: row has `repo@path` + upstream pin
 #   6. no SKILL.md under skills/ ignored by .gitignore (would never be committed)
 #   7. no merge conflict markers in any committed file
+#   8. Plugin is yes for a skill .claude-plugin/marketplace.json lists, no for any other
 # Not checked: upstream moves (needs network) - templates/hooks/check-skill-forks.sh
 # reports them at session start.
 #
@@ -69,17 +70,17 @@ switch_main="(checkout|switch)[[:space:]]+main([[:space:];&|]|$)"
 manifest=SKILLS.md
 # Column layout, shared with check-skill-forks.sh (positional awk in both).
 # Change it here, in that script, and in SKILLS.md together.
-header='| Skill | Source | Web | Sent version | Sent tree | Upstream commit |'
+header='| Skill | Source | Web | Sent version | Sent tree | Upstream commit | Plugin |'
 errors=()
 unsent=()
 
-# rows: name|source|web|sent_version|sent_tree|upstream, from a manifest on stdin.
+# rows: name|source|web|sent_version|sent_tree|upstream|plugin, from a manifest on stdin.
 # Spaces stripped from every field, backticks from all but source (keeps `repo@path`).
 rows() {
   awk -F'|' -v h="$header" '$0 == h { ok = 1; next }
     ok && /^\| *[a-z]/ {
-      for (i = 2; i <= 7; i++) { gsub(/ /, "", $i); if (i != 3) gsub(/`/, "", $i) }
-      print $2 "|" $3 "|" $4 "|" $5 "|" $6 "|" $7 }'
+      for (i = 2; i <= 8; i++) { gsub(/ /, "", $i); if (i != 3) gsub(/`/, "", $i) }
+      print $2 "|" $3 "|" $4 "|" $5 "|" $6 "|" $7 "|" $8 }'
 }
 
 table=$(git show "HEAD:$manifest" 2>/dev/null)
@@ -124,6 +125,22 @@ $locked" || continue
   grep -q "^$name|[^|]*|yes|" <<<"$current" || errors+=("$name: cited in CLAUDE.web.md, Web not yes")
 done
 
+# 8. Plugin value, then the marketplace's list both ways
+if listed=$(git show HEAD:.claude-plugin/marketplace.json 2>/dev/null | jq -er '.plugins | map(.name) | join("\n")' 2>/dev/null | tr -d '\r'); then
+  while IFS='|' read -r name _ _ _ _ _ plugin; do
+    [[ -n "$name" ]] || continue
+    expected=no
+    in_list "$name" "$listed" && expected=yes
+    [[ "$plugin" == "$expected" ]] ||
+      errors+=("$name: Plugin is '$plugin', expected $expected (.claude-plugin/marketplace.json)")
+  done <<<"$current"
+  for name in $listed; do
+    grep -q "^$name|" <<<"$current" || errors+=("$name: listed in .claude-plugin/marketplace.json, no row")
+  done
+else
+  errors+=(".claude-plugin/marketplace.json: missing or unreadable, Plugin column not checked")
+fi
+
 # 6. SKILL.md ignored by git: its dir lacks the two .gitignore allowlist lines
 ignored=$(git ls-files --others --ignored --exclude-standard -- 'skills/*/SKILL.md' | cut -d/ -f2 | sort -u)
 for name in $ignored; do errors+=("skills/$name: ignored by git - add its two .gitignore lines"); done
@@ -137,7 +154,7 @@ done
 for base in '@{u}' "origin/$branch" origin/main; do git rev-parse -q --verify "$base" >/dev/null && break; done
 previous=$(git show "$base:$manifest" 2>/dev/null | rows)
 
-while IFS='|' read -r name source web version tree upstream; do
+while IFS='|' read -r name source web version tree upstream _; do
   [[ "$web" == yes ]] || continue
   if ! in_list "$name" "$dirs"; then
     # 5. locked skill: zipped from upstream, check-skill-forks.sh needs repo@path + pin
