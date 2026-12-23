@@ -11,7 +11,7 @@
   `docs/evidence/ab-harness-calibration/`) left an unexplained 17/30 vs 23/30. Candidates: the cloud
   system prompt the `claude -p` child inherits (scratchpad, `SendUserFile`), absent in `plugin eval`;
   the hook-injected framing of `CLAUDE.md`. Results resting on `plugin eval`: drift rule 10/10
-  (`PROVENANCE.md` 2026-11-22 Behavior row). Synthesis: `docs/research/2026-11-27-test-runner-fidelity.md`. Owner, 2026-12-21: `contributing-test-rewrite` keeps, re-scopes or drops this task; the runner of skill evals is settled apart, in `skills-publication-criterion`.
+  (`PROVENANCE.md` 2026-11-22 Behavior row). Synthesis: `docs/research/2026-11-27-test-runner-fidelity.md`. Owner, 2026-12-21: `contributing-test-rewrite` keeps, re-scopes or drops this task; the runner of skill evals is settled apart, in `CONTRIBUTING.md` `Publication threshold`.
 - **Next:** rerun P3 under `claude -p` dropping one `run.sh` difference at a time (fresh
   `CLAUDE_CONFIG_DIR`, unset session variables, `--allowedTools`/`acceptEdits`); then one drift case
   in real sessions vs `plugin eval`.

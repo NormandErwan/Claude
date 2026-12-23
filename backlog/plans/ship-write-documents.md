@@ -4,7 +4,7 @@
 - **Done when:**
   - [ ] `skills/write-documents/SPEC.md` is written and each of its open requirements is covered by a task listed below
   - [ ] the tasks below are done or dropped with the owner's reason, then a review and simplification pass is applied
-  - [ ] the full eval set (the threshold of `skills-publication-criterion`) passes, results in `skills/write-documents/evidence.md`
+  - [ ] the full eval set (`CONTRIBUTING.md` `Publication threshold`) passes, results in `skills/write-documents/evidence.md`
   - [ ] that version is in `.claude-plugin/marketplace.json` and uploaded to claude.ai, `SKILLS.md` updated
 - **Tasks:**
   - [ ] write-documents-spec
