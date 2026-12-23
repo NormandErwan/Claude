@@ -2,7 +2,7 @@
 - **Status:** ready
 - **Cost:** low
 - **Gain:** medium
-- **Context:** split from `skills-publication-criterion` (owner, 2026-12-21). `handoff` and `search-first` are forks of outside repositories (`SKILLS.md`); only `search-first` ships a `LICENSE`. Uploaded to claude.ai with no complete eval set today: `guide-decision`, `guide-purchase`, `verify-sources`, `write-french`. `write-documents` is on both channels below the threshold too: t12 fails (`skills/write-documents/evidence.md`, 1.2.0; regraded in PR#174, still failing), not recorded as an accepted limit. Threshold: `CONTRIBUTING.md` `Publication threshold`.
+- **Context:** split from `skills-publication-criterion` (owner, 2026-12-21). `handoff` and `search-first` are forks of outside repositories (`SKILLS.md`); only `search-first` ships a `LICENSE`. Uploaded to claude.ai with no complete eval set today: `guide-decision`, `guide-purchase`, `verify-sources`, `write-french`. `write-documents` is on both channels below the threshold too: t12 fails (`skills/write-documents/evidence.md`, 1.2.0; regraded in PR#174, still failing), not recorded as an accepted limit. Threshold: `docs/publication-threshold.md`.
 - **Next:** with the threshold written, list each skill against it and give the owner the decisions below, with the evidence for each.
 - **Done when:**
   - [ ] the owner decided whether forks are published, with the reason

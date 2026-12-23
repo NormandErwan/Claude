@@ -1,0 +1,35 @@
+# Publication threshold
+
+A skill is published, on this repo's plugin marketplace and on claude.ai, once its full eval set
+passes. This file says what passing means; `CONTRIBUTING.md` `Testing a rule change` covers a change
+before its merge. casebook says how to build and run the set:
+
+- Arms, pilot, launch, cost cap -> [`test-rule-change`](https://github.com/NormandErwan/claude-casebook/blob/main/plugins/casebook/skills/test-rule-change/SKILL.md).
+- Trigger set size and pass rates -> [`write-skill`, Track 3](https://github.com/NormandErwan/claude-casebook/blob/main/plugins/write-skill/skills/write-skill/evaluating-skills-with-subagents.md#track-3--description-optimization-trigger-evals).
+- Worked example, `backlog` 0.6.0 -> [scored run](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-20-backlog-0-6-0-scored-run/summary.md), [lessons](https://github.com/NormandErwan/claude-casebook/blob/main/docs/research/2026-12-21-orchestrator-sessions.md).
+
+## The set
+
+- Runner -> `claude plugin eval`, started by `test-rule-change.py` `preflight` then `run`, never typed by hand. Limit: it was compared with real sessions on two cases only, and agreed on both (`docs/research/2026-11-27-test-runner-fidelity.md`).
+- Trigger cases -> one run each, with the skill. The Track 3 rates apply to the share of cases that load the skill.
+- Behavior cases -> one per requirement of the skill's `SPEC.md` (no `SPEC.md` -> per rule of its `SKILL.md`).
+- New behavior case -> first run it without the skill, at most twice. It never fails there -> it proves nothing: fix it.
+- Requirement with no case that fails without the skill -> listed in `evidence.md` as uncovered, with the owner's reason.
+
+## Passing a behavior case
+
+- 2 runs with the skill, every grader passes both -> passed. A grader fails one of the two -> 2 more runs, which must both pass. Otherwise -> failed.
+- Before counting a failed run -> read its transcript. Sandbox or judge error -> run it again. Fixture or grader at fault -> the owner decides the fix, then the case starts over.
+- Failed case -> blocks publication, unless the owner accepts it as a known limit, recorded in `evidence.md`.
+
+## New version of a published skill
+
+- It changes a rule or the description -> the full set, in one run for all the changes it groups. Group them on an integration branch: CI tags a listed skill's new version as soon as it reaches `main`.
+- It changes neither -> only the cases its changes touch.
+- Compare with the published version: a case it passed and the new version fails is a regression, and a failed case as above.
+  - Case, graders, runner and models unchanged -> use the published version's recorded result.
+  - Otherwise, or the case targets the change -> run the published version too, 2 runs, built from its tag (no tag -> from the commit that recorded its `Sent version` in `SKILLS.md`).
+
+## Result
+
+Record in `evidence.md`: version, writer and judge models, result per case, cost.
