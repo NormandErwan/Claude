@@ -1,7 +1,7 @@
 # Publication threshold
 
-A skill is published, on this repo's plugin marketplace and on claude.ai, once its full eval set
-passes. This file says what passing means; `CONTRIBUTING.md` `Testing a rule change` covers a change
+A native skill is published, on this repo's plugin marketplace and on claude.ai, once its full eval
+set passes. A fork is never listed on the marketplace (`SKILLS.md`). This file says what passing means; `CONTRIBUTING.md` `Testing a rule change` covers a change
 before its merge. Skills uploaded before this threshold: `SKILLS.md` `Procedure` 3. casebook says how to build and run the set:
 
 - Arms, pilot, launch, cost cap -> [`test-rule-change`](https://github.com/NormandErwan/claude-casebook/blob/main/plugins/casebook/skills/test-rule-change/SKILL.md).

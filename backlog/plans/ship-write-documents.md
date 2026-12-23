@@ -1,6 +1,6 @@
 # ship-write-documents: Publish write-documents at a version whose full eval set passes
 - **Objective:** 1-ship-skills
-- **Goal:** anyone can install `write-documents` from this repo's plugin marketplace or claude.ai, at a version whose full eval set passes, so it loads on every document task and keeps what its reader needs.
+- **Goal:** anyone can install `write-documents` from this repo's plugin marketplace, at a version whose full eval set passes, so it loads on every document task and keeps what its reader needs. The same version is uploaded to claude.ai for the owner's own use.
 - **Done when:**
   - [ ] `skills/write-documents/SPEC.md` is written and each of its open requirements is covered by a task listed below
   - [ ] the tasks below are done or dropped with the owner's reason, then a review and simplification pass is applied

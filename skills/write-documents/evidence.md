@@ -356,3 +356,7 @@ Backlog task `wd-repo-rule-priority`, change C approved by the owner on 2026-12-
 - The `figure` note failed in one run of each wording. The judges' reasons are not stored, only their votes (3 to 0 against in the first wording, 2 to 1 against in the revised one).
 - The repository rule that adds content still wins in t6: the exception did not make the agent drop the file list.
 - Cost: $4.95, judges included: 17 eval runs ($4.82; t12 $1.26 for both wordings, t6 $0.85, t9-t11 $1.64, t14 $1.07) and the outside review ($0.13).
+
+### Known limit accepted for 1.2.1 (2026-12-23)
+
+The owner keeps 1.2.1 on the plugin marketplace and on claude.ai although t12 fails: when a repository rule asks to cut mechanisms, a condensed section drops which images stay published. This covers 1.2.1 only: the next version must pass the full set, t12 included. Fix: backlog task `wd-repo-rule-priority`.
