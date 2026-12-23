@@ -17,8 +17,8 @@ whether it is uploaded to claude.ai: `SKILLS.md`.
 
 ## Installing a skill as a plugin
 
-A skill whose evals pass is also published as a plugin: `skills/<name>/.claude-plugin/plugin.json`,
-listed in `.claude-plugin/marketplace.json`. CI tags each listed version `<name>--v<version>` on
+A skill whose evals pass (`docs/publication-threshold.md`) is also published as a plugin:
+`skills/<name>/.claude-plugin/plugin.json`, listed in `.claude-plugin/marketplace.json`. CI tags each listed version `<name>--v<version>` on
 `main` (job `tag` of `checks.yml`); never tag by hand. To install one:
 
 ```
