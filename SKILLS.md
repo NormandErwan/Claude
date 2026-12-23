@@ -27,9 +27,10 @@ Procedure:
    to claude.ai. Update `Sent version` and `Sent tree` in the same commit.
    - Not yet -> no zip: push it on a branch, where the hook only reminds. It blocks on the way to
      `main` until the zip is sent.
-   - Exception until the `publication-owner-decisions` backlog task settles them: `guide-decision`,
-     `guide-purchase`, `handoff`, `verify-sources` and `write-french` have no complete eval set ->
-     send the zip without waiting for one.
+   - Exception (owner, 2026-12-23): `guide-decision`, `guide-purchase`, `handoff`, `verify-sources`
+     and `write-french` have no complete eval set -> send the zip without waiting for one. An upload
+     reaches the owner's own claude.ai account only. The exception ends for a native skill when its
+     `ship-<skill>` plan releases it; for `handoff`, a fork, it has no end date.
 4. Session-start check reports an upstream move, or a manual recheck (public GitHub API or
    clone, never `add_repo`; the API returns 403 for `mattpocock/skills` through the proxy, a
    public blobless clone works):
@@ -42,6 +43,8 @@ Procedure:
 
 Fork a skill only to edit it locally, or to drop its `disable-model-invocation: true` line
 (`CLAUDE.md` `Bootstrap` 2); everything else stays in `skills-lock.json`.
+A fork ships its upstream's license file, and is never listed in `.claude-plugin/marketplace.json`
+(owner, 2026-12-23): its upstream already publishes the original.
 
 ## Locked skills
 
@@ -88,7 +91,7 @@ slip through.
 |---|---|---|---|---|---|
 | guide-decision | native | yes | 1.1.0 | `2ee6133ad3` | - |
 | guide-purchase | native | yes | 1.1.0 | `8f10c06aa7` | - |
-| handoff | fork of `mattpocock/skills@skills/productivity/handoff` | yes | 1.5.0 | `16915401ed` | `4536c43243` |
+| handoff | fork of `mattpocock/skills@skills/productivity/handoff` | yes | 1.5.1 | `06ffb41d78` | `4536c43243` |
 | search-first | fork of `affaan-m/ECC@skills/search-first` | no | - | - | `5b09220ddb` |
 | token-codebase-exploration | native | no | - | - | - |
 | token-file-ops | native | no | - | - | - |
@@ -102,7 +105,7 @@ slip through.
 On claude.ai but not provided by this repo: brainstorming, find-skills, grilling, research.
 
 The mattpocock fork handoff diverges from upstream by the dropped `disable-model-invocation:
-true` line and an added `version:` line. It also replaces the OS temp
+true` line, an added `version:` line and the upstream repository's `LICENSE`. It also replaces the OS temp
 directory with a save location per surface (scratchpad, temp directory, or a download on
 claude.ai).
 
