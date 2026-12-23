@@ -359,4 +359,4 @@ Backlog task `wd-repo-rule-priority`, change C approved by the owner on 2026-12-
 
 ### Known limit accepted for 1.2.1 (2026-12-23)
 
-The owner keeps 1.2.1 on the plugin marketplace and on claude.ai although t12 fails: when a repository rule asks to cut mechanisms, a condensed section drops which images stay published. This covers 1.2.1 only. The next version passes the full set, t12 included, or the owner accepts the limit again. Fix: backlog task `wd-repo-rule-priority`.
+The owner keeps 1.2.1 on the plugin marketplace and on claude.ai although t12 fails: when a repository rule asks to cut mechanisms, a condensed section drops which images stay published. This covers 1.2.1 only: the next version must pass the full set, t12 included. Fix: backlog task `wd-repo-rule-priority`.
