@@ -24,7 +24,8 @@ jobs:
         # bash -n checks only its first file arg: loop
         run: for f in .claude/hooks/*.sh templates/hooks/*.sh; do bash -n "$f" || exit 1; done
       - name: SKILLS.md matches skills/ and skills-lock.json
-        run: bash .claude/hooks/check-skills.sh --check
+        # Zip not sent yet: fails on main and on a pull request to main only.
+        run: bash .claude/hooks/check-skills.sh --check ${{ github.event_name == 'pull_request' && github.base_ref != 'main' && '--allow-unsent' || '' }}
       - name: check-skills.sh regression tests
         run: bash .claude/hooks/test-check-skills.sh -v
       - name: install-skills.sh tests
@@ -65,7 +66,7 @@ jobs:
 
   # Tags each marketplace-listed plugin whose version has no <name>--v<version> tag yet.
   tag:
-    needs: plugins
+    needs: [plugins, skills-inventory]
     runs-on: ubuntu-latest
     permissions:
       contents: write

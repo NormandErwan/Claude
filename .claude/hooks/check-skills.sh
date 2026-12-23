@@ -4,7 +4,12 @@
 #
 # Usage:
 #   hook   - reads the tool call JSON on stdin, acts only on `git push`
-#   manual - check-skills.sh --check (same checks, no stdin)
+#   manual - check-skills.sh --check [--allow-unsent] (same checks, no stdin)
+#
+# A bumped version whose zip is not sent yet (check 3) blocks only on the way to
+# main: --check, a push from main or to main. Elsewhere it is a reminder: changes
+# can wait on a branch for one eval run (docs/publication-threshold.md).
+# CI passes --allow-unsent on a pull request whose base is not main.
 #
 # Reads committed state only (HEAD): a push sends commits, not the work tree.
 # Fix a block by committing the fix, then push again.
@@ -28,13 +33,20 @@
 #   - push detection: `git [-C dir|-c k=v|--opt]... push` at command start or
 #     after ; & |. Misses `bash -c "git push"`, subshells, aliases. A wider
 #     match also fires on `echo git push` and heredocs.
+#   - a pull request retargeted to main keeps its --allow-unsent result until its
+#     next push; the run on main then fails.
 #   - check 4 compares with the last push only: two zips of one version between
 #     two pushes slip through.
 set -uo pipefail
 
 ROOT="${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}"
 
-if [[ "${1:-}" != --check ]]; then
+hook=
+unsent_blocks=1
+if [[ "${1:-}" == --check ]]; then
+  [[ "${2:-}" == --allow-unsent ]] && unsent_blocks=
+else
+  hook=1
   input=$(cat)
   cmd=$(jq -r '.tool_input.command // empty' <<<"$input")
   # git, global opts (-C dir, -c k=v, --x), push
@@ -48,11 +60,18 @@ if [[ "${1:-}" != --check ]]; then
 fi
 
 cd "$ROOT" || exit 0
+branch=$(git rev-parse --abbrev-ref HEAD)
+# push naming main as its target, or every branch; or a switch to main in the same command
+q=[\"\']
+to_main=$'[[:space:]]push[^;&|\n]*([[:space:]:+]'"$q?(refs/heads/)?main$q?"$'([[:space:];&|]|$)|[[:space:]]--(all|mirror))'
+switch_main="(checkout|switch)[[:space:]]+main([[:space:];&|]|$)"
+[[ -n "$hook" && "$branch" != main && ! "$cmd" =~ $to_main && ! "$cmd" =~ $switch_main ]] && unsent_blocks=
 manifest=SKILLS.md
 # Column layout, shared with check-skill-forks.sh (positional awk in both).
 # Change it here, in that script, and in SKILLS.md together.
 header='| Skill | Source | Web | Sent version | Sent tree | Upstream commit |'
 errors=()
+unsent=()
 
 # rows: name|source|web|sent_version|sent_tree|upstream, from a manifest on stdin.
 # Spaces stripped from every field, backticks from all but source (keeps `repo@path`).
@@ -115,7 +134,6 @@ for f in $(git grep -lE '^(<<<<<<<|>>>>>>>)( |$)' HEAD -- . 2>/dev/null | cut -d
 done
 
 # baseline for check 4: last pushed state of this branch, else main
-branch=$(git rev-parse --abbrev-ref HEAD)
 for base in '@{u}' "origin/$branch" origin/main; do git rev-parse -q --verify "$base" >/dev/null && break; done
 previous=$(git show "$base:$manifest" 2>/dev/null | rows)
 
@@ -135,7 +153,7 @@ while IFS='|' read -r name source web version tree upstream; do
     if [[ "$head_version" == "$version" ]]; then
       errors+=("$name: changed since the zip of $version - bump version, send zip, update row")
     else
-      errors+=("$name: $head_version not sent - send zip, update row to $head_version + tree $head_tree")
+      unsent+=("$name: $head_version not sent - before main: send zip, update row to $head_version + tree $head_tree")
     fi
   elif [[ "$head_version" != "$version" ]]; then
     errors+=("$name: row says $version, SKILL.md says $head_version")
@@ -149,7 +167,19 @@ while IFS='|' read -r name source web version tree upstream; do
   fi
 done <<<"$current"
 
-((${#errors[@]})) || exit 0
+[[ -n "$unsent_blocks" ]] && errors+=(${unsent[@]+"${unsent[@]}"}) && unsent=()
+
+if ((${#errors[@]} == 0)); then
+  ((${#unsent[@]})) || exit 0
+  reminder=$(printf 'allowed, unsent (procedure: %s header):\n' "$manifest"; printf -- '- %s\n' "${unsent[@]}")
+  # Claude reads neither stderr nor plain stdout of a PreToolUse hook that exits 0.
+  if [[ -n "$hook" ]]; then
+    jq -n --arg c "$reminder" '{hookSpecificOutput: {hookEventName: "PreToolUse", additionalContext: $c}}'
+  else
+    echo "$reminder"
+  fi
+  exit 0
+fi
 printf 'push blocked (procedure: %s header):\n' "$manifest" >&2
 printf -- '- %s\n' "${errors[@]}" >&2
 exit 2

@@ -12,8 +12,18 @@ T=$(mktemp -d)
 trap 'rm -rf "$T"' EXIT
 git clone -q "$SRC" "$T/repo" && cd "$T/repo" || exit 1
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
-# baseline for check 4 = this HEAD
-git update-ref refs/remotes/origin/main HEAD && git checkout -q -b base
+git checkout -q -b base
+# <skill> - its shipped tree, as SKILLS.md records it
+shipped() { git ls-tree "HEAD:skills/$1" | grep -vE $'\t(evals|evidence\\.md)$' | git mktree | cut -c1-10; }
+# This HEAD may hold versions not sent yet: record each as sent, so that every
+# case starts from an inventory with no drift.
+for d in skills/*/; do
+  n=$(basename "$d") v=$(sed -n 's/^version: *//p' "$d/SKILL.md" | head -1)
+  sed -i "/^| $n | [^|]* | yes |/s/| [^|]* | [^|]* | \([^|]*\) |\$/| $v | \`$(shipped "$n")\` | \1 |/" SKILLS.md
+done
+git commit -qam sent
+# baseline for check 4
+git update-ref refs/remotes/origin/main HEAD
 H="$T/repo/.claude/hooks/check-skills.sh"
 verbose=${1:-}
 pass=0
@@ -31,19 +41,51 @@ run() {
   [[ -n "$verbose" && -n "$out" ]] && sed 's/^/       /' <<<"$out"
 }
 
+# check <label> <expected exit> <args...> - runs the script by hand, as CI does
+check() {
+  local label=$1 want=$2 out e
+  shift 2
+  out=$("$H" "$@" 2>&1)
+  e=$?
+  if [[ $e == "$want" ]]; then pass=$((pass + 1)); echo "ok   $label"; else fail=$((fail + 1)); echo "FAIL $label (expected $want, got $e)"; fi
+  [[ -n "$verbose" && -n "$out" ]] && sed 's/^/       /' <<<"$out"
+}
+# reminds <label> <text> - the hook lets the push through and tells Claude <text>
+reminds() {
+  local out
+  out=$(jq -cn --arg d "$PWD" '{tool_input: {command: "git push"}, cwd: $d}' | CLAUDE_PROJECT_DIR=$PWD "$H" 2>/dev/null |
+    jq -r 'select(.hookSpecificOutput.hookEventName == "PreToolUse") | .hookSpecificOutput.additionalContext')
+  if [[ "$out" == *"$2"* ]]; then pass=$((pass + 1)); echo "ok   $1"; else fail=$((fail + 1)); echo "FAIL $1 (got: $out)"; fi
+}
+
 # --- push detection
 run "clean tree" 0
 run "non-push command" 0 "echo git push"
 
 # --- uploaded skills/ skill: version, tree, re-send (checks 3, 4)
 case_on version
-row_tree() { git ls-tree HEAD:skills/write-french | grep -vE $'\t(evals|evidence\\.md)$' | git mktree | cut -c1-10; }
+row_tree() { shipped write-french; }
 echo x >>skills/write-french/SKILL.md && commit edit
 run "edit without bump" 2
+check "edit without bump, --allow-unsent" 2 --check --allow-unsent
 sed -i 's/^version: .*/version: 9.9.9/' skills/write-french/SKILL.md && commit bump
-run "bump, row not updated" 2
+run "bump, not sent: branch push" 0
+reminds "bump, not sent: reminder names the skill" "write-french: 9.9.9 not sent"
+check "bump, not sent: --check (CI, main)" 2 --check
+check "bump, not sent: --check --allow-unsent (CI, other base)" 0 --check --allow-unsent
+git branch -q -f main && git checkout -q main
+run "bump, not sent: push from main" 2
+git checkout -q version
+run "bump, not sent: push to main from a branch" 2 "git push origin HEAD:main"
+run "bump, not sent: push to refs/heads/main" 2 "git push origin HEAD:refs/heads/main"
+run "bump, not sent: push to quoted main" 2 'git push origin "main"'
+run "bump, not sent: push of every branch" 2 "git push --all"
+run "bump, not sent: switch to main, then push" 2 "git checkout main && git merge x && git push"
+run "bump, not sent: branch name containing main" 0 "git push -u origin fix/main-menu"
+run "bump, not sent: main named on a later line" 0 $'git push -u origin x\ngh pr create --base main'
 sed -i "/^| write-french /s/| [0-9.]* | \`[0-9a-f]*\`/| 9.9.9 | \`$(row_tree)\`/" SKILLS.md && commit row
 run "row updated" 0
+check "row updated: --check" 0 --check
 git update-ref refs/remotes/origin/version HEAD
 echo y >>skills/write-french/SKILL.md && commit edit2
 sed -i "s/| 9.9.9 | \`[0-9a-f]*\`/| 9.9.9 | \`$(row_tree)\`/" SKILLS.md && commit row2
@@ -83,7 +125,8 @@ sed -i 's/`write-french`/write-french/g' CLAUDE.web.md && commit uncite
 run "uploaded skill no longer cited (allowed)" 0
 case_on web-yes-unsent
 sed -i 's/^| write-guide | native | no |/| write-guide | native | yes |/' SKILLS.md && commit web-yes
-run "Web yes, never sent" 2
+run "Web yes, never sent: branch push" 0
+check "Web yes, never sent: --check" 2 --check
 case_on locked-no-path
 sed -i 's/^| find-cause | locked `\([^@]*\)@[^`]*`/| find-cause | locked `\1`/' SKILLS.md && commit no-path
 run "uploaded locked skill without repo@path" 2
