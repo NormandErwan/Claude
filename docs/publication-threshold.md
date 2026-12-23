@@ -2,7 +2,7 @@
 
 A skill is published, on this repo's plugin marketplace and on claude.ai, once its full eval set
 passes. This file says what passing means; `CONTRIBUTING.md` `Testing a rule change` covers a change
-before its merge. casebook says how to build and run the set:
+before its merge. Skills uploaded before this threshold: `SKILLS.md` `Procedure` 3. casebook says how to build and run the set:
 
 - Arms, pilot, launch, cost cap -> [`test-rule-change`](https://github.com/NormandErwan/claude-casebook/blob/main/plugins/casebook/skills/test-rule-change/SKILL.md).
 - Trigger set size and pass rates -> [`write-skill`, Track 3](https://github.com/NormandErwan/claude-casebook/blob/main/plugins/write-skill/skills/write-skill/evaluating-skills-with-subagents.md#track-3--description-optimization-trigger-evals).
@@ -24,7 +24,7 @@ before its merge. casebook says how to build and run the set:
 
 ## New version of a published skill
 
-- It changes a rule or the description -> the full set, in one run for all the changes it groups. Group them on an integration branch: CI tags a listed skill's new version as soon as it reaches `main`.
+- It changes a rule or the description -> the full set, in one run for all the changes it groups. Group them on an integration branch: CI tags a listed skill's new version on `main` once its zip is sent (`SKILLS.md` `Procedure` 3).
 - It changes neither -> only the cases its changes touch.
 - Compare with the published version: a case it passed and the new version fails is a regression, and a failed case as above.
   - Case, graders, runner and models unchanged -> use the published version's recorded result.

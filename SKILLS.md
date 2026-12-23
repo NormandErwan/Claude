@@ -3,7 +3,7 @@
 Inventory of the skills this repo holds in `skills/` or uploads to claude.ai. The skills it only
 installs are in `skills-lock.json`: see `Locked skills`. It records which skills are
 uploaded to claude.ai and what was last sent, and pins each fork against its upstream.
-`.claude/hooks/check-skills.sh` blocks `git push` when this file drifts; run it by hand with
+`.claude/hooks/check-skills.sh` blocks `git push` when this file drifts (a zip not sent yet blocks only on the way to `main`); run it by hand with
 `--check`. Its header lists what it checks; `.claude/hooks/test-check-skills.sh` tests it. `templates/hooks/check-skill-forks.sh` checks the upstream pins and the lock at session start.
 
 Columns:
@@ -22,9 +22,14 @@ Procedure:
 1. New skill in `skills/`, or locked skill to upload -> add its row and decide `Web`.
 2. Uploaded `skills/` skill changed -> bump its version per `write-skill` semver. A zip already
    sent is a release: a later edit bumps again before the next zip. Several edits to an
-   uploaded skill -> review them first, then one bump, zip and push.
-3. Send the zip via `SendUserFile`, for re-upload to claude.ai. Update `Sent version` and
-   `Sent tree` in the same commit.
+   uploaded skill -> review them first, then one bump and push.
+3. Version meets `docs/publication-threshold.md` -> send its zip via `SendUserFile`, for re-upload
+   to claude.ai. Update `Sent version` and `Sent tree` in the same commit.
+   - Not yet -> no zip: push it on a branch, where the hook only reminds. It blocks on the way to
+     `main` until the zip is sent.
+   - Exception until the `publication-owner-decisions` backlog task settles them: `guide-decision`,
+     `guide-purchase`, `handoff`, `verify-sources` and `write-french` have no complete eval set ->
+     send the zip without waiting for one.
 4. Session-start check reports an upstream move, or a manual recheck (public GitHub API or
    clone, never `add_repo`; the API returns 403 for `mattpocock/skills` through the proxy, a
    public blobless clone works):
