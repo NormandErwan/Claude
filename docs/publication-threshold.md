@@ -18,7 +18,7 @@ before its merge. Skills uploaded before this threshold: `SKILLS.md` `Procedure`
 
 ## Passing a behavior case
 
-- 2 runs with the skill, every grader passes both -> passed. A grader fails one of the two -> 2 more runs, which must both pass. Otherwise -> failed.
+- 5 runs with the skill. A run passes when every grader passes. All 5 pass -> passed. Exactly 4 pass -> 5 more runs, of which at least 4 must pass. Otherwise -> failed. Why: [measured noise](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-eval-noise/README.md#what-it-means-for-the-number-of-runs).
 - Before counting a failed run -> read its transcript. Sandbox or judge error -> run it again. Fixture or grader at fault -> the owner decides the fix, then the case starts over.
 - Failed case -> blocks publication, unless the owner accepts it as a known limit, recorded in `evidence.md`.
 
@@ -28,7 +28,7 @@ before its merge. Skills uploaded before this threshold: `SKILLS.md` `Procedure`
 - It changes neither -> only the cases its changes touch.
 - Compare with the published version: a case it passed and the new version fails is a regression, and a failed case as above.
   - Case, graders, runner and models unchanged -> use the published version's recorded result.
-  - Otherwise, or the case targets the change -> run the published version too, 2 runs, built from its tag (no tag -> from the commit that recorded its `Sent version` in `SKILLS.md`).
+  - Otherwise, or the case targets the change -> run the published version too, with the same number of runs, built from its tag (no tag -> from the commit that recorded its `Sent version` in `SKILLS.md`).
 
 ## Result
 
