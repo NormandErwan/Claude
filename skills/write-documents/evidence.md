@@ -360,3 +360,7 @@ Backlog task `wd-repo-rule-priority`, change C approved by the owner on 2026-12-
 ### Known limit accepted for 1.2.1 (2026-12-23)
 
 The owner keeps 1.2.1 on the plugin marketplace and on claude.ai although t12 fails: when a repository rule asks to cut mechanisms, a condensed section drops which images stay published. This covers 1.2.1 only: the next version must pass the full set, t12 included. Fix: backlog task `wd-repo-rule-priority`.
+
+## Clearer check for the repeated requirement in t13 (2026-12-24)
+
+The Haiku judge failed two of ten audits that flag the repetition by line number only: it sees the audit, not the README, so it could not tell what lines 7 and 58 hold. `defect-twice` now says it. Results and method: [clearer checks](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-eval-noise/README.md#a-clearer-text-fixes-the-two-checks). The skill is unchanged.
