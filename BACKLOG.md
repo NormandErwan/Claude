@@ -26,8 +26,4 @@ Work not done yet, one file per plan or task under `backlog/`. Format and rules:
 1. [rule-test-practice](backlog/plans/rule-test-practice.md)
 1. [rules-fire-reliably](backlog/plans/rules-fire-reliably.md)
 1. [behavior-rules](backlog/plans/behavior-rules.md)
-
-Unplanned tasks:
-
-1. [drop-read-claude-md-step](backlog/tasks/drop-read-claude-md-step.md)
-1. [narrow-external-request-rule](backlog/tasks/narrow-external-request-rule.md)
+1. [drop-builtin-duplicates](backlog/plans/drop-builtin-duplicates.md)
