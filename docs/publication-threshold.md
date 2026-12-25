@@ -10,7 +10,7 @@ before its merge. Skills uploaded before this threshold: `SKILLS.md` `Procedure`
 
 ## The set
 
-- Runner -> `claude plugin eval`, started by `test-rule-change.py` `preflight` then `run`, never typed by hand. Limit: it was compared with real sessions on two cases only, and agreed on both (`docs/research/2026-11-27-test-runner-fidelity.md`).
+- Runner -> `claude plugin eval`, started by `test-rule-change.py` `preflight` then `run`, never typed by hand. Limit: it was compared with real sessions on eight cases, and agreed on all, one weakly (`docs/research/2026-11-27-test-runner-fidelity.md`, [six cases](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-eval-vs-sessions/README.md)). Only one of the last six fails on it, and none was compared on Opus.
 - Trigger cases -> one run each, with the skill. The Track 3 rates apply to the share of cases that load the skill.
 - Behavior cases -> one per requirement of the skill's `SPEC.md` (no `SPEC.md` -> per rule of its `SKILL.md`).
 - New behavior case -> first run it without the skill, at most twice. It never fails there -> it proves nothing: fix it.
