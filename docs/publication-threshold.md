@@ -19,7 +19,10 @@ before its merge. Skills uploaded before this threshold: `SKILLS.md` `Procedure`
 ## Passing a behavior case
 
 - 5 runs with the skill. A run passes when every grader passes. All 5 pass -> passed. Exactly 4 pass -> 5 more runs, of which at least 4 must pass. Otherwise -> failed. Why: [measured noise](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-eval-noise/README.md#what-it-means-for-the-number-of-runs).
-- Before counting a failed run -> read its transcript. Sandbox or judge error -> run it again. Fixture or grader at fault -> the owner decides the fix, then the case starts over.
+- FAIL given by the judge (the model that grades replies), with or without the skill -> provisional. An independent reader grades that reply again, and its verdict replaces the judge's: no new run for a judge error. Why: a reader overturned 11 of 28 FAILs, and 1 of 122 PASSes ([first series](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-eval-noise/README.md), [second](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-skill-alone-vs-full-setup/README.md)).
+  - Reader -> a fresh agent on Opus, given the [reader prompt](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-eval-noise/reader-prompt.md) and no votes, setup names or earlier opinions.
+  - What it reads -> every FAIL of the judge, mixed in random order with as many of its PASSes, from the same checks where there are any. A PASS it overturns counts too.
+- Before counting a failed run -> read its transcript. Sandbox error -> run it again. Fixture or grader at fault -> the owner decides the fix, then the case starts over.
 - Failed case -> blocks publication, unless the owner accepts it as a known limit, recorded in `evidence.md`.
 
 ## New version of a published skill
