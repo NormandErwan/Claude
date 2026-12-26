@@ -84,10 +84,12 @@ The checks that block a merge are the jobs of `.github/workflows/checks.yml`. Th
 
 ## PROVENANCE.md
 
-- Add or meaningfully change a rule -> add or update its row in the next commit of the same PR
-  (a commit cannot cite its own hash): date, section, wording, commit, rationale.
+- Add or meaningfully change a rule -> add or update its row in the same PR, once it has a
+  number: date, section, wording, PR, rationale.
+- A row cites the PR (`PR#219`), never a commit of its branch, which the squash leaves off `main`.
+  Rows that already cite a commit stay as they are.
 - A rewording adds a note to the existing row. A removal marks the row
-  "retired (commit, date)".
+  "retired (PR, date)".
 
 ## RETROSPECTIVE.md
 
