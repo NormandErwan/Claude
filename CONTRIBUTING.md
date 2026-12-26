@@ -17,6 +17,7 @@ Read only the sections your task needs:
 - Editing `PROVENANCE.md` -> `PROVENANCE.md`.
 - Processing `RETROSPECTIVE.md` entries -> `RETROSPECTIVE.md`, then the rows above for each file
   the change touches.
+- Starting a task or a plan, opening a PR, or handing one over to merge -> `Branches and merges`.
 - Before claiming a change done -> `Checks`.
 
 ## Checks
@@ -24,6 +25,16 @@ Read only the sections your task needs:
 The checks that block a merge are the jobs of `.github/workflows/checks.yml`. The steps of its
 `skills-inventory` job run offline: they are this repo's tests for `CLAUDE.md` `Claude Code`
 "run the verification commands locally first".
+
+## Branches and merges
+
+- Plan -> branch `<type>/<plan-id>`, named in the plan's `Decisions` on `main` first; its sessions
+  read the backlog there.
+  - Task -> branch cut from it once the previous task is merged, PR to it, squash.
+  - Skill version -> bumped once, in the last task PR.
+  - Plan done -> PR to `main`, merge commit, never a squash; remind the owner.
+- Task in no plan -> PR to `main`, squash.
+- A merge keeps only the PR's title and description -> reason, measure and waived test go there.
 
 ## Rule maintenance
 
@@ -62,10 +73,12 @@ The checks that block a merge are the jobs of `.github/workflows/checks.yml`. Th
 
 ## PROVENANCE.md
 
-- Add or meaningfully change a rule -> add or update its row in the next commit of the same PR
-  (a commit cannot cite its own hash): date, section, wording, commit, rationale.
+- Add or meaningfully change a rule -> add or update its row in the same PR, once it has a
+  number: date, section, wording, PR, rationale.
+- A row cites the PR (`PR#219`), never a commit of its branch, which the squash leaves off `main`.
+  Rows that already cite a commit stay as they are.
 - A rewording adds a note to the existing row. A removal marks the row
-  "retired (commit, date)".
+  "retired (PR, date)".
 
 ## RETROSPECTIVE.md
 
