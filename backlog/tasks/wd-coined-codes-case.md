@@ -1,0 +1,13 @@
+# wd-coined-codes-case: Test that a document glosses its own codes and keeps one term per concept
+- **Status:** ready
+- **Cost:** medium
+- **Gain:** medium
+- **Context:** `define-terms` in `skills/write-documents/SKILL.md` asks to gloss every reference at its first use, internal shorthand included, and to use one term per concept. No grader under `evals/` checks it. Two incidents:
+  - 2026-11-28 (`RETROSPECTIVE.md`): a chat reply reused codes (E4, E5) without a gloss; closed as covered by `write-french`.
+  - 2026-12-26 (NormandErwan/claude-casebook `casebook/retrospective.md`): with the skill loaded and an outside reviewer run, a spec cited `I4` and `I11` two sections before the table that defines them, and used "rule" and "requirement" without saying how they differ.
+  - Owner, 2026-12-26: add the case, in the plan `ship-write-documents`.
+- **Next:** write one case: a report to draft from notes that hold coded items (`I4`) and two near-synonym terms, with one grader on the codes and one on the terms. Try each grader by hand on a good and a bad reply.
+- **Done when:**
+  - [ ] the case is run with and without the skill, results in `skills/write-documents/evidence.md`
+  - [ ] it passes with the skill, or a task holds the change of wording it calls for
+- **Out of scope:** rewording `define-terms` before the case has failed; chat replies (`write-french`).

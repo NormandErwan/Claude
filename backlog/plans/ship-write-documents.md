@@ -10,6 +10,7 @@
   - [ ] write-documents-spec
   - [ ] wd-side-document-trigger
   - [ ] wd-repo-rule-priority
+  - [ ] wd-coined-codes-case
   - [ ] wd-heading-anchor-action
   - [ ] wd-state-implicit-result
 - **Decisions:** owner, 2026-12-21: one plan per skill, worked in the sequence used for casebook's `backlog` 0.5 and 0.6: spec, planning (which completes this list), the tasks, review and simplification, tests, fixes, release. Replaces plan `write-documents-revisions`; its Blogpaper criterion is met (`blogpaper-readme-repair` done, owner 2026-12-21).
