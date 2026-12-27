@@ -6,5 +6,5 @@
 - **Next:** draft the lines for `CLAUDE.md` `Agents` with `write-prompt`: the brief lists the decisions the subagent may take; a decision outside it, or a cap reached, stops the subagent and goes to the owner; the reply to the owner names what was decided. Show them to the owner with their critical analysis.
 - **Done when:**
   - [ ] the rule is in `CLAUDE.md` with its test or waiver in its `PROVENANCE.md` row, or dropped with the owner's reason
-  - [ ] the casebook row cites the PR that carries it
+  - [ ] the casebook row has its outcome: the PR that carries the rule, or `no change` with the reason
 - **Out of scope:** a cost cap enforced by the eval script.

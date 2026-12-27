@@ -8,7 +8,7 @@
   2. An explanation gives its figures before the question they answer. The owner prefers the question, an example, the result, then what to remember.
   3. A README section repeats the tables of the fuller page it links to.
   4. A README presents a tool by findings about it, and never shows what using it gives back.
-- **Next:** for each point, check what the skill already asks (`examples` for 2, `nothing-extra` for 3, `answer-first` for 4), then write one case and run it with the current version.
+- **Next:** for each point, check what the skill already asks (nothing found for 1, `examples` for 2, `nothing-extra` for 3, `answer-first` for 4), then write one case and run it with the current version.
 - **Done when:**
   - [ ] each point has a case with its result in `skills/write-documents/evidence.md`
   - [ ] a point whose case fails has its rule changed and the case passing; one whose case passes has no new rule
