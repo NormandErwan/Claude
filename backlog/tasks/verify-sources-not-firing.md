@@ -19,7 +19,7 @@
   fact-corrected (a doc summary restated as a tool's default against the tool's description in
   context; "A source includes any document already in context" covers it).
 - **Next:** once the owner funds the A/B, with plan 1 or 2: tighten the S2 grader and check it on the two pilot
-  replies quoted in the note; then the scored run with `test-rule-change.py run` (`--scaffold
+  replies quoted in the note; then the scored run with `ab-test-instructions.py run` (`--scaffold
   --allow-tools Bash Edit Write WebSearch WebFetch`, arms rebuilt under the gitignored `arms/`).
 - **Ruled out:**
   - S5 case on `main`'s `CLAUDE.md` -> contaminated (the drift rule it asks to write is already

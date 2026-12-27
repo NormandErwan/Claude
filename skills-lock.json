@@ -1,5 +1,13 @@
 {
   "skills": {
+    "ab-test-instructions": {
+      "commit": "d961e9df892a7795288b6c5887b4a25f57fd5f3d",
+      "computedHash": "183bfef72ad9bf0d4f701f67741d6cf7bc33f926d0696173966811b5a431fea7",
+      "ref": "ab-test-instructions--v0.15.0",
+      "skillPath": "plugins/ab-test-instructions/skills/ab-test-instructions/SKILL.md",
+      "source": "NormandErwan/claude-casebook",
+      "sourceType": "github"
+    },
     "backlog": {
       "commit": "2da389d43f6c45d59c5ed9e8c63a787c9d146911",
       "computedHash": "db80c64366d16f81d8ccf4fe144505a6ff83aa2095334136bbcfc6286b9ace3c",
