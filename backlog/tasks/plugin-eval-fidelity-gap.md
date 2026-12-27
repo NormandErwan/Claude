@@ -2,7 +2,7 @@
 - **Status:** ready
 - **Cost:** high
 - **Gain:** high
-- **Context:** `CONTRIBUTING.md` makes `test-rule-change.py` (`claude plugin eval`, `CLAUDE.md`
+- **Context:** `CONTRIBUTING.md` makes `ab-test-instructions.py` (`claude plugin eval`, `CLAUDE.md`
   injected by a hook) the default runner for rule tests. 2026-11-27, same day, version, model and
   rule: dated-notes P3 and N4 pass 6/6 under `plugin eval`, 0/6 under `claude -p`, 4/4 in real
   cloud sessions started with `create_session`, 4/4 again on the exact `claude -p` workspace

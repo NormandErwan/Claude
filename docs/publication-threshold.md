@@ -4,13 +4,13 @@ A native skill is published, on this repo's plugin marketplace and on claude.ai,
 set passes. A fork is never listed on the marketplace (`SKILLS.md`). This file says what passing means; `CONTRIBUTING.md` `Testing a rule change` covers a change
 before its merge. Skills uploaded before this threshold: `SKILLS.md` `Procedure` 3. casebook says how to build and run the set:
 
-- Arms, pilot, launch, cost cap -> [`test-rule-change`](https://github.com/NormandErwan/claude-casebook/blob/main/plugins/casebook/skills/test-rule-change/SKILL.md).
+- Arms, pilot, launch, cost cap -> [`ab-test-instructions`](https://github.com/NormandErwan/claude-casebook/blob/main/plugins/ab-test-instructions/skills/ab-test-instructions/SKILL.md).
 - Trigger set size and pass rates -> [`write-skill`, Track 3](https://github.com/NormandErwan/claude-casebook/blob/main/plugins/write-skill/skills/write-skill/evaluating-skills-with-subagents.md#track-3--description-optimization-trigger-evals).
 - Worked example, `backlog` 0.6.0 -> [scored run](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-20-backlog-0-6-0-scored-run/summary.md), [lessons](https://github.com/NormandErwan/claude-casebook/blob/main/docs/research/2026-12-21-orchestrator-sessions.md).
 
 ## The set
 
-- Runner -> `claude plugin eval`, started by `test-rule-change.py` `preflight` then `run`, never typed by hand. Limit: it was compared with real sessions on eight cases, and agreed on all, one weakly (`docs/research/2026-11-27-test-runner-fidelity.md`, [six cases](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-eval-vs-sessions/README.md)). Only one of the last six fails on it, and none was compared on Opus.
+- Runner -> `claude plugin eval`, started by `ab-test-instructions.py` `preflight` then `run`, never typed by hand. Limit: it was compared with real sessions on eight cases, and agreed on all, one weakly (`docs/research/2026-11-27-test-runner-fidelity.md`, [six cases](https://github.com/NormandErwan/claude-casebook/blob/main/docs/evidence/2026-12-24-eval-vs-sessions/README.md)). Only one of the last six fails on it, and none was compared on Opus.
 - Trigger cases -> one run each, with the skill. The Track 3 rates apply to the share of cases that load the skill.
 - Behavior cases -> one per requirement of the skill's `SPEC.md` (no `SPEC.md` -> per rule of its `SKILL.md`).
 - New behavior case -> first run it without the skill, at most twice. It never fails there -> it proves nothing: fix it.

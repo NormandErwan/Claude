@@ -30,6 +30,10 @@
           {
             "type": "command",
             "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/check-github-search.sh"
+          },
+          {
+            "type": "command",
+            "command": "if [ -f \"$CLAUDE_PROJECT_DIR/.claude/skills/ab-test-instructions/scripts/check-eval-launch.py\" ] && command -v python3 >/dev/null; then python3 \"$CLAUDE_PROJECT_DIR/.claude/skills/ab-test-instructions/scripts/check-eval-launch.py\"; fi"
           }
         ]
       }

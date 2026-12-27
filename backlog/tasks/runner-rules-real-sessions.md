@@ -4,7 +4,7 @@
 - **Cost:** low
 - **Gain:** medium
 - **Context:** `docs/research/2026-11-27-test-runner-fidelity.md`: `claude -p` was the reference
-  for real-session behavior in `CONTRIBUTING.md` step 2, casebook `test-rule-change` and
+  for real-session behavior in `CONTRIBUTING.md` step 2, `ab-test-instructions` and
   `write-skill`, and disagreed with real sessions on dated-notes P3 and N4. Owner, 2026-11-27: ideally
   yes, but weigh the cost (real sessions $0.19-0.27 each, graded by hand); wait for the cause.
 - **Next:** with the cause known, draft the change (which runner is the default, when a check
