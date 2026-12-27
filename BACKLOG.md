@@ -26,3 +26,8 @@ Work not done yet, one file per plan or task under `backlog/`. Format and rules:
 1. [rule-test-practice](backlog/plans/rule-test-practice.md)
 1. [rules-fire-reliably](backlog/plans/rules-fire-reliably.md)
 1. [behavior-rules](backlog/plans/behavior-rules.md)
+
+Unplanned tasks:
+
+1. [report-subagent-decisions](backlog/tasks/report-subagent-decisions.md)
+1. [check-access-before-offering](backlog/tasks/check-access-before-offering.md)
