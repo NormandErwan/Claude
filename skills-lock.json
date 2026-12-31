@@ -153,9 +153,9 @@
       "sourceType": "github"
     },
     "write-skill": {
-      "commit": "450b8fc7b33e6a8a68e9a7851c015da07f1b6f1f",
-      "computedHash": "5d94f008fee07d507fbfeb0e2ce7ef86b823a1b0110e9b21e2fde8dd72cb84e3",
-      "ref": "450b8fc7b33e6a8a68e9a7851c015da07f1b6f1f",
+      "commit": "b0af306dd8410d2c29f182d7829ab4929692f5fb",
+      "computedHash": "77fec6413092b2f6c6a36b9c236026d0a52650c005ba26c5363348fa396eef79",
+      "ref": "b0af306dd8410d2c29f182d7829ab4929692f5fb",
       "skillPath": "plugins/write-skill/skills/write-skill/SKILL.md",
       "source": "NormandErwan/claude-casebook",
       "sourceType": "github"
