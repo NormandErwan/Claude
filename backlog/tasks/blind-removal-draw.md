@@ -1,0 +1,16 @@
+# blind-removal-draw: Build the draw that hides one CLAUDE.md rule per period
+- **Status:** ready
+- **Source:** [judge-blind-removal](judge-blind-removal.md), `Context`: the protocol this script serves
+- **Cost:** low
+- **Gain:** medium
+- **Context:** consumer repositories get `.claude/CLAUDE.md` from their `SessionStart` hook, which copies this repo's `CLAUDE.md`, then runs `templates/hooks/install-skills.sh` from a fresh clone. A removal called from that installer reaches every consumer with no PR there; one written in `session-start.sh` needs a PR per consumer. The copy is not versioned in NormandErwan/claude-casebook, so a removal leaves no diff there.
+- **Next:** list the items of `CLAUDE.md` `Claude Code` and `Agents`, count for each one the occasions (its trigger was met) in the last two weeks of sessions run in a consumer repository alone, mark it eligible, protected or too rare with the reason, and give the list to the owner before writing any code.
+- **Done when:**
+  - [ ] the owner approved the list of eligible rules, stored in this repo
+  - [ ] for a given date, every session draws the same result (one eligible rule, or none for one period in three on average) and removes that rule from the consumer's copy only; a test covers a removal, a placebo and a rule whose text is no longer in `CLAUDE.md`
+  - [ ] the rule list and the seed are frozen per period: a test edits the list mid-period, and the draw and its later reveal do not change
+  - [ ] a normal session start prints nothing about the draw
+  - [ ] a judging command prints three eligible rules for a past period in shuffled order, the hidden one among them if there is one, and does not say whether one was hidden
+  - [ ] a reveal command gives the draw of a past period, and reports the period void if the hidden rule's text changed during it
+  - [ ] one setting in this repo turns the draw off for every consumer; it stays off until `judge-blind-removal` starts
+- **Out of scope:** the root `CLAUDE.md` of this repo; any change to a rule's wording.

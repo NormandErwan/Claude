@@ -8,6 +8,8 @@
   - [x] rule-test-research
   - [ ] contributing-test-rewrite
   - [ ] judge-due-observations
+  - [ ] blind-removal-draw
+  - [ ] judge-blind-removal
   - [ ] study-agent-skills-evals
   - [ ] test-agents-delegation-rule
-- **Decisions:** owner, 2026-12-21: `study-agent-skills-evals` and `test-agents-delegation-rule` join this plan from `repo-tooling`; `contributing-test-rewrite` keeps, re-scopes or drops the runner and A/B tasks of `rules-fire-reliably` and `behavior-rules`.
+- **Decisions:** owner, 2026-12-21: `study-agent-skills-evals` and `test-agents-delegation-rule` join this plan from `repo-tooling`; `contributing-test-rewrite` keeps, re-scopes or drops the runner and A/B tasks of `rules-fire-reliably` and `behavior-rules`. Owner, 2026-12-31: `blind-removal-draw` and `judge-blind-removal` join this plan, and the blind removal runs for four periods at most.
