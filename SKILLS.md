@@ -105,7 +105,6 @@ slip through.
 | write-french | native | yes | 1.8.1 | `c9f17915a6` | - | no |
 | write-guide | native | no | - | - | - | no |
 | find-cause | locked `NormandErwan/claude-casebook@plugins/find-cause/skills/find-cause` | yes | upstream | - | `aa1d7bbaeb` | no |
-| write-skill | locked `NormandErwan/claude-casebook@plugins/write-skill/skills/write-skill` | yes | upstream | - | `aad740ef1a` | no |
 
 On claude.ai but not provided by this repo: brainstorming, find-skills, grilling, research.
 
