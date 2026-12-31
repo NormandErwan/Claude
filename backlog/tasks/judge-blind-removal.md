@@ -1,0 +1,21 @@
+# judge-blind-removal: Run the blind removal of CLAUDE.md rules and judge the result
+- **Status:** ready
+- **Blocked by:** blind-removal-draw
+- **Cost:** low
+- **Gain:** medium
+- **Context:** owner, 2026-12-31: chose a blind removal with placebo periods, over an announced removal and over a search of the ledger for rules never cited. The `RETROSPECTIVE.md` row of 2026-12-19 that opens "Staged A/B tests of `CLAUDE.md` rules rarely reproduce the situation the rule targets" says why; plan [rule-test-practice](../plans/rule-test-practice.md) works on the same problem. Here the owner's real sessions are the test. Protocol:
+  - **Period:** two weeks. A draw hides one eligible rule from the consumer repositories, or nothing (a placebo, one period in three on average). Neither the owner nor the agent looks at the draw before the period ends.
+  - **Eligible rules:** items of `Claude Code` and `Agents` only. `Behavior` is excluded because the owner's claude.ai preferences hold a copy, so a hidden rule would still load. `Bootstrap` is excluded because it sets the session up, and `Retrospective` because it files the corrections this protocol reads. A rule whose miss is costly or hard to undo (force-push, git tags, local checks before claiming done) is protected.
+  - **Sessions that count:** those of a consumer repository alone. A session with this repo attached loads the full `CLAUDE.md`.
+  - **During the period:** work as usual and file corrections as usual. A session that finds out which rule is hidden says so in the `test-run` row, and the period is void.
+  - **Judging:** in this repo, where the full `CLAUDE.md` loads, run the judging command, which prints three eligible rules without saying whether one was hidden. Give them to a fresh agent with the period's sessions, PRs and ledger rows. For each rule it counts the occasions (its trigger was met) and the misses (its action was not taken), with a link for each. It must not open the draw script, run the reveal command or read a consumer's `.claude/CLAUDE.md`; if it does, the period is void.
+  - **Owner's reading:** the owner marks each miss of the three rules as harmful or not. Only then run the reveal command.
+  - **Outcome for the hidden rule:** at least one harmful miss -> the rule stays, and the miss is its evidence. At least 3 occasions and no harmful miss -> candidate for deletion, decided by the owner. Fewer than 3 occasions and no harmful miss -> no conclusion, the rule goes back in the draw.
+  - **Limit:** 3 occasions without a harmful miss is weak evidence: a rule whose absence does harm up to 63% of the time could still give that result (95% bound, 1 - 0.05^(1/3)). So the protocol never deletes a rule by itself.
+  - **Role of the placebo and the other rules:** they keep the judge and the owner from knowing that a miss comes from a hidden rule. Their miss rates are no baseline for the hidden rule: each rule has its own trigger.
+- **Next:** ask the owner for the start date, turn the draw on, and file a `test-run` row in `RETROSPECTIVE.md` with the end dates of the first four periods and nothing about the draw.
+- **Done when:**
+  - [ ] each period is judged as above, with its occasions, misses and links in the `test-run` row, until one hidden rule has a harmful miss or at least 3 occasions, or four periods have passed
+  - [ ] each hidden rule has its outcome, with the owner's decision for a deletion candidate
+  - [ ] the owner chose to continue, change or stop the protocol; stopped -> the draw is off
+- **Out of scope:** deleting a rule without the owner's decision; skills.
