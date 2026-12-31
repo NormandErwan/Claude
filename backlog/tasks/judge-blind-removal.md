@@ -3,7 +3,7 @@
 - **Blocked by:** blind-removal-draw
 - **Cost:** low
 - **Gain:** medium
-- **Context:** owner, 2026-12-31: chose a blind removal with placebo periods, over an announced removal and over a search of the ledger for rules never cited. The `RETROSPECTIVE.md` row of 2026-12-19 that opens "Staged A/B tests of `CLAUDE.md` rules rarely reproduce the situation the rule targets" says why; plan [rule-test-practice](../plans/rule-test-practice.md) works on the same problem. Here the owner's real sessions are the test. Protocol:
+- **Context:** owner, 2026-12-31: chose a blind removal with placebo periods, over an announced removal and over a search of the ledger for rules never cited. The `RETROSPECTIVE.md` row of 2026-12-19 that opens "Staged A/B tests of `CLAUDE.md` rules rarely reproduce the situation the rule targets" says why. Here the owner's real sessions are the test. Protocol:
   - **Period:** two weeks. A draw hides one eligible rule from the consumer repositories, or nothing (a placebo, one period in three on average). Neither the owner nor the agent looks at the draw before the period ends.
   - **Eligible rules:** items of `Claude Code` and `Agents` only. `Behavior` is excluded because the owner's claude.ai preferences hold a copy, so a hidden rule would still load. `Bootstrap` is excluded because it sets the session up, and `Retrospective` because it files the corrections this protocol reads. A rule whose miss is costly or hard to undo (force-push, git tags, local checks before claiming done) is protected.
   - **Sessions that count:** those of a consumer repository alone. A session with this repo attached loads the full `CLAUDE.md`.

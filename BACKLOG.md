@@ -29,7 +29,5 @@ Work not done yet, one file per plan or task under `backlog/`. Format and rules:
 
 Unplanned tasks:
 
-1. [blind-removal-draw](backlog/tasks/blind-removal-draw.md)
-1. [judge-blind-removal](backlog/tasks/judge-blind-removal.md)
 1. [report-subagent-decisions](backlog/tasks/report-subagent-decisions.md)
 1. [check-access-before-offering](backlog/tasks/check-access-before-offering.md)
